@@ -92449,6 +92449,1466 @@ def demo_calcoli():
     return mh770_calcola(**mh770_demo())
 
 
+# W916 (03/12/2026): tab911 "FER X:
+# il contratto per differenza
+# ventennale paga?"
+#
+# Effetto ECONOMICO: un impianto
+# fotovoltaico da 5 MWp in asta
+# FER X sopra 1 MW immette in rete
+# tutta l'energia prodotta in
+# kWh/anno, potenza in kWp per
+# produzione specifica in
+# kWh/kWp/anno, senza autoconsumo.
+# Con il FER X (Decreto FER X
+# definitivo, DM MASE 18/06/2026
+# n. 194, in vigore 07/08/2026,
+# fino al 31/12/2030; 37,15 GW
+# totali di cui 10 GW accesso
+# diretto fino a 1 MW e 27,15 GW
+# aste, FV 10 GW, eolico 16,5 GW,
+# idro 0,63 GW; circa 23 miliardi
+# EUR di aiuti autorizzati UE; prima
+# asta FV sopra 1 MW attesa
+# dicembre 2026; regole GSE
+# accesso diretto 11/11/2026) il
+# GSE riconosce per 20 anni un
+# contratto per differenza
+# bidirezionale: il ricavo FER X
+# e energia incentivata per prezzo
+# di esercizio in EUR/kWh e NON
+# dipende dal prezzo di mercato
+# (e il punto del CfD). Il
+# conguaglio GSE e energia
+# incentivata per (strike meno
+# prezzo di mercato): positivo se
+# il GSE integra, negativo se il
+# GSE incassa. Il ricavo merchant
+# e energia incentivata per prezzo
+# di mercato. L'energia incentivata
+# e energia immessa per quota
+# incentivata in frazione. I costi
+# annui sono O&M per kWp: il
+# margine annuo e ricavo FER X
+# meno costi. Il CAPEX e CAPEX
+# unitario per potenza. Il VAN e
+# meno CAPEX piu margine per
+# l'annualita a tasso dato sulla
+# vita utile; la TIR e il tasso
+# che azzera il VAN a CAPEX
+# fissato (bisezione); il payback
+# e il primo anno in cui il
+# cumulato del margine raggiunge
+# il CAPEX. Il breakeven strike e
+# lo strike che azzera il VAN in
+# EUR/kWh (formula chiusa sotto,
+# espresso anche in EUR/MWh); il
+# breakeven produzione specifica
+# e la produzione specifica che
+# azzera il VAN in kWh/kWp/anno
+# (formula chiusa sotto). La CO2
+# evitata e kWh annui incentivati
+# per fattore CO2 diviso 1000,
+# in t/anno.
+# Insight chiave: con potenza
+# 5.000 kWp e produzione specifica
+# 1.200 kWh/kWp/anno il caso demo
+# e CONVIENTE con VAN 1.047.195,19;
+# il margine annuo e 405.000 EUR
+# e la TIR e 7,92 per cento, sopra
+# il tasso di attualizzazione del
+# 5 per cento, e il VAN resta sopra
+# il 10 per cento del CAPEX. Con
+# strike 0,065 EUR/kWh (pavimento)
+# il VAN scende a meno 74.403,74
+# e il verdetto diventa MARGINALE.
+# Con strike 0,095 EUR/kWh (tetto)
+# il VAN sale a 2.168.794,12 e il
+# verdetto resta CONVIENTE. Con
+# prezzo di mercato 0,090 EUR/kWh,
+# sopra lo strike, il ricavo FER X
+# resta IDENTICO alla base
+# (480.000 EUR/anno) e il VAN resta
+# IDENTICO: il CfD bidirezionale
+# isola il ricavo dal mercato, il
+# conguaglio diventa negativo
+# (meno 60.000 EUR/anno, il GSE
+# incassa). Con CAPEX 1.000
+# EUR/kWp (CAPEX 5.000.000 EUR)
+# il VAN scende a 47.195,19 e il
+# verdetto diventa MARGINALE. Con
+# tasso 8 per cento il VAN scende
+# a meno 23.650,30 e il verdetto
+# diventa MARGINALE.
+# Confronto: FER X ricavo 480.000
+# contro PPA fisico 450.000
+# contro merchant 420.000, margine
+# FER X 405.000 contro PPA 375.000
+# contro merchant 345.000, VAN
+# FER X 1.047.195,19 contro PPA
+# 673.328,88 contro merchant
+# 299.462,57, TIR FER X 7,92 per
+# cento contro PPA 6,91 per cento
+# contro merchant 5,87 per cento,
+# payback FER X 10 anni contro PPA
+# 11 anni contro merchant 12 anni:
+# il FER X vince per lo strike
+# 0,080 sopra il prezzo di mercato
+# 0,070, il PPA resta sopra il
+# merchant perche il prezzo fisso
+# 0,075 resta sopra il prezzo di
+# mercato 0,070.
+# Verdetto principale: CONVIENTE.
+# ONESTA VERDETTO: NON_CALCOLABILE
+# se il margine annuo e zero o
+# negativo (l'impianto non genera
+# cassa: VAN, TIR e payback non
+# hanno senso economico, la guard
+# UI salta KPI, grafico, tabella e
+# CSV) oppure se un input e
+# degenere (vedi valida: potenza
+# zero, produzione specifica zero
+# o vita zero); altrimenti
+# CONVIENTE se il VAN e maggiore
+# del 10 per cento del CAPEX
+# (tolleranza in frazione, usata
+# diretta); MARGINALE se il valore
+# assoluto del VAN e minore o
+# uguale a tolleranza per CAPEX
+# (VAN zero compreso: MARGINALE);
+# NON_CONVIENTE altrimenti. La
+# potenza zero NON e degenere per
+# la validazione numerica (da
+# energia zero, ricavo zero,
+# margine zero e verdetto
+# NON_CALCOLABILE, VAN zero perche
+# il CAPEX scala con la potenza).
+# Il CAPEX zero NON e degenere:
+# da VAN 5.047.195,19, TIR None,
+# payback 0 e verdetto CONVIENTE.
+# La vita zero NON e degenere per
+# la validazione numerica: da VAN
+# meno CAPEX, TIR None, payback
+# None e verdetto NON_CALCOLABILE
+# (la guard la blocca come regime
+# degenere). Lo strike zero NON e
+# degenere: con prezzo di mercato
+# 0,070 il conguaglio e meno
+# 420.000, il margine e meno
+# 75.000, il VAN e meno
+# 4.934.665,78 e il verdetto e
+# NON_CALCOLABILE. Il prezzo di
+# mercato zero NON e degenere: il
+# ricavo FER X resta 480.000, il
+# conguaglio e 480.000, il VAN e
+# 1.047.195,19 e il verdetto e
+# CONVIENTE. Il tasso zero NON e
+# degenere: da VAN 4.100.000 e
+# verdetto CONVIENTE. La
+# produzione specifica zero NON e
+# degenere per la validazione
+# numerica: da energia zero,
+# margine meno 75.000, VAN meno
+# 4.934.665,78 e verdetto
+# NON_CALCOLABILE. L'O&M che
+# azzera il margine (96
+# EUR/kWp/anno) NON e degenere
+# per la validazione numerica: da
+# margine zero, VAN meno 4.000.000,
+# TIR None, payback None e
+# verdetto NON_CALCOLABILE.
+# ONESTA TOLLERANZA: la tolleranza
+# e in FRAZIONE (0,10 = 10 per
+# cento del CAPEX), usata DIRETTA
+# nel verdetto, NON divisa per 100.
+# ONESTA FLUSSI: i flussi per VAN,
+# TIR e payback sono meno CAPEX
+# all'anno zero e margine annuo
+# costante per ogni anno di vita
+# utile, SOLO anni di vita utile,
+# SEMPLIFICAZIONE DICHIARATA; nel
+# mondo reale produzione e prezzi
+# possono variare, qui si usano i
+# valori medi annui costanti; dopo
+# la fine della vita utile
+# l'impianto puo continuare ma
+# fuori da questo conto. Il CfD
+# dura 20 anni: qui la vita utile
+# e il parametro della scheda e
+# puo differire dai 20 anni del
+# contratto, SEMPLIFICAZIONE
+# DICHIARATA (nella demo vita 20
+# anni uguale alla durata del
+# contratto).
+# ONESTA STRIKE: lo strike e un
+# PARAMETRO di questa scheda, non
+# un valore ufficiale letto da una
+# fonte: per il FV sopra 1 MW il
+# prezzo di esercizio e 80
+# EUR/MWh, con tetto 95 e
+# pavimento 65, piu 27 EUR/MWh
+# per la sostituzione amianto e
+# piu 10 EUR/MWh per specchi
+# d'acqua; il prezzo per
+# l'accesso diretto fino a 1 MW e
+# fissato da ARERA ed e in attesa
+# al momento della scrittura; i
+# valori ufficiali vanno verificati
+# sul sito del GSE prima di usarli
+# in una decisione reale. Il prezzo
+# di mercato medio e un PARAMETRO:
+# il prezzo di mercato reale varia
+# ora per ora e zona per zona.
+# ONESTA TIR: la TIR azzera il VAN
+# a CAPEX fissato: VAN(r) uguale
+# meno CAPEX piu margine per
+# annualita(r, vita). La TIR NON
+# dipende dal tasso inserito: con
+# tasso 8 per cento la TIR resta
+# 7,92 per cento, con tasso zero
+# la TIR resta 7,92 per cento.
+# ONESTA BREAKEVEN: il breakeven
+# strike e lo strike che azzera il
+# VAN: nella demo 0,0660 EUR/kWh,
+# pari a 66,00 EUR/MWh (a quello
+# strike il VAN e zero); NON e lo
+# strike che azzera il margine (il
+# margine cresce con lo strike ma
+# il breakeven misura il VAN). Il
+# breakeven strike e INVARIANTE
+# allo strike corrente (dipende da
+# CAPEX, costi, energia
+# incentivata e annualita vita, non
+# dallo strike inserito) e
+# INVARIANTE al prezzo di mercato
+# corrente (il ricavo FER X non
+# dipende dal mercato). Il
+# breakeven strike demo 0,0660
+# sta SOPRA il pavimento 65
+# EUR/MWh: con strike al pavimento
+# 0,065 il VAN e gia negativo
+# (meno 74.403,74). Se l'energia
+# incentivata e zero o la vita e
+# zero, il breakeven strike e
+# None. Il breakeven produzione
+# specifica e la produzione
+# specifica che azzera il VAN:
+# nella demo 989,93 kWh/kWp/anno
+# (a quella produzione il VAN e
+# zero); con strike 0,065 e
+# 1.218,37; con strike 0,095 e
+# 833,62; con CAPEX 1.000 EUR/kWp
+# e 1.190,53; con tasso 8 per
+# cento e 1.206,02. Se lo strike e
+# zero o la potenza e zero o la
+# vita e zero, il breakeven
+# produzione specifica e None.
+# Il breakeven produzione specifica
+# e INVARIANTE alla produzione
+# specifica corrente (dipende da
+# CAPEX, costi, strike, potenza e
+# annualita vita, non dalla
+# produzione inserita).
+# ONESTA CO2: la CO2 evitata e
+# kWh annui incentivati per fattore
+# CO2 diviso 1000, in t/anno:
+# 6.000.000 per 0,25 diviso 1000
+# uguale 1.500. Il fattore 0,25 e
+# una SEMPLIFICAZIONE DICHIARATA:
+# i kWh prodotti evitano emissioni
+# secondo il mix elettrico reale,
+# ma il fattore vero dipende da
+# fonte, ora e stagione.
+# DISTINZIONE ESPLICITA (questa
+# scheda NON e altro): qui SOLO
+# il FER X del GSE, un contratto
+# per differenza bidirezionale di
+# 20 anni sull'energia incentivata,
+# NIENTE incentivo in conto
+# capitale (contributo una tantum
+# sul CAPEX, non un ricavo annuo
+# per kWh: qui il beneficio e il
+# ricavo annuo per kWh allo strike,
+# non un contributo sul CAPEX),
+# NIENTE prezzo massimo tra zonale
+# e minimo garantito (la scheda RID
+# copre quel meccanismo: qui il
+# ricavo NON dipende dal prezzo di
+# mercato, il conguaglio lo
+# compensa in entrambe le
+# direzioni), NIENTE scambio sul
+# posto (compensazione tra energia
+# immessa e prelevata, non vendita
+# dell'energia incentivata: qui si
+# vende tutta l'energia
+# incentivata, la scheda SSP copre
+# lo scambio), NIENTE tariffa
+# premio per l'energia condivisa
+# (la scheda CER copre la
+# condivisione virtuale e la
+# tariffa premio: qui il beneficio
+# e lo strike ventennale, non un
+# premio), NIENTE vendita a prezzo
+# fisso bilaterale senza GSE (la
+# scheda del PPA fisico e solo un
+# termine di paragone nel
+# confronto, non il meccanismo di
+# questa scheda: qui il GSE e
+# controparte del CfD), NIENTE
+# VPPA (contratto virtuale senza
+# consegna fisica, non un CfD del
+# GSE sull'energia immessa), NIENTE
+# certificato di origine (titolo
+# negoziabile sul mercato, non
+# prezzo di esercizio: la scheda
+# GO copre le Garanzie di Origine;
+# qui il beneficio e il ricavo allo
+# strike, non un titolo), NIENTE
+# Conto Termico (contributo per
+# il calore, non per
+# l'elettricita: la scheda del
+# Conto Termico copre il calore;
+# qui si misura elettricita
+# immessa, non calore), NIENTE
+# detrazione fiscale (sconto in
+# dichiarazione dei redditi, non
+# ricavo del GSE: la scheda
+# Ecobonus copre lo sconto fiscale;
+# qui il beneficio e il ricavo di
+# vendita, non una detrazione). Qui
+# si misura quanto paga il CfD
+# ventennale del GSE per
+# l'energia incentivata, non un
+# titolo e non uno sconto fiscale.
+#
+# Fisica ed economia (costanti come
+# letterali qui dentro, mai costanti
+# di modulo; denaro in EUR, energia
+# in kWh, prezzi in EUR/kWh, anni
+# in anni, fattore CO2 in kg/kWh):
+#
+#   annualita = (1 meno (1 piu
+#       tasso) alla meno n) diviso
+#       tasso (n se tasso zero;
+#       zero se n zero)
+#   E immessa = potenza kWp per
+#       produzione specifica
+#       (kWh/anno, tutto immesso)
+#   E incentivata = E immessa per
+#       quota incentivata in
+#       frazione (kWh/anno)
+#   CAPEX = CAPEX unitario per
+#       potenza kWp (EUR)
+#   ricavo FER X = E incentivata
+#       per strike (EUR/anno, NON
+#       dipende dal prezzo di
+#       mercato)
+#   conguaglio GSE = E incentivata
+#       per (strike meno prezzo di
+#       mercato) (EUR/anno,
+#       positivo se il GSE integra,
+#       negativo se il GSE incassa)
+#   ricavo merchant = E incentivata
+#       per prezzo di mercato
+#       (EUR/anno)
+#   costi = O&M unitario per
+#       potenza kWp (EUR/anno)
+#   margine = ricavo FER X meno
+#       costi (EUR/anno)
+#   VAN = meno CAPEX piu margine
+#       per annualita (tasso, vita)
+#       (EUR)
+#   TIR = tasso che azzera il VAN
+#       a CAPEX fissato (bisezione;
+#       None se nessun cambio di
+#       segno nei flussi)
+#   payback = primo anno con
+#       cumulato del margine
+#       maggiore o uguale a CAPEX
+#       (anni interi; 0 se CAPEX
+#       zero o negativo; None se
+#       mai entro la vita)
+#   payback frazionale = (t meno 1)
+#       piu (CAPEX meno (t meno 1)
+#       per margine) diviso
+#       margine, con t uguale
+#       payback (anni; 0 se CAPEX
+#       zero o negativo; None se
+#       margine zero o negativo o
+#       vita zero o payback mai
+#       raggiunto)
+#   breakeven strike =
+#       (CAPEX diviso annualita
+#       vita piu costi) diviso E
+#       incentivata (EUR/kWh,
+#       strike che azzera il VAN;
+#       None se E incentivata zero
+#       o se vita zero)
+#   breakeven strike EUR/MWh =
+#       breakeven strike per 1000
+#       (EUR/MWh; None se breakeven
+#       strike None)
+#   breakeven produzione specifica
+#       = ((CAPEX diviso annualita
+#       vita piu costi) diviso
+#       strike) diviso potenza
+#       (kWh/kWp/anno, produzione
+#       specifica che azzera il
+#       VAN; None se strike zero o
+#       se potenza zero o se vita
+#       zero)
+#   CO2 evitata = E incentivata per
+#       fattore CO2 diviso 1000
+#       (t/anno; fattore 0,25)
+#   flussi = meno CAPEX all'anno
+#       zero, poi margine per ogni
+#       anno di vita utile (solo
+#       anni di vita utile,
+#       SEMPLIFICAZIONE DICHIARATA)
+#   scenari: base; strike 0,065
+#       EUR/kWh (pavimento); strike
+#       0,095 EUR/kWh (tetto);
+#       prezzo di mercato 0,090
+#       EUR/kWh (sopra lo strike);
+#       CAPEX 1.000 EUR/kWp; tasso
+#       8 per cento
+#   confronto: FER X contro PPA
+#       fisico (prezzo fisso 0,075
+#       EUR/kWh, stessi costi O&M,
+#       nessun conguaglio GSE)
+#       contro vendita merchant
+#       diretta (prezzo di mercato
+#       0,070 EUR/kWh, nessun
+#       conguaglio GSE): ricavo,
+#       margine, VAN, TIR, payback
+#       e verdetto per ciascuna
+#   verdetto:
+#       NON_CALCOLABILE se il
+#       margine e zero o negativo o
+#       se potenza, produzione
+#       specifica o vita sono zero
+#       (regime degenere); altrimenti
+#       CONVIENTE se il VAN e
+#       maggiore di tolleranza per
+#       CAPEX; MARGINALE se il
+#       valore assoluto del VAN e
+#       minore o uguale a tolleranza
+#       per CAPEX; NON_CONVIENTE
+#       altrimenti
+#
+# Validazione (regime degenere degli
+# helper, identico alla guard UI, vedi
+# sotto): potenza kWp maggiore o
+# uguale a 0, produzione specifica
+# maggiore o uguale a 0
+# (kWh/kWp/anno), strike maggiore o
+# uguale a 0 (EUR/kWh), prezzo di
+# mercato maggiore o uguale a 0
+# (EUR/kWh), quota incentivata tra
+# 0 e 1 inclusi (frazione), O&M
+# unitario maggiore o uguale a 0
+# (EUR/kWp/anno), CAPEX unitario
+# maggiore o uguale a 0 (EUR/kWp),
+# vita intera maggiore o uguale a 0
+# (anni), tasso maggiore o uguale a
+# 0 (frazione, senza tetto superiore:
+# il tetto 0,20 e solo dello slider
+# UI), tolleranza tra 0 e 1 inclusi
+# (frazione). Tutti gli input devono
+# essere finiti (NaN, infiniti,
+# bool e stringhe rifiutati). La
+# vita zero e AMMESSA dalla
+# validazione numerica (da VAN meno
+# CAPEX, TIR None, payback None)
+# ma la guard la blocca come regime
+# degenere con verdetto
+# NON_CALCOLABILE. La potenza zero
+# e AMMESSA dalla validazione
+# numerica (da energia zero, ricavo
+# zero, margine zero, CAPEX zero,
+# VAN zero e verdetto
+# NON_CALCOLABILE). La produzione
+# specifica zero e AMMESSA dalla
+# validazione numerica (da energia
+# zero, margine meno 75.000 e
+# verdetto NON_CALCOLABILE).
+# Lo strike zero e AMMESSO qui (da
+# ricavo zero, margine meno 75.000,
+# VAN meno 4.934.665,78 e verdetto
+# NON_CALCOLABILE). Il prezzo di
+# mercato zero e AMMESSO qui (da
+# ricavo FER X 480.000, VAN
+# 1.047.195,19 e verdetto
+# CONVIENTE, identico alla demo).
+# La quota incentivata zero e
+# AMMESSA qui (da energia
+# incentivata zero, margine meno
+# 75.000, VAN meno 4.934.665,78 e
+# verdetto NON_CALCOLABILE). Il
+# CAPEX zero e AMMESSO qui (da VAN
+# 5.047.195,19, TIR None, payback
+# 0 e verdetto CONVIENTE). Il tasso
+# zero e AMMESSO qui (da VAN
+# 4.100.000 e verdetto CONVIENTE).
+# Guard degenere della UI (IDENTICA
+# agli helper, nessuna divergenza di
+# verdetto): potenza negativa,
+# produzione specifica negativa,
+# strike negativo, prezzo di mercato
+# negativo, quota incentivata
+# negativa o sopra 1, O&M negativo,
+# CAPEX unitario negativo, vita
+# negativa o non intera, tasso
+# negativo, tolleranza negativa o
+# sopra 1, OPPURE potenza zero,
+# produzione specifica zero, vita
+# zero, OPPURE margine annuo zero o
+# negativo, quindi verdetto
+# NON_CALCOLABILE, KPI e grafico e
+# tabella e CSV saltati. Tutti gli
+# slider UI hanno minimo 0, quindi
+# i casi negativi sono NON
+# RAGGIUNGIBILI via slider: la
+# guard li controlla comunque. I
+# casi uguali a 0 raggiungibili via
+# slider sono bloccati in UI
+# esattamente come negli helper
+# dove previsto (potenza zero,
+# produzione zero, vita zero,
+# margine zero o negativo): nessuna
+# divergenza, perche qui gli helper
+# NON ammettono un margine zero o
+# negativo nel verdetto calcolabile
+# e la guard aggiunge potenza,
+# produzione e vita zero come
+# degeneri espliciti. I campi dove
+# lo zero e ammesso in entrambi
+# non creano divergenza (strike,
+# prezzo di mercato, quota
+# incentivata, O&M, CAPEX unitario,
+# tasso, tolleranza): danno casi
+# calcolabili con verdetto
+# economico o NON_CALCOLABILE per
+# margine; strike zero da ricavo
+# zero e verdetto NON_CALCOLABILE
+# in entrambi; prezzo di mercato
+# zero da ricavo FER X 480.000 e
+# verdetto CONVIENTE in entrambi;
+# CAPEX zero da VAN 5.047.195,19 e
+# verdetto CONVIENTE in entrambi;
+# tasso zero da VAN 4.100.000 e
+# verdetto CONVIENTE in entrambi.
+# La vita sopra 30 non e
+# raggiungibile via slider (massimo
+# 30) ma e ammessa negli helper allo
+# stesso modo. La tolleranza sopra
+# 0,50 e ammessa negli helper e
+# limitata solo dallo slider UI
+# (0,50): nessuna divergenza nel
+# range raggiungibile via slider,
+# perche la guard UI controlla solo
+# gli stessi limiti degli helper. Il
+# tasso sopra 0,20 non e
+# raggiungibile via slider (massimo
+# 0,20) ma e ammesso negli helper
+# allo stesso modo. Lo strike sopra
+# 0,30 non e raggiungibile via
+# slider (massimo 0,30) ma e ammesso
+# negli helper allo stesso modo. La
+# quota incentivata sopra 1 non e
+# ammessa in entrambi.
+#
+# Demo (valori scelti e documentati
+# qui, numeri esatti da
+# mh911_demo_calcoli): potenza 5.000
+# kWp, produzione specifica 1.200
+# kWh/kWp/anno, strike 0,080
+# EUR/kWh, prezzo di mercato 0,070
+# EUR/kWh, quota incentivata 1,0
+# (100 per cento dell'energia),
+# O&M 15 EUR/kWp/anno, CAPEX
+# unitario 800 EUR/kWp, vita 20
+# anni, tasso 0,05, tolleranza
+# 0,10 (frazione), E immessa
+# 6.000.000 kWh/anno, E incentivata
+# 6.000.000 kWh/anno, CAPEX
+# 4.000.000 EUR, ricavo FER X
+# 480.000 EUR/anno, conguaglio GSE
+# 60.000 EUR/anno, ricavo merchant
+# 420.000 EUR/anno, costi 75.000
+# EUR/anno, margine 405.000
+# EUR/anno, VAN 1.047.195,19 EUR,
+# TIR 7,92 per cento, payback 10
+# anni (frazionale 9,88), breakeven
+# strike 0,0660 EUR/kWh (66,00
+# EUR/MWh), breakeven produzione
+# specifica 989,93 kWh/kWp/anno,
+# CO2 evitata 1.500 t/anno.
+# Scenario base: potenza 5.000 kWp,
+# E immessa 6.000.000 kWh, E
+# incentivata 6.000.000 kWh,
+# ricavo FER X 480.000, conguaglio
+# 60.000, ricavo merchant 420.000,
+# costi 75.000, margine 405.000,
+# VAN 1.047.195,19, CONVIENTE.
+# Scenario strike 0,065 EUR/kWh
+# (pavimento): ricavo FER X
+# 390.000, conguaglio meno 30.000,
+# margine 315.000, VAN meno
+# 74.403,74, TIR 4,78 per cento,
+# payback 13 anni, breakeven strike
+# 0,0660, breakeven produzione
+# specifica 1.218,37, MARGINALE.
+# Scenario strike 0,095 EUR/kWh
+# (tetto): ricavo FER X 570.000,
+# conguaglio 150.000, margine
+# 495.000, VAN 2.168.794,12, TIR
+# 10,78 per cento, payback 9 anni,
+# breakeven strike 0,0660,
+# breakeven produzione specifica
+# 833,62, CONVIENTE.
+# Scenario prezzo di mercato 0,090
+# EUR/kWh (sopra lo strike):
+# ricavo FER X IDENTICO 480.000,
+# conguaglio meno 60.000, ricavo
+# merchant 540.000, margine
+# 405.000, VAN IDENTICO
+# 1.047.195,19, TIR 7,92 per cento,
+# payback 10 anni, CONVIENTE.
+# Scenario CAPEX 1.000 EUR/kWp
+# (CAPEX 5.000.000 EUR): VAN
+# 47.195,19, TIR 5,11 per cento,
+# payback 13 anni, breakeven strike
+# 0,0794 (79,37 EUR/MWh), breakeven
+# produzione specifica 1.190,53,
+# MARGINALE.
+# Scenario tasso 8 per cento: VAN
+# meno 23.650,30, TIR 7,92 per
+# cento, payback 10 anni,
+# breakeven strike 0,0804 (80,40
+# EUR/MWh), breakeven produzione
+# specifica 1.206,02, MARGINALE.
+# Confronto: FER X ricavo 480.000
+# contro PPA fisico 450.000 contro
+# merchant 420.000, margine FER X
+# 405.000 contro PPA 375.000
+# contro merchant 345.000, VAN
+# FER X 1.047.195,19 contro PPA
+# 673.328,88 contro merchant
+# 299.462,57, TIR FER X 7,92 per
+# cento contro PPA 6,91 per cento
+# contro merchant 5,87 per cento,
+# payback FER X 10 anni contro PPA
+# 11 anni contro merchant 12 anni.
+# Verdetto principale: CONVIENTE.
+#
+#
+def mh911_num(x, nome):
+    """Valida un numero reale finito (bool e stringhe rifiutati)."""
+    import math
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        raise ValueError(f"{nome}: deve essere un numero reale")
+    v = float(x)
+    if math.isnan(v) or math.isinf(v):
+        raise ValueError(f"{nome}: deve essere finito")
+    return v
+
+
+def mh911_nneg(x, nome):
+    """Valida un numero maggiore o uguale a 0."""
+    v = mh911_num(x, nome)
+    if v < 0.0:
+        raise ValueError(f"{nome}: non puo' essere negativo")
+    return v
+
+
+def mh911_pos(x, nome):
+    """Valida un numero maggiore di 0."""
+    v = mh911_num(x, nome)
+    if v <= 0.0:
+        raise ValueError(f"{nome}: deve essere positivo")
+    return v
+
+
+def mh911_fraz(x, nome):
+    """Valida una frazione tra 0 e 1 inclusi."""
+    v = mh911_num(x, nome)
+    if v < 0.0 or v > 1.0:
+        raise ValueError(f"{nome}: deve stare tra 0 e 1 inclusi")
+    return v
+
+
+def mh911_durata(x, nome):
+    """Valida una durata in anni interi maggiore o uguale a 0."""
+    v = mh911_num(x, nome)
+    if v < 0.0 or int(v) != v:
+        raise ValueError(f"{nome}: deve essere un intero maggiore o uguale a 0")
+    return int(v)
+
+
+def mh911_intero(x, nome):
+    """Valida un conteggio intero maggiore o uguale a 0."""
+    v = mh911_num(x, nome)
+    if v < 0.0 or int(v) != v:
+        raise ValueError(f"{nome}: deve essere un intero maggiore o uguale a 0")
+    return int(v)
+
+
+def mh911_annuity(durata_anni, tasso_frazione):
+    """Annualita: (1 meno (1 piu tasso) alla meno durata) diviso tasso; durata se tasso zero; zero se durata zero (demo 20 anni al 5 per cento = 12,4622103425; 20 anni al 8 per cento = 9,8181474074; 20 anni a tasso zero = 20; 30 anni al 5 per cento = 15,3724510264)."""
+    n = mh911_durata(durata_anni, "durata")
+    r = mh911_num(tasso_frazione, "tasso")
+    if n == 0:
+        return 0.0
+    if r == 0.0:
+        return float(n)
+    return (1.0 - (1.0 + r) ** -n) / r
+
+
+def mh911_e_immessa(potenza_kwp, produzione_specifica):
+    """E immessa in kWh/anno: potenza kWp per produzione specifica, tutto immesso in rete (demo 5000 per 1200 = 6000000; potenza zero: 0; produzione zero: 0; produzione 1500: 5000 per 1500 = 7500000; potenza 1000: 1000 per 1200 = 1200000)."""
+    p = mh911_nneg(potenza_kwp, "potenza")
+    s = mh911_nneg(produzione_specifica, "produzione specifica")
+    return p * s
+
+
+def mh911_e_incentivata(e_immessa_kwh, quota_frazione):
+    """E incentivata in kWh/anno: E immessa per quota incentivata in frazione (demo 6000000 per 1,0 = 6000000; quota 0,5: 6000000 per 0,5 = 3000000; quota zero: 0; E immessa zero: 0)."""
+    e = mh911_nneg(e_immessa_kwh, "E immessa")
+    q = mh911_fraz(quota_frazione, "quota incentivata")
+    return e * q
+
+
+def mh911_capex(potenza_kwp, capex_eur_kwp):
+    """CAPEX in EUR: CAPEX unitario per potenza kWp (demo 800 per 5000 = 4000000; CAPEX 1000 EUR/kWp: 1000 per 5000 = 5000000; potenza zero: 0; CAPEX unitario zero: 0; potenza 1000: 800 per 1000 = 800000)."""
+    p = mh911_nneg(potenza_kwp, "potenza")
+    c = mh911_nneg(capex_eur_kwp, "CAPEX unitario")
+    return c * p
+
+
+def mh911_ricavo_ferx(e_incentivata_kwh, strike_eur_kwh):
+    """Ricavo FER X in EUR/anno: E incentivata per strike, NON dipende dal prezzo di mercato (demo 6000000 per 0,080 = 480000; strike 0,065: 6000000 per 0,065 = 390000; strike 0,095: 6000000 per 0,095 = 570000; strike zero: 0; E incentivata zero: 0)."""
+    e = mh911_nneg(e_incentivata_kwh, "E incentivata")
+    s = mh911_nneg(strike_eur_kwh, "strike")
+    return e * s
+
+
+def mh911_conguaglio(e_incentivata_kwh, strike_eur_kwh,
+                     prezzo_mercato_eur_kwh):
+    """Conguaglio GSE in EUR/anno: E incentivata per (strike meno prezzo di mercato), positivo se il GSE integra, negativo se il GSE incassa (demo 6000000 per (0,080 meno 0,070) = 60000; prezzo di mercato 0,090: 6000000 per (0,080 meno 0,090) = meno 60000; prezzo di mercato zero: 6000000 per 0,080 = 480000; strike zero: 6000000 per (0 meno 0,070) = meno 420000; strike 0,065: 6000000 per (0,065 meno 0,070) = meno 30000; strike 0,095: 6000000 per (0,095 meno 0,070) = 150000; E incentivata zero: 0)."""
+    e = mh911_nneg(e_incentivata_kwh, "E incentivata")
+    s = mh911_nneg(strike_eur_kwh, "strike")
+    m = mh911_nneg(prezzo_mercato_eur_kwh, "prezzo di mercato")
+    return e * (s - m)
+
+
+def mh911_ricavo_merchant(e_incentivata_kwh,
+                          prezzo_mercato_eur_kwh):
+    """Ricavo merchant in EUR/anno: E incentivata per prezzo di mercato (demo 6000000 per 0,070 = 420000; prezzo di mercato 0,090: 6000000 per 0,090 = 540000; prezzo di mercato zero: 0; E incentivata zero: 0)."""
+    e = mh911_nneg(e_incentivata_kwh, "E incentivata")
+    m = mh911_nneg(prezzo_mercato_eur_kwh, "prezzo di mercato")
+    return e * m
+
+
+def mh911_costi(om_eur_kwp_anno, potenza_kwp):
+    """Costi in EUR/anno: O&M unitario per potenza kWp (demo 15 per 5000 = 75000; O&M zero: 0; O&M 96: 96 per 5000 = 480000; potenza zero: 0; potenza 1000: 15 per 1000 = 15000; O&M 50: 50 per 5000 = 250000)."""
+    o = mh911_nneg(om_eur_kwp_anno, "O&M unitario")
+    p = mh911_nneg(potenza_kwp, "potenza")
+    return o * p
+
+
+def mh911_margine(ricavo_ferx_eur_anno, costi_eur_anno):
+    """Margine annuo in EUR/anno: ricavo FER X meno costi (demo 480000 meno 75000 = 405000; strike 0,065: 390000 meno 75000 = 315000; strike 0,095: 570000 meno 75000 = 495000; strike zero: 0 meno 75000 = meno 75000; O&M 96: 480000 meno 480000 = 0; potenza zero: 0 meno 0 = 0)."""
+    r = mh911_nneg(ricavo_ferx_eur_anno, "ricavo FER X")
+    c = mh911_nneg(costi_eur_anno, "costi")
+    return r - c
+
+
+def mh911_van(capex_eur, margine_eur_anno, vita_anni,
+              tasso_frazione):
+    """VAN in EUR: meno CAPEX piu margine per annualita(tasso, vita) (demo meno 4000000 piu 405000 per 12,4622103425 = 1047195,19; strike 0,065: meno 4000000 piu 315000 per 12,4622103425 = meno 74403,74; strike 0,095: meno 4000000 piu 495000 per 12,4622103425 = 2168794,12; CAPEX 5000000: meno 5000000 piu 405000 per 12,4622103425 = 47195,19; vita zero: meno 4000000; CAPEX zero: 5047195,19; tasso zero: meno 4000000 piu 405000 per 20 = 4100000; potenza zero: 0; produzione zero: meno 4000000 piu meno 75000 per 12,4622103425 = meno 4934665,78)."""
+    c = mh911_num(capex_eur, "CAPEX")
+    m = mh911_num(margine_eur_anno, "margine")
+    a = mh911_annuity(vita_anni, tasso_frazione)
+    return -c + m * a
+
+
+def mh911_tir(capex_eur, margine_eur_anno, vita_anni):
+    """TIR in frazione: tasso che azzera il VAN a CAPEX fissato, per bisezione tra meno 0,9 e 10; None se nessun cambio di segno nei flussi (demo 0,0792; strike 0,065: 0,0478; strike 0,095: 0,1078; CAPEX 5000000: 0,0511; tasso 8 per cento: 0,0792; PPA fisico: 0,0691; merchant: 0,0587; CAPEX zero, margine zero o negativo, vita zero: None)."""
+    c = mh911_num(capex_eur, "CAPEX")
+    m = mh911_num(margine_eur_anno, "margine")
+    n = mh911_durata(vita_anni, "vita")
+    if c <= 0.0 or m <= 0.0 or n <= 0:
+        return None
+
+    def _van_a_tasso(r):
+        return -c + m * mh911_annuity(n, r)
+
+    lo = -0.9
+    hi = 10.0
+    if _van_a_tasso(lo) * _van_a_tasso(hi) > 0.0:
+        return None
+    for _ in range(200):
+        mid = (lo + hi) / 2.0
+        if _van_a_tasso(lo) * _van_a_tasso(mid) <= 0.0:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2.0
+
+
+def mh911_payback(capex_eur, margine_eur_anno, vita_anni):
+    """Payback in anni interi: primo anno con cumulato del margine maggiore o uguale a CAPEX; 0 se CAPEX zero o negativo; None se mai entro la vita o margine zero o negativo (demo 10 anni: anno 9 cumulato 3645000 sotto CAPEX, anno 10 cumulato 4050000 sopra CAPEX; strike 0,065: 13 anni; strike 0,095: 9 anni; CAPEX 5000000: 13 anni; PPA fisico: 11 anni; merchant: 12 anni; CAPEX zero: 0; vita zero: None; margine zero: None)."""
+    c = mh911_num(capex_eur, "CAPEX")
+    m = mh911_num(margine_eur_anno, "margine")
+    n = mh911_durata(vita_anni, "vita")
+    if c <= 0.0:
+        return 0
+    if m <= 0.0 or n <= 0:
+        return None
+    for k in range(1, n + 1):
+        if k * m >= c:
+            return k
+    return None
+
+
+def mh911_payback_fraz(capex_eur, margine_eur_anno, vita_anni):
+    """Payback frazionale in anni: (t meno 1) piu (CAPEX meno (t meno 1) per margine) diviso margine, con t uguale payback; 0 se CAPEX zero o negativo; None se margine zero o negativo o vita zero o payback mai raggiunto (demo 9 piu (4000000 meno 3645000) diviso 405000 = 9,88; strike 0,065: 12,70; strike 0,095: 8,08; CAPEX 5000000: 12,35; PPA fisico: 10,67; merchant: 11,59; CAPEX zero: 0; vita zero: None)."""
+    c = mh911_num(capex_eur, "CAPEX")
+    m = mh911_num(margine_eur_anno, "margine")
+    n = mh911_durata(vita_anni, "vita")
+    if c <= 0.0:
+        return 0.0
+    if m <= 0.0 or n <= 0:
+        return None
+    t = mh911_payback(c, m, n)
+    if t is None:
+        return None
+    return (t - 1) + (c - (t - 1) * m) / m
+
+
+def mh911_be_strike(capex_eur, costi_eur_anno,
+                    e_incentivata_kwh, vita_anni,
+                    tasso_frazione):
+    """Breakeven strike in EUR/kWh: (CAPEX diviso annualita vita piu costi) diviso E incentivata (EUR/kWh, strike che azzera il VAN; None se E incentivata zero o se vita zero) (demo (4000000 diviso 12,4622103425 piu 75000) diviso 6000000 = 0,0660; strike 0,065: 0,0660; strike 0,095: 0,0660; CAPEX 5000000: 0,0794; tasso 8 per cento: 0,0804; tasso zero: 0,0458; vita 30 anni: 0,0559; O&M 96: 0,1335; E incentivata zero: None; vita zero: None). E lo strike che azzera il VAN, NON lo strike che azzera il margine."""
+    ca = mh911_nneg(capex_eur, "CAPEX")
+    co = mh911_nneg(costi_eur_anno, "costi")
+    ei = mh911_nneg(e_incentivata_kwh, "E incentivata")
+    n = mh911_durata(vita_anni, "vita")
+    if n == 0:
+        return None
+    if ei == 0.0:
+        return None
+    a = mh911_annuity(n, tasso_frazione)
+    return (ca / a + co) / ei
+
+
+def mh911_be_strike_mwh(be_strike_eur_kwh):
+    """Breakeven strike in EUR/MWh: breakeven strike per 1000; None se breakeven strike None (demo 0,0660 per 1000 = 66,00; tasso 8 per cento: 0,0804 per 1000 = 80,40; CAPEX 5000000: 0,0794 per 1000 = 79,37; O&M 96: 0,1335 per 1000 = 133,50; E incentivata zero: None)."""
+    if be_strike_eur_kwh is None:
+        return None
+    v = mh911_nneg(be_strike_eur_kwh, "breakeven strike")
+    return v * 1000.0
+
+
+def mh911_be_produzione(capex_eur, costi_eur_anno,
+                        strike_eur_kwh, potenza_kwp,
+                        vita_anni, tasso_frazione):
+    """Breakeven produzione specifica in kWh/kWp/anno: ((CAPEX diviso annualita vita piu costi) diviso strike) diviso potenza (produzione specifica che azzera il VAN; None se strike zero o se potenza zero o se vita zero) (demo ((4000000 diviso 12,4622103425 piu 75000) diviso 0,080) diviso 5000 = 989,93; strike 0,065: 1218,37; strike 0,095: 833,62; CAPEX 5000000: 1190,53; tasso 8 per cento: 1206,02; tasso zero: 687,50; CAPEX zero: 187,50; O&M 96: 2002,43; strike zero: None; potenza zero: None; vita zero: None). E la produzione specifica che azzera il VAN, NON la produzione che azzera il margine."""
+    ca = mh911_nneg(capex_eur, "CAPEX")
+    co = mh911_nneg(costi_eur_anno, "costi")
+    st = mh911_nneg(strike_eur_kwh, "strike")
+    po = mh911_nneg(potenza_kwp, "potenza")
+    n = mh911_durata(vita_anni, "vita")
+    if n == 0:
+        return None
+    if st == 0.0:
+        return None
+    if po == 0.0:
+        return None
+    a = mh911_annuity(n, tasso_frazione)
+    return ((ca / a + co) / st) / po
+
+
+def mh911_co2(e_incentivata_kwh):
+    """CO2 evitata in t/anno: E incentivata per fattore CO2 diviso 1000, con fattore 0,25 (demo 6000000 per 0,25 diviso 1000 = 1500; E incentivata zero: 0; produzione 1500: 7500000 per 0,25 diviso 1000 = 1875; potenza 1000: 1200000 per 0,25 diviso 1000 = 300). Il fattore 0,25 e una SEMPLIFICAZIONE DICHIARATA."""
+    e = mh911_nneg(e_incentivata_kwh, "E incentivata")
+    return e * 0.25 / 1000.0
+
+
+def mh911_verdetto(van_eur, tol_frazione, capex_eur,
+                   margine_eur_anno, degenere=False):
+    """Verdetto: NON_CALCOLABILE se il VAN e None o il margine e zero o negativo o il regime e degenere (potenza, produzione specifica o vita zero: la guard UI salta KPI, grafico, tabella e CSV); altrimenti CONVIENTE se il VAN e maggiore di tolleranza per CAPEX; MARGINALE se il valore assoluto del VAN e minore o uguale a tolleranza per CAPEX (VAN zero compreso); NON_CONVIENTE altrimenti."""
+    if van_eur is None:
+        return "NON_CALCOLABILE"
+    if margine_eur_anno is None:
+        return "NON_CALCOLABILE"
+    if degenere:
+        return "NON_CALCOLABILE"
+    m = mh911_num(margine_eur_anno, "margine")
+    if m <= 0.0:
+        return "NON_CALCOLABILE"
+    v = mh911_num(van_eur, "VAN")
+    tol = mh911_fraz(tol_frazione, "tolleranza")
+    c = mh911_nneg(capex_eur, "CAPEX")
+    if v > tol * c:
+        return "CONVIENTE"
+    if abs(v) <= tol * c:
+        return "MARGINALE"
+    return "NON_CONVIENTE"
+
+
+def mh911_alternativa(nome, e_incentivata_kwh,
+                      prezzo_unitario_eur_kwh,
+                      costi_eur_anno, capex_eur, vita_anni,
+                      tasso_frazione, tol_frazione,
+                      degenere=False,
+                      prezzo_mercato_eur_kwh=None):
+    """Alternativa di vendita: nome, energia incentivata, prezzo unitario, costi, CAPEX, vita, tasso e tolleranza, piu prezzo di mercato facoltativo per il conguaglio GSE (solo per FER X); ritorna il dict con ricavo, conguaglio, costi, margine, VAN, TIR, payback e verdetto (FER X demo: prezzo unitario 0,080, ricavo 480000, conguaglio 60000, margine 405000, VAN 1047195,19, TIR 0,0792, payback 10, CONVIENTE; PPA fisico: prezzo 0,075, conguaglio None, ricavo 450000, margine 375000, VAN 673328,88, TIR 0,0691, payback 11, CONVIENTE; merchant: prezzo 0,070, conguaglio None, ricavo 420000, margine 345000, VAN 299462,57, TIR 0,0587, payback 12, MARGINALE)."""
+    if not isinstance(nome, str) or not nome:
+        raise ValueError("nome alternativa: deve essere una stringa non vuota")
+    ei = mh911_nneg(e_incentivata_kwh, "E incentivata")
+    pu = mh911_nneg(prezzo_unitario_eur_kwh, "prezzo unitario")
+    co = mh911_nneg(costi_eur_anno, "costi")
+    ca = mh911_nneg(capex_eur, "CAPEX")
+    vi = mh911_durata(vita_anni, "vita")
+    ta = mh911_nneg(tasso_frazione, "tasso")
+    to = mh911_fraz(tol_frazione, "tolleranza")
+    if not isinstance(degenere, bool):
+        raise ValueError("degenere: deve essere un bool")
+    if prezzo_mercato_eur_kwh is None:
+        cg = None
+    else:
+        pm = mh911_nneg(prezzo_mercato_eur_kwh, "prezzo di mercato")
+        cg = mh911_conguaglio(ei, pu, pm)
+    ri = mh911_ricavo_ferx(ei, pu)
+    ma = mh911_margine(ri, co)
+    va = mh911_van(ca, ma, vi, ta)
+    ti = mh911_tir(ca, ma, vi)
+    pb = mh911_payback(ca, ma, vi)
+    pbf = mh911_payback_fraz(ca, ma, vi)
+    ve = mh911_verdetto(va, to, ca, ma, degenere)
+    return {
+        "nome": nome,
+        "e_incentivata_kwh": ei,
+        "prezzo_unitario_eur_kwh": pu,
+        "conguaglio_eur_anno": cg,
+        "ricavo_eur_anno": ri,
+        "costi_eur_anno": co,
+        "capex_eur": ca,
+        "margine_eur_anno": ma,
+        "van_eur": va,
+        "tir_frazione": ti,
+        "payback_anni": pb,
+        "payback_fraz_anni": pbf,
+        "verdetto": ve,
+    }
+
+
+def mh911_confronto(ferx, ppa, merchant):
+    """Confronto FER X contro PPA fisico contro merchant: i tre dict di mh911_alternativa, validati per nome e chiavi; ritorna il dict con le tre alternative (demo FER X VAN 1047195,19 CONVIENTE, PPA VAN 673328,88 CONVIENTE, merchant VAN 299462,57 MARGINALE)."""
+    for alt, atteso in ((ferx, "FER X"), (ppa, "PPA fisico"),
+                        (merchant, "Merchant")):
+        if not isinstance(alt, dict):
+            raise ValueError("alternativa: deve essere un dict")
+        if alt.get("nome") != atteso:
+            raise ValueError("alternativa: nome atteso " + atteso)
+        for chiave in ("e_incentivata_kwh",
+                       "prezzo_unitario_eur_kwh",
+                       "ricavo_eur_anno",
+                       "margine_eur_anno", "van_eur",
+                       "verdetto"):
+            if chiave not in alt:
+                raise ValueError("alternativa: manca " + chiave)
+    return {"ferx": ferx, "ppa": ppa, "merchant": merchant}
+
+def mh911_scenario(nome, base_kwargs, overrides):
+    """Scenario a varianti di input: nome, input base e override (dict) ricalcolati per intero con mh911_calcola; ritorna il riepilogo con E immessa, E incentivata, CAPEX, ricavo FER X, conguaglio, ricavo merchant, costi, margine, VAN, TIR, payback, breakeven strike, breakeven produzione specifica, CO2 e verdetto (demo strike 0,065 EUR/kWh: VAN meno 74403,74, MARGINALE; demo strike 0,095 EUR/kWh: VAN 2168794,12, CONVIENTE; demo prezzo di mercato 0,090 EUR/kWh: VAN 1047195,19, CONVIENTE, identico alla base; demo CAPEX 1000 EUR/kWp: VAN 47195,19, MARGINALE; demo tasso 8 per cento: VAN meno 23650,30, MARGINALE)."""
+    if not isinstance(nome, str) or not nome:
+        raise ValueError("nome scenario: deve essere una stringa non vuota")
+    if not isinstance(base_kwargs, dict) or not isinstance(overrides, dict):
+        raise ValueError("input scenario: devono essere dict")
+    kw = dict(base_kwargs)
+    kw.update(overrides)
+    bc = mh911_calcola(_scenari=False, **kw)
+    return {
+        "nome": nome,
+        "potenza_kwp": bc["potenza_kwp"],
+        "produzione_specifica":
+            bc["produzione_specifica"],
+        "strike_eur_kwh": bc["strike_eur_kwh"],
+        "prezzo_mercato_eur_kwh":
+            bc["prezzo_mercato_eur_kwh"],
+        "quota_incentivata_frazione":
+            bc["quota_incentivata_frazione"],
+        "om_eur_kwp_anno": bc["om_eur_kwp_anno"],
+        "capex_eur_kwp": bc["capex_eur_kwp"],
+        "vita_anni": bc["vita_anni"],
+        "tasso_frazione": bc["tasso_frazione"],
+        "tol_frazione": bc["tol_frazione"],
+        "e_immessa_kwh": bc["e_immessa_kwh"],
+        "e_incentivata_kwh": bc["e_incentivata_kwh"],
+        "capex_eur": bc["capex_eur"],
+        "ricavo_ferx_eur_anno":
+            bc["ricavo_ferx_eur_anno"],
+        "conguaglio_eur_anno":
+            bc["conguaglio_eur_anno"],
+        "ricavo_merchant_eur_anno":
+            bc["ricavo_merchant_eur_anno"],
+        "costi_eur_anno": bc["costi_eur_anno"],
+        "margine_eur_anno": bc["margine_eur_anno"],
+        "van_eur": bc["van_eur"],
+        "tir_frazione": bc["tir_frazione"],
+        "payback_anni": bc["payback_anni"],
+        "payback_fraz_anni": bc["payback_fraz_anni"],
+        "be_strike_eur_kwh": bc["be_strike_eur_kwh"],
+        "be_strike_eur_mwh": bc["be_strike_eur_mwh"],
+        "be_produzione_kwh_kwp_anno":
+            bc["be_produzione_kwh_kwp_anno"],
+        "co2_t_anno": bc["co2_t_anno"],
+        "verdetto": bc["verdetto"],
+    }
+
+
+def mh911_valida(potenza_kwp, produzione_specifica,
+                 strike_eur_kwh, prezzo_mercato_eur_kwh,
+                 quota_incentivata_frazione,
+                 om_eur_kwp_anno, capex_eur_kwp, vita_anni,
+                 tasso_frazione, tol_frazione):
+    """Validazione degli input: ritorna il dict con valido e errore (errore vuoto se valido; mai eccezioni, nemmeno per tipi non numerici, NaN o infiniti). La guard UI e IDENTICA a questa validazione piu i tre zeri degeneri espliciti (potenza, produzione specifica, vita) e il margine zero o negativo: nessuna divergenza helper vs UI. La vita zero e AMMESSA dalla validazione numerica qui (da VAN meno CAPEX, TIR None, payback None) ma la guard la blocca come regime degenere con verdetto NON_CALCOLABILE. La potenza zero e AMMESSA dalla validazione numerica qui (da energia zero, ricavo zero, margine zero, CAPEX zero, VAN zero e verdetto NON_CALCOLABILE). La produzione specifica zero e AMMESSA dalla validazione numerica qui (da energia zero, margine meno 75.000 e verdetto NON_CALCOLABILE)."""
+    import math
+
+    def _finito(v):
+        return (isinstance(v, (int, float))
+                and not isinstance(v, bool)
+                and math.isfinite(float(v)))
+
+    ingressi = (potenza_kwp, produzione_specifica,
+                strike_eur_kwh, prezzo_mercato_eur_kwh,
+                quota_incentivata_frazione,
+                om_eur_kwp_anno, capex_eur_kwp, vita_anni,
+                tasso_frazione, tol_frazione)
+    nomi = ("potenza", "produzione specifica",
+            "strike", "prezzo di mercato",
+            "quota incentivata", "O&M",
+            "CAPEX unitario", "vita", "tasso",
+            "tolleranza")
+    for v, n in zip(ingressi, nomi):
+        if not _finito(v):
+            return {"valido": False,
+                    "errore": f"{n}: deve essere un numero finito"}
+    try:
+        mh911_nneg(potenza_kwp, "potenza")
+        mh911_nneg(produzione_specifica,
+                   "produzione specifica")
+        mh911_nneg(strike_eur_kwh, "strike")
+        mh911_nneg(prezzo_mercato_eur_kwh,
+                   "prezzo di mercato")
+        mh911_fraz(quota_incentivata_frazione,
+                   "quota incentivata")
+        mh911_nneg(om_eur_kwp_anno, "O&M")
+        mh911_nneg(capex_eur_kwp, "CAPEX unitario")
+        mh911_durata(vita_anni, "vita")
+        mh911_nneg(tasso_frazione, "tasso")
+        mh911_fraz(tol_frazione, "tolleranza")
+    except ValueError as e:
+        return {"valido": False, "errore": str(e)}
+    return {"valido": True, "errore": ""}
+
+
+def mh911_calcola(d=None, _scenari=True, **kwargs):
+    """Orchestratore FER X: accetta gli input come dict singolo (d) oppure come keyword (le keyword vincono sul dict). Il parametro interno _scenari disattiva il ricalcolo degli scenari nelle chiamate annidate di mh911_scenario (evita ricorsione). Valida gli input e SOLLEVA ValueError per il regime degenere di input (potenza negativa, produzione specifica negativa, strike negativo, prezzo di mercato negativo, quota incentivata negativa o sopra 1, O&M negativo, CAPEX unitario negativo, vita negativa o non intera, tasso negativo, tolleranza negativa o sopra 1, input non numerici o non finiti). La vita zero NON solleva: da VAN meno CAPEX, TIR None, payback None e verdetto NON_CALCOLABILE (guard degenere esplicita). La potenza zero NON solleva: da energia zero, ricavo zero, margine zero, CAPEX zero, VAN zero e verdetto NON_CALCOLABILE. La produzione specifica zero NON solleva: da energia zero, margine meno 75.000, VAN meno 4.934.665,78 e verdetto NON_CALCOLABILE. Lo strike zero NON solleva: da ricavo zero, margine meno 75.000, VAN meno 4.934.665,78 e verdetto NON_CALCOLABILE. Il prezzo di mercato zero NON solleva: da ricavo FER X 480.000, conguaglio 480.000, VAN 1.047.195,19 e verdetto CONVIENTE. Il CAPEX zero NON solleva: da VAN 5.047.195,19, TIR None, payback 0 e verdetto CONVIENTE. Il tasso zero NON solleva: da VAN 4.100.000 con verdetto CONVIENTE. Poi calcola E immessa, E incentivata, CAPEX, ricavo FER X, conguaglio, ricavo merchant, costi, margine, VAN, TIR, payback, breakeven strike (strike che azzera il VAN) e breakeven produzione specifica (produzione specifica che azzera il VAN), CO2 evitata, scenari (base; strike 0,065 EUR/kWh; strike 0,095 EUR/kWh; prezzo di mercato 0,090 EUR/kWh; CAPEX 1.000 EUR/kWp; tasso 8 per cento), confronto FER X contro PPA fisico contro merchant, flussi e tabelle. Ritorna il dict completo con df_scenari, df_confronto, df_tabella, df_flussi e df_ricavo_costi."""
+    if d is not None:
+        if not isinstance(d, dict):
+            raise ValueError("input: deve essere un dict")
+        merged = dict(d)
+        merged.update(kwargs)
+        kwargs = merged
+    ordine = ("potenza_kwp", "produzione_specifica",
+              "strike_eur_kwh", "prezzo_mercato_eur_kwh",
+              "quota_incentivata_frazione",
+              "om_eur_kwp_anno", "capex_eur_kwp",
+              "vita_anni", "tasso_frazione",
+              "tol_frazione")
+    vals = [kwargs.get(k) for k in ordine]
+    val = mh911_valida(*vals)
+    if not val["valido"]:
+        raise ValueError(val["errore"])
+    (po, pr, st, me, qu, om, ck, vi, ta,
+     tol) = (
+        mh911_nneg(vals[0], "potenza"),
+        mh911_nneg(vals[1], "produzione specifica"),
+        mh911_nneg(vals[2], "strike"),
+        mh911_nneg(vals[3], "prezzo di mercato"),
+        mh911_fraz(vals[4], "quota incentivata"),
+        mh911_nneg(vals[5], "O&M"),
+        mh911_nneg(vals[6], "CAPEX unitario"),
+        mh911_durata(vals[7], "vita"),
+        mh911_nneg(vals[8], "tasso"),
+        mh911_fraz(vals[9], "tolleranza"))
+    ei = mh911_e_immessa(po, pr)
+    einc = mh911_e_incentivata(ei, qu)
+    ca = mh911_capex(po, ck)
+    ri = mh911_ricavo_ferx(einc, st)
+    cg = mh911_conguaglio(einc, st, me)
+    rm = mh911_ricavo_merchant(einc, me)
+    cos = mh911_costi(om, po)
+    mar = mh911_margine(ri, cos)
+    van = mh911_van(ca, mar, vi, ta)
+    tir = mh911_tir(ca, mar, vi)
+    pb = mh911_payback(ca, mar, vi)
+    pbf = mh911_payback_fraz(ca, mar, vi)
+    bes = mh911_be_strike(ca, cos, einc, vi, ta)
+    besm = mh911_be_strike_mwh(bes)
+    bep = mh911_be_produzione(ca, cos, st, po, vi, ta)
+    co2 = mh911_co2(einc)
+    deg = (po <= 0.0 or pr <= 0.0 or vi <= 0)
+    verd = mh911_verdetto(van, tol, ca, mar, deg)
+    alt_ferx = mh911_alternativa(
+        "FER X", einc, st, cos, ca, vi, ta, tol, deg, me)
+    alt_ppa = mh911_alternativa(
+        "PPA fisico", einc, 0.075, cos, ca, vi, ta, tol,
+        deg)
+    alt_mer = mh911_alternativa(
+        "Merchant", einc, me, cos, ca, vi, ta, tol, deg)
+    conf = mh911_confronto(alt_ferx, alt_ppa, alt_mer)
+    base_kw = dict(kwargs)
+    if _scenari:
+        scenari = [
+            mh911_scenario("Base", base_kw, {}),
+            mh911_scenario("Strike 0,065 EUR/kWh",
+                           base_kw,
+                           {"strike_eur_kwh": 0.065}),
+            mh911_scenario("Strike 0,095 EUR/kWh",
+                           base_kw,
+                           {"strike_eur_kwh": 0.095}),
+            mh911_scenario("Prezzo mercato 0,090 EUR/kWh",
+                           base_kw,
+                           {"prezzo_mercato_eur_kwh": 0.09}),
+            mh911_scenario("CAPEX 1000 EUR/kWp", base_kw,
+                           {"capex_eur_kwp": 1000.0}),
+            mh911_scenario("Tasso 8 %", base_kw,
+                           {"tasso_frazione": 0.08}),
+        ]
+        base = scenari[0]
+    else:
+        scenari = []
+        base = None
+    import pandas as _pd
+    df_scenari = _pd.DataFrame([
+        {"Scenario": s["nome"],
+         "Potenza (kWp)": s["potenza_kwp"],
+         "Produzione specifica (kWh/kWp/anno)":
+             s["produzione_specifica"],
+         "Strike (EUR/kWh)": s["strike_eur_kwh"],
+         "Prezzo mercato (EUR/kWh)":
+             s["prezzo_mercato_eur_kwh"],
+         "Quota incentivata (frazione)":
+             s["quota_incentivata_frazione"],
+         "O&M (EUR/kWp/anno)": s["om_eur_kwp_anno"],
+         "CAPEX unitario (EUR/kWp)": s["capex_eur_kwp"],
+         "CAPEX (EUR)": s["capex_eur"],
+         "E immessa (kWh/anno)": s["e_immessa_kwh"],
+         "E incentivata (kWh/anno)":
+             s["e_incentivata_kwh"],
+         "Ricavo FER X (EUR/anno)":
+             s["ricavo_ferx_eur_anno"],
+         "Conguaglio GSE (EUR/anno)":
+             s["conguaglio_eur_anno"],
+         "Ricavo merchant (EUR/anno)":
+             s["ricavo_merchant_eur_anno"],
+         "Costi (EUR/anno)": s["costi_eur_anno"],
+         "Margine (EUR/anno)": s["margine_eur_anno"],
+         "VAN (EUR)": s["van_eur"],
+         "TIR (%)": (None if s["tir_frazione"] is None
+                     else s["tir_frazione"] * 100.0),
+         "Payback (anni)": s["payback_anni"],
+         "Breakeven strike (EUR/kWh)":
+             s["be_strike_eur_kwh"],
+         "Breakeven strike (EUR/MWh)":
+             s["be_strike_eur_mwh"],
+         "Breakeven produzione specifica (kWh/kWp/anno)":
+             s["be_produzione_kwh_kwp_anno"],
+         "CO2 evitata (t/anno)": s["co2_t_anno"],
+         "Verdetto": s["verdetto"]}
+        for s in scenari])
+    df_confronto = _pd.DataFrame([
+        {"Alternativa": a["nome"],
+         "Prezzo unitario (EUR/kWh)":
+             a["prezzo_unitario_eur_kwh"],
+         "E incentivata (kWh/anno)":
+             a["e_incentivata_kwh"],
+         "Ricavo (EUR/anno)": a["ricavo_eur_anno"],
+         "Conguaglio GSE (EUR/anno)":
+             a["conguaglio_eur_anno"],
+         "Costi (EUR/anno)": a["costi_eur_anno"],
+         "Margine (EUR/anno)": a["margine_eur_anno"],
+         "VAN (EUR)": a["van_eur"],
+         "TIR (%)": (None if a["tir_frazione"] is None
+                     else a["tir_frazione"] * 100.0),
+         "Payback (anni)": a["payback_anni"],
+         "Verdetto": a["verdetto"]}
+        for a in (alt_ferx, alt_ppa, alt_mer)])
+    df_tabella = _pd.DataFrame([
+        {"Voce": "Potenza (kWp)", "Valore": po},
+        {"Voce": "Produzione specifica (kWh/kWp/anno)",
+         "Valore": pr},
+        {"Voce": "Strike (EUR/kWh)", "Valore": st},
+        {"Voce": "Prezzo mercato (EUR/kWh)", "Valore": me},
+        {"Voce": "Quota incentivata (frazione)",
+         "Valore": qu},
+        {"Voce": "O&M (EUR/kWp/anno)", "Valore": om},
+        {"Voce": "CAPEX unitario (EUR/kWp)", "Valore": ck},
+        {"Voce": "Vita utile (anni)", "Valore": vi},
+        {"Voce": "Tasso attualizzazione (frazione)",
+         "Valore": ta},
+        {"Voce": "Tolleranza (frazione)", "Valore": tol},
+        {"Voce": "E immessa (kWh/anno)", "Valore": ei},
+        {"Voce": "E incentivata (kWh/anno)", "Valore": einc},
+        {"Voce": "CAPEX (EUR)", "Valore": ca},
+        {"Voce": "Ricavo FER X (EUR/anno)", "Valore": ri},
+        {"Voce": "Conguaglio GSE (EUR/anno)",
+         "Valore": cg},
+        {"Voce": "Ricavo merchant (EUR/anno)",
+         "Valore": rm},
+        {"Voce": "Costi (EUR/anno)", "Valore": cos},
+        {"Voce": "Margine annuo (EUR/anno)", "Valore": mar},
+        {"Voce": "VAN (EUR)", "Valore": van},
+        {"Voce": "TIR (frazione)", "Valore": tir},
+        {"Voce": "Payback (anni)", "Valore": pb},
+        {"Voce": "Payback frazionale (anni)",
+         "Valore": pbf},
+        {"Voce": "Breakeven strike (EUR/kWh)",
+         "Valore": bes},
+        {"Voce": "Breakeven strike (EUR/MWh)",
+         "Valore": besm},
+        {"Voce": "Breakeven produzione specifica (kWh/kWp/anno)",
+         "Valore": bep},
+        {"Voce": "CO2 evitata (t/anno)", "Valore": co2},
+        {"Voce": "Verdetto", "Valore": verd},
+    ])
+    righe_flussi = [{"Anno": 0, "Flusso (EUR)": -ca,
+                     "Cumulato (EUR)": -ca}]
+    cum = -ca
+    for anno in range(1, vi + 1):
+        cum = cum + mar
+        righe_flussi.append({"Anno": anno,
+                             "Flusso (EUR)": mar,
+                             "Cumulato (EUR)": cum})
+    df_flussi = _pd.DataFrame(righe_flussi)
+    df_ricavo_costi = _pd.DataFrame([
+        {"Voce": "Ricavo FER X (EUR/anno)",
+         "Valore": ri},
+        {"Voce": "Conguaglio GSE (EUR/anno)",
+         "Valore": cg},
+        {"Voce": "Ricavo merchant (EUR/anno)",
+         "Valore": rm},
+        {"Voce": "Costi (EUR/anno)",
+         "Valore": cos},
+        {"Voce": "Margine annuo (EUR/anno)",
+         "Valore": mar},
+        {"Voce": "VAN (EUR)",
+         "Valore": van},
+    ])
+    return {
+        "valid": True,
+        "errore": "",
+        "potenza_kwp": po,
+        "produzione_specifica": pr,
+        "strike_eur_kwh": st,
+        "prezzo_mercato_eur_kwh": me,
+        "quota_incentivata_frazione": qu,
+        "om_eur_kwp_anno": om,
+        "capex_eur_kwp": ck,
+        "vita_anni": vi,
+        "tasso_frazione": ta,
+        "tol_frazione": tol,
+        "e_immessa_kwh": ei,
+        "e_incentivata_kwh": einc,
+        "capex_eur": ca,
+        "ricavo_ferx_eur_anno": ri,
+        "conguaglio_eur_anno": cg,
+        "ricavo_merchant_eur_anno": rm,
+        "costi_eur_anno": cos,
+        "margine_eur_anno": mar,
+        "van_eur": van,
+        "tir_frazione": tir,
+        "payback_anni": pb,
+        "payback_fraz_anni": pbf,
+        "be_strike_eur_kwh": bes,
+        "be_strike_eur_mwh": besm,
+        "be_produzione_kwh_kwp_anno": bep,
+        "co2_t_anno": co2,
+        "verdetto": verd,
+        "degenere": deg,
+        "scenari": scenari,
+        "scenario_base": base,
+        "confronto": conf,
+        "alternativa_ferx": alt_ferx,
+        "alternativa_ppa": alt_ppa,
+        "alternativa_merchant": alt_mer,
+        "df_scenari": df_scenari,
+        "df_confronto": df_confronto,
+        "df_tabella": df_tabella,
+        "df_flussi": df_flussi,
+        "df_ricavo_costi": df_ricavo_costi,
+    }
+
+
+def mh911_sensibilita(**kwargs):
+    """Sensibilita' del caso: ricalcola il caso con una variante alla volta (tutte le altre voci invariate) e ritorna un dict nome verso dict di mh911_calcola. Varianti: strike 0,065 EUR/kWh, strike 0,095 EUR/kWh, prezzo di mercato 0,090 EUR/kWh, CAPEX 1000 EUR/kWp, tasso 8 per cento, potenza zero, strike zero, prezzo di mercato zero, CAPEX zero, vita zero, tasso zero, produzione specifica zero, O&M 96 EUR/kWp/anno (margine zero), O&M zero, vita 30 anni, produzione specifica 1.500 kWh/kWp/anno. Ogni variante e' un calcolo completo (scenari, VAN, TIR, payback, verdetto, confronto): nessuna formula approssimata."""
+    base = dict(kwargs)
+    varianti = {
+        "strike065": dict(base, strike_eur_kwh=0.065),
+        "strike095": dict(base, strike_eur_kwh=0.095),
+        "mercato090": dict(base, prezzo_mercato_eur_kwh=0.09),
+        "capex1000": dict(base, capex_eur_kwp=1000.0),
+        "tasso8": dict(base, tasso_frazione=0.08),
+        "pot0": dict(base, potenza_kwp=0.0),
+        "strike0": dict(base, strike_eur_kwh=0.0),
+        "mercato0": dict(base, prezzo_mercato_eur_kwh=0.0),
+        "capex0": dict(base, capex_eur_kwp=0.0),
+        "vita0": dict(base, vita_anni=0),
+        "tasso0": dict(base, tasso_frazione=0.0),
+        "prod0": dict(base, produzione_specifica=0.0),
+        "om96": dict(base, om_eur_kwp_anno=96.0),
+        "om0": dict(base, om_eur_kwp_anno=0.0),
+        "vita30": dict(base, vita_anni=30),
+        "prod1500": dict(base, produzione_specifica=1500.0),
+    }
+    return {nome: mh911_calcola(**kw)
+            for nome, kw in varianti.items()}
+
+
+def mh911_csv(bc, ingressi):
+    """CSV (separatore punto e virgola) FER X: righe voce/valore con input, fisica, economia, confronto e scenari. bc: dict di mh911_calcola; ingressi: dict degli input."""
+    import pandas as _pd
+    righe = [
+        ("potenza_kwp", ingressi["potenza_kwp"]),
+        ("produzione_specifica",
+         ingressi["produzione_specifica"]),
+        ("strike_eur_kwh", ingressi["strike_eur_kwh"]),
+        ("prezzo_mercato_eur_kwh",
+         ingressi["prezzo_mercato_eur_kwh"]),
+        ("quota_incentivata_frazione",
+         ingressi["quota_incentivata_frazione"]),
+        ("om_eur_kwp_anno", ingressi["om_eur_kwp_anno"]),
+        ("capex_eur_kwp", ingressi["capex_eur_kwp"]),
+        ("vita_anni", ingressi["vita_anni"]),
+        ("tasso_frazione", ingressi["tasso_frazione"]),
+        ("tol_frazione", ingressi["tol_frazione"]),
+        ("e_immessa_kwh", bc["e_immessa_kwh"]),
+        ("e_incentivata_kwh", bc["e_incentivata_kwh"]),
+        ("capex_eur", bc["capex_eur"]),
+        ("ricavo_ferx_eur_anno",
+         bc["ricavo_ferx_eur_anno"]),
+        ("conguaglio_eur_anno",
+         bc["conguaglio_eur_anno"]),
+        ("ricavo_merchant_eur_anno",
+         bc["ricavo_merchant_eur_anno"]),
+        ("costi_eur_anno", bc["costi_eur_anno"]),
+        ("margine_eur_anno", bc["margine_eur_anno"]),
+        ("van_eur", bc["van_eur"]),
+        ("tir_frazione", bc["tir_frazione"]),
+        ("payback_anni", bc["payback_anni"]),
+        ("payback_fraz_anni", bc["payback_fraz_anni"]),
+        ("be_strike_eur_kwh", bc["be_strike_eur_kwh"]),
+        ("be_strike_eur_mwh", bc["be_strike_eur_mwh"]),
+        ("be_produzione_kwh_kwp_anno",
+         bc["be_produzione_kwh_kwp_anno"]),
+        ("co2_t_anno", bc["co2_t_anno"]),
+        ("verdetto", bc["verdetto"]),
+        ("confronto_ferx_van_eur",
+         bc["confronto"]["ferx"]["van_eur"]),
+        ("confronto_ferx_margine_eur_anno",
+         bc["confronto"]["ferx"]["margine_eur_anno"]),
+        ("confronto_ppa_van_eur",
+         bc["confronto"]["ppa"]["van_eur"]),
+        ("confronto_ppa_margine_eur_anno",
+         bc["confronto"]["ppa"]["margine_eur_anno"]),
+        ("confronto_merchant_van_eur",
+         bc["confronto"]["merchant"]["van_eur"]),
+        ("confronto_merchant_margine_eur_anno",
+         bc["confronto"]["merchant"]["margine_eur_anno"]),
+    ]
+    nomi_scenari = ("base", "strike065", "strike095",
+                    "mercato090", "capex1000", "tasso8")
+    for s, nome in zip(bc["scenari"], nomi_scenari):
+        righe.append((f"scenario_{nome}_potenza_kwp",
+                      s["potenza_kwp"]))
+        righe.append((f"scenario_{nome}_produzione_specifica",
+                      s["produzione_specifica"]))
+        righe.append((f"scenario_{nome}_strike_eur_kwh",
+                      s["strike_eur_kwh"]))
+        righe.append((f"scenario_{nome}_prezzo_mercato_eur_kwh",
+                      s["prezzo_mercato_eur_kwh"]))
+        righe.append((f"scenario_{nome}_quota_incentivata_frazione",
+                      s["quota_incentivata_frazione"]))
+        righe.append((f"scenario_{nome}_capex_eur_kwp",
+                      s["capex_eur_kwp"]))
+        righe.append((f"scenario_{nome}_capex_eur",
+                      s["capex_eur"]))
+        righe.append((f"scenario_{nome}_e_immessa_kwh",
+                      s["e_immessa_kwh"]))
+        righe.append((f"scenario_{nome}_e_incentivata_kwh",
+                      s["e_incentivata_kwh"]))
+        righe.append((f"scenario_{nome}_ricavo_ferx_eur_anno",
+                      s["ricavo_ferx_eur_anno"]))
+        righe.append((f"scenario_{nome}_conguaglio_eur_anno",
+                      s["conguaglio_eur_anno"]))
+        righe.append((f"scenario_{nome}_ricavo_merchant_eur_anno",
+                      s["ricavo_merchant_eur_anno"]))
+        righe.append((f"scenario_{nome}_costi_eur_anno",
+                      s["costi_eur_anno"]))
+        righe.append((f"scenario_{nome}_margine_eur_anno",
+                      s["margine_eur_anno"]))
+        righe.append((f"scenario_{nome}_van_eur",
+                      s["van_eur"]))
+        righe.append((f"scenario_{nome}_tir_frazione",
+                      s["tir_frazione"]))
+        righe.append((f"scenario_{nome}_payback_anni",
+                      s["payback_anni"]))
+        righe.append((f"scenario_{nome}_be_strike_eur_kwh",
+                      s["be_strike_eur_kwh"]))
+        righe.append((f"scenario_{nome}_be_strike_eur_mwh",
+                      s["be_strike_eur_mwh"]))
+        righe.append((f"scenario_{nome}_be_produzione_kwh_kwp_anno",
+                      s["be_produzione_kwh_kwp_anno"]))
+        righe.append((f"scenario_{nome}_co2_t_anno",
+                      s["co2_t_anno"]))
+        righe.append((f"scenario_{nome}_verdetto",
+                      s["verdetto"]))
+    df = _pd.DataFrame(righe, columns=["voce", "valore"])
+    return df.to_csv(index=False, sep=";")
+
+
+def mh911_demo():
+    """Demo: potenza 5000 kWp, produzione specifica 1200 kWh/kWp/anno, strike 0,080 EUR/kWh, prezzo di mercato 0,070 EUR/kWh, quota incentivata 1,0, O&M 15 EUR/kWp/anno, CAPEX unitario 800 EUR/kWp, vita 20 anni, tasso 0,05, tolleranza 0,10."""
+    return {
+        "potenza_kwp": 5000.0,
+        "produzione_specifica": 1200.0,
+        "strike_eur_kwh": 0.080,
+        "prezzo_mercato_eur_kwh": 0.070,
+        "quota_incentivata_frazione": 1.0,
+        "om_eur_kwp_anno": 15.0,
+        "capex_eur_kwp": 800.0,
+        "vita_anni": 20,
+        "tasso_frazione": 0.05,
+        "tol_frazione": 0.10,
+    }
+
+
+def mh911_demo_calcoli():
+    """Demo calcolata: E immessa 6000000, E incentivata 6000000, CAPEX 4000000, ricavo FER X 480000, conguaglio 60000, ricavo merchant 420000, costi 75000, margine 405000, VAN 1047195,19, TIR 0,0792, payback 10 anni, breakeven strike 0,0660, breakeven produzione specifica 989,93, CO2 1500, CONVIENTE."""
+    d = mh911_demo()
+    return mh911_calcola(**d)
+
+
+def demo_calcoli():
+    """Alias di mh911_demo_calcoli per compatibilita con lo schema delle schede precedenti."""
+    return mh911_demo_calcoli()
+
+
 # W915 (28/11/2026): tab910 "Ritiro
 # Dedicato (RID): vendere l'energia
 # al GSE paga?"
@@ -347419,7 +348879,7 @@ def mh503_riepilogo(contratti, r_pct, u_pct, stoccabili):
 
 
     # ---------- Tab di analisi ----------
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10, tab11, tab12, tab13, tab14, tab15, tab16, tab17, tab18, tab19, tab20, tab21, tab22, tab23, tab24, tab25, tab26, tab27, tab28, tab29, tab30, tab31, tab32, tab33, tab34, tab35, tab36, tab37, tab38, tab39, tab40, tab41, tab42, tab43, tab44, tab45, tab46, tab47, tab48, tab49, tab50, tab51, tab52, tab53, tab54, tab55, tab56, tab57, tab58, tab59, tab60, tab61, tab62, tab63, tab64, tab65, tab66, tab67, tab68, tab69, tab70, tab71, tab72, tab73, tab74, tab75, tab76, tab77, tab78, tab79, tab80, tab81, tab82, tab83, tab84, tab85, tab86, tab87, tab88, tab89, tab90, tab91, tab92, tab93, tab94, tab95, tab96, tab97, tab98, tab99, tab100, tab101, tab102, tab103, tab104, tab105, tab106, tab107, tab108, tab109, tab110, tab111, tab112, tab113, tab114, tab115, tab116, tab117, tab118, tab119, tab120, tab121, tab122, tab123, tab124, tab125, tab126, tab127, tab128, tab129, tab130, tab131, tab132, tab133, tab134, tab135, tab136, tab137, tab138, tab139, tab140, tab141, tab142, tab143, tab144, tab145, tab146, tab147, tab148, tab149, tab150, tab151, tab152, tab153, tab154, tab155, tab156, tab157, tab158, tab159, tab160, tab161, tab162, tab163, tab164, tab165, tab166, tab167, tab168, tab169, tab170, tab171, tab172, tab173, tab174, tab175, tab176, tab177, tab178, tab179, tab180, tab181, tab182, tab183, tab184, tab185, tab186, tab187, tab188, tab189, tab190, tab191, tab192, tab193, tab194, tab195, tab196, tab197, tab198, tab199, tab200, tab201, tab202, tab203, tab204, tab205, tab206, tab207, tab208, tab209, tab210, tab211, tab212, tab213, tab214, tab215, tab216, tab217, tab218, tab219, tab220, tab221, tab222, tab223, tab224, tab225, tab226, tab227, tab228, tab229, tab230, tab231, tab232, tab233, tab234, tab235, tab236, tab237, tab238, tab239, tab240, tab241, tab242, tab243, tab244, tab245, tab246, tab247, tab248, tab249, tab250, tab251, tab252, tab253, tab254, tab255, tab256, tab257, tab258, tab259, tab260, tab261, tab262, tab263, tab264, tab265, tab266, tab267, tab268, tab269, tab270, tab271, tab272, tab273, tab274, tab275, tab276, tab277, tab278, tab279, tab280, tab281, tab282, tab283, tab284, tab285, tab286, tab287, tab288, tab289, tab290, tab291, tab292, tab293, tab294, tab295, tab296, tab297, tab298, tab299, tab300, tab301, tab302, tab303, tab304, tab305, tab306, tab307, tab308, tab309, tab310, tab311, tab312, tab313, tab314, tab315, tab316, tab317, tab318, tab319, tab320, tab321, tab322, tab323, tab324, tab325, tab326, tab327, tab328, tab329, tab330, tab331, tab332, tab333, tab334, tab335, tab336, tab337, tab338, tab339, tab340, tab341, tab342, tab343, tab344, tab345, tab346, tab347, tab348, tab349, tab350, tab351, tab352, tab353, tab354, tab355, tab356, tab357, tab358, tab359, tab360, tab361, tab362, tab363, tab364, tab365, tab366, tab367, tab368, tab369, tab370, tab371, tab372, tab373, tab374, tab375, tab376, tab377, tab378, tab379, tab380, tab381, tab382, tab383, tab384, tab385, tab386, tab387, tab388, tab389, tab390, tab391, tab392, tab393, tab394, tab395, tab396, tab397, tab398, tab399, tab400, tab401, tab402, tab403, tab404, tab405, tab406, tab407, tab408, tab409, tab410, tab411, tab412, tab413, tab414, tab415, tab416, tab417, tab418, tab419, tab420, tab421, tab422, tab423, tab424, tab425, tab426, tab427, tab428, tab429, tab430, tab431, tab432, tab433, tab434, tab435, tab436, tab437, tab438, tab439, tab440, tab441, tab442, tab443, tab444, tab445, tab446, tab447, tab448, tab449, tab450, tab451, tab452, tab453, tab454, tab455, tab456, tab457, tab458, tab459, tab460, tab461, tab462, tab463, tab464, tab465, tab466, tab467, tab468, tab469, tab470, tab471, tab472, tab473, tab474, tab475, tab476, tab477, tab478, tab479, tab480, tab481, tab482, tab483, tab484, tab485, tab486, tab487, tab488, tab489, tab490, tab491, tab492, tab493, tab494, tab495, tab496, tab497, tab498, tab499, tab500, tab501, tab502, tab503, tab504, tab505, tab506, tab507, tab508, tab509, tab510, tab511, tab512, tab513, tab514, tab515, tab516, tab517, tab518, tab519, tab520, tab521, tab522, tab523, tab524, tab525, tab526, tab527, tab528, tab529, tab530, tab531, tab532, tab533, tab534, tab535, tab536, tab537, tab538, tab539, tab540, tab541, tab542, tab543, tab544, tab545, tab546, tab547, tab548, tab549, tab550, tab551, tab552, tab553, tab554, tab555, tab556, tab557, tab558, tab559, tab560, tab561, tab562, tab563, tab564, tab565, tab566, tab567, tab568, tab569, tab570, tab571, tab572, tab573, tab574, tab575, tab576, tab577, tab578, tab579, tab580, tab581, tab582, tab583, tab584, tab585, tab586, tab587, tab588, tab589, tab590, tab591, tab592, tab593, tab594, tab595, tab596, tab597, tab598, tab599, tab600, tab601, tab602, tab603, tab604, tab605, tab606, tab607, tab608, tab609, tab610, tab611, tab612, tab613, tab614, tab615, tab616, tab617, tab618, tab619, tab620, tab621, tab622, tab623, tab624, tab625, tab626, tab627, tab628, tab629, tab630, tab631, tab632, tab633, tab634, tab635, tab636, tab637, tab638, tab639, tab640, tab641, tab642, tab643, tab644, tab645, tab646, tab647, tab648, tab649, tab650, tab651, tab652, tab653, tab654, tab655, tab656, tab657, tab658, tab659, tab660, tab661, tab662, tab663, tab664, tab665, tab666, tab667, tab668, tab669, tab670, tab671, tab672, tab673, tab674, tab675, tab676, tab677, tab678, tab679, tab680, tab681, tab682, tab683, tab684, tab685, tab686, tab687, tab688, tab689, tab690, tab691, tab692, tab693, tab694, tab695, tab696, tab697, tab698, tab699, tab700, tab701, tab702, tab703, tab704, tab705, tab706, tab707, tab708, tab709, tab710, tab711, tab712, tab713, tab714, tab715, tab716, tab717, tab718, tab719, tab720, tab721, tab722, tab723, tab724, tab725, tab726, tab727, tab728, tab729, tab730, tab731, tab732, tab733, tab734, tab735, tab736, tab737, tab738, tab739, tab740, tab741, tab742, tab743, tab744, tab745, tab746, tab747, tab748, tab749, tab750, tab751, tab752, tab753, tab754, tab755, tab756, tab757, tab758, tab759, tab760, tab761, tab762, tab763, tab764, tab765, tab766, tab767, tab768, tab769, tab770, tab771, tab772, tab773, tab774, tab775, tab776, tab777, tab778, tab779, tab780, tab781, tab782, tab783, tab784, tab785, tab786, tab787, tab788, tab789, tab790, tab791, tab792, tab793, tab794, tab795, tab796, tab797, tab798, tab799, tab800, tab801, tab802, tab803, tab804, tab805, tab806, tab807, tab808, tab809, tab810, tab811, tab812, tab813, tab814, tab815, tab816, tab817, tab818, tab819, tab820, tab821, tab822, tab823, tab824, tab825, tab826, tab827, tab828, tab829, tab830, tab831, tab832, tab833, tab834, tab835, tab836, tab837, tab838, tab839, tab840, tab841, tab842, tab843, tab844, tab845, tab846, tab847, tab848, tab849, tab850, tab851, tab852, tab853, tab854, tab855, tab856, tab857, tab858, tab859, tab860, tab861, tab862, tab863, tab864, tab865, tab866, tab867, tab868, tab869, tab870, tab871, tab872, tab873, tab874, tab875, tab876, tab877, tab878, tab879, tab880, tab881, tab882, tab883, tab884, tab885, tab886, tab887, tab888, tab889, tab890, tab891, tab892, tab893, tab894, tab895, tab896, tab897, tab898, tab899, tab900, tab901, tab902, tab903, tab904, tab905, tab906, tab907, tab908, tab909, tab910 = st.tabs(["⏱️ Profilo giornaliero", "🔥 Heatmap oraria", "⚡ Fasce F1/F2/F3", "📋 Tabella dati", "⚠️ Rischio & Durata", "🔋 Arbitraggio Batteria", "📊 Base/Peak mensile", "💰 Costo fornitura", "📈 MtM hedging", "🔥 Spark spread", "📐 Shaping curva", "📅 Weekend", "☀️ Price capture", "📉 Volatilità", "🗓️ YoY", "⬇️ Prezzi negativi", "↕️ Spread intra-day", "📍 Picchi di prezzo", "📆 Settimana tipo", "📉 Curva durata", "🎯 Concentrazione costo", "🔄 Shifting carico", "🎯 Finestre di acquisto", "🗓️ Stagionalità", "💼 Budget tracker", "🎚️ Sensitività profilo", "🎲 VaR costo (MC)", "🔝 Top giorni di costo", "🎛️ Fasce ottimali", "📈 Autocorrelazione", "🧪 Stress test", "🔮 Forecast prezzo", "⚡ Rampe di prezzo", "🔁 Persistenza sopra soglia", "📆 Spread calendario", "🧩 Decomposizione", "📊 Sequenze", "💡 Valore flessibilità", "🕐 Top ore di costo", "🕯️ Candele OHLC", "📉 Crolli & recuperi", "🔄 Mean reversion", "📦 Strip forward", "🌡️ Climatologia prezzo", "🔀 Stabilità profilo", "⚖️ Fisso vs indicizzato", "🛡️ Cap & Floor", "🧾 Stima bolletta", "🧮 Margine fornitore", "🌉 Ponte budget", "🧬 Driver del costo", "🎯 Hedge ratio", "📏 Shape premium", "💸 Sbilanciamento", "🏭 Costo CO₂", "🛡️ Expected Shortfall", "⚡ Potenza di picco", "🏭 Costo per turno", "🧲 Concentrazione per fascia", "⏰ Ora di punta", "🧠 Efficienza profilo", "🪟 Finestra ottimale", "💹 Margine per impianto", "🔌 Picchi coincidenti", "🔗 Correlazione impianti", "🪜 Curva di merito", "🗓️ Giorni tipo", "📐 Struttura a termine", "🚨 Giorni critici", "🪜 Tranche di acquisto", "📊 Distribuzione prezzi", "⏳ Timing del costo", "🚨 Anomalie di prezzo", "🎯 Backtest ordini limite", "📜 Take-or-pay", "🔋 Sizing batteria", "🔔 Alert personalizzati", "☀️ Autoconsumo FV", "➕ Nuovo carico", "⛽ Fuel switching", "🔥⚡ Power-to-heat", "🗻 Valore idro", "🤝 PPA vs merchant", "⚡ Carico interrompibile", "🔌 Tolling agreement", "🔧 Fermo impianto", "📊 Profilo di carico", "🧪 Shock di scenario", "🪫 Degrado batteria", "⚫ Dark spread", "🏗️ LCOE vs prezzo", "🔧 Payback efficienza", "💰 Opzioni sul prezzo", "🔀 Opzione spark spread", "🔛 Dispatch ottimale", "🏭 Dispatch di portafoglio", "🌀 Opzione swing", "📊 Greche opzioni", "🌀 Opzione asiatica", "🎯 Strategie opzionarie", "🗓️ Opzione Bermudiana", "🛡️ Opzione barriera", "🔭 Opzione lookback", "🪆 Opzione composta", "🪙 Opzione digitale", "🧭 Opzione chooser", "⏳ Opzione forward start", "🌡️ Opzione quanto", "🗽 Opzione americana", "🟣 Opzione rainbow", "🔌 Ricarica EV ottimale", "🔀 Spread transfrontaliero", "🛢️ Stoccaggio gas", "🛢️📈 Stoccaggio estrinseco", "🧾 Comparatore tariffe", "📤 Il mio carico", "🗓️ Calendario del costo", "🎯 Fixing advisor", "📉 Margin call", "📈 Frontiera di fissazione", "🎰 Ventaglio di prezzo", "⚡ Rischio quanto", "🕰️ Lag di indicizzazione", "💱 Costo in franchi", "🌱 Garanzie d'origine", "⚡ Ricavi da riserva", "🛡️ CVA controparte", "🔋 LCOS batteria", "📊 Attribuzione P&L", "📉 Drawdown MtM", "🧪 Test efficacia hedge", "🕐 Volatilità intraday", "🔀 Regimi di prezzo", "📑 Report di periodo", "📏 Premio di rischio", "🎄 Effetto festività", "🎯 Radar prezzo obiettivo", "📝 Riconciliazione fattura", "🔍 Qualità dati", "🔗 Beta gas-power", "🌊 Volatilità a termine", "🚨 Indice di stress di mercato", "📊 Efficienza del fixing", "⏳ Baricentro del costo", "⚡ Energia reattiva", "⚡ Potenza impegnata", "🔄 Rollover coperture", "🔋 Peak shaving", "🌀 Esponente di Hurst", "🎯 Tornado sensibilità", "📈 Segnali tecnici", "⚠️ Rischio orario", "👥 Profili tipo", "🎯 Accuratezza forecast", "🌡️ Normalizzazione climatica", "📏 EnPI energetico", "🌍 Impronta CO₂", "📍 Event study", "☀️ Business case rinnovabile", "💧 Idrogeno verde", "📦 Rischio volume", "💰 Prezzo fisso equo", "🏭 Costo per sito", "⚡ Elasticità domanda", "📊 Fattore di carico", "🔥 Heat rate implicito", "🔌 Diversità di carico", "🌫️ Dunkelflaute", "🌞 Hellbrise", "🪜 Scala di copertura", "📏 Test di stazionarietà", "⛓️ Cointegrazione", "🔀 Causalità di Granger", "⏮️ Anticipo gas→power", "🎯 Matrice costo giorno×ora", "🛠️ Fermo manutenzione", "⚖️ Autoproduzione vs acquisto", "⚡ Flessibilità oraria", "🕰️ Orologio del prezzo", "📊 Quantili orari", "📆 Curva forward attesa", "⏳ Costo del ritardo", "💸 Slippage di esecuzione", "🪙 Revenue stacking", "💨 CO₂ implicita", "🏔️ Pompaggio", "🕐 Matching orario PPA", "🤝 Comunità energetica", "⚡🔥 Cogenerazione (CHP)", "⏸️ Curtailment rinnovabile", "🎯 Strategia di offerta", "⚡ Remunerazione capacità", "💨 Cattura CO₂ (CCS)", "🧬 Fattori di forma (PCA)", "🛡️ Copertura proxy", "🔋 Business case accumulo", "📊 KPI di performance", "🎲 VaR di portafoglio", "📊 Basis risk", "🌀 Rolling VaR", "📅 Radar scadenze contratti", "⚖️ Concentrazione controparte", "💧 Costo di liquidazione", "⏳ Opzione di differimento", "🏦 Dimensionamento debito (DSCR)", "🎯 Competitività offerta", "🌡️ Gradi giorno", "📊 Confronto fornitori", "💸 Sconto pronta cassa", "🤝 Scoring offerte PPA", "🎖️ Certificati Bianchi (TEE)", "🚪 Costo di uscita contratto", "🔄 Rinnovo vs switch fornitore", "📉 Backtest offerta indicizzata", "🛡️ Robustezza offerta", "💰 VAN offerte pluriennali", "🎯 Break-even offerte", "🔁 Opzione di estensione", "🚨 Anomalie di carico", "🌍 Costo CBAM stimato", "⚡ Oneri di dispacciamento", "💶 Oneri generali", "📦 Componenti trasporto & misura", "💡 Cessione eccedenze", "🔁 Scambio sul posto (SSP)", "🧾 Accise e IVA", "🦆 Duck curve", "🌍 Emissioni marginali (MEF)", "💡 Valore del forecast", "🧮 Budget di rischio", "🔍 Qualità dati (gap & outlier)", "🧮 Concentrazione temporale (HHI)", "💧 Waterfall del costo", "🎯 Score di timing", "🔁 Correlazione carico-prezzo", "📊 Curva di carico residua", "⚡ Flessibilità implicita", "🌙 Baseload notturno", "📊 Probabilità sforamento budget", "📋 Checklist gara fornitura", "🗺️ Mappa prezzo×carico", "⚡ Potenza impegnata ottimale", "⏱️ Picchi quartorari (15')", "🧾 Acconto & conguaglio", "💳 Conguaglio a rate", "🛡️ Deposito cauzionale", "🔄 Voltura e subentro", "💲 Interessi moratori & ritardo pagamenti", "🔌 Preventivo allacciamento", "💸 Capitale circolante", "⚡ Energia reattiva & penali cosφ", "⚖️ Bilancio energetico", "🌑 Costo interruzioni (VoLL)", "♨️ Recupero calore di scarto", "⛽ Capacità gas giornaliera", "⚡ Perdite di rete", "🔥 Teleriscaldamento vs caldaia", "🌿 Clean spread (con CO₂)", "🇮🇹 PUN da prezzi zonali", "❄️ Pompa di calore vs caldaia", "🏢 PUE & costo data center", "🔌 Gruppo elettrogeno vs blackout", "🚗 Flotta aziendale: TCO diesel vs elettrico", "📜 Garanzie di origine: costo del 100% rinnovabile", "♻️ Fine vita FV: revamping vs dismissione", "🌾️ Agrivoltaico: doppio reddito", "🟢 Biometano: business case", "🌬️ Eolico onshore: business case", "🌊 Idroelettrico run-of-river: business case", "🔥 Geotermia profonda: business case", "☀️ Solare termodinamico (CSP): business case", "🌬️ Eolico offshore: business case", "☀️ Fotovoltaico utility-scale: business case", "⚛️ Nucleare SMR: business case", "📊 Posizione vs limiti di rischio", "💧 Cash flow at risk (CFaR)", "⚡ Aste MI: scostamenti vs MGP", "🌡️ Stress climatico: domanda e prezzo", "🌪️ Derivati meteo: pricing HDD/CDD", "🚢 LNG vs gasdotto: costo delivered", "🛢️ Crack spread: margine raffinazione 3-2-1", "🧪 Margine petrolchimico: nafta → etilene", "🛢️ Carry petrolio: contango & stoccaggio fisico", "🏭 Unit commitment CCGT: accendere o no?", "🛛️ Differenziali greggio: sweet vs sour", "⛽ Basis gas TTF–PSV", "🚢⚡ Rigassificazione GNL: margine terminale", "⚡🔥 Clean spark spread: margine centrale a gas", "⚫🔥 Clean dark spread: margine centrale a carbone", "🔀💰 PTR transfrontaliero: vale il prezzo d'asta?", "📊💹 Sharpe & Sortino: la strategia rende davvero?", "🪓📊 Component VaR: quale posizione tagliare per prima?", "🛡📉 Hedge ratio ottimale: quanto coprire con i futures?", "🧪📉 Backtest del VaR: il modello tiene?", "🧪🛡 Backtest dell'ES: la coda e' sottostimata?", "🪓🛡 Component ES: chi contribuisce alla coda?", "➕📊 Marginal VaR: quanto rischio aggiunge il nuovo trade?", "🚦📏 Limite VaR: quanto margine resta?", "🧪⚡ Stress test: quanto perde il book negli scenari?", "🧮📊 Rapporto di diversificazione: quanto rischio risparmia il book?", "🛡️🔍 Rischio di modello: quale VaR credere?", "✂️📉 Incremental VaR: quanto rischio togli chiudendo la posizione?", "🧱📉 Capacità VaR: quanto nozionale puoi ancora aggiungere?", "🗂️📊 VaR per segmento: dove si concentra il rischio?", "🎯🛡 Risk budgeting: il book rispetta i target?", "💎📊 RAROC: il rendimento ripaga il rischio?", "🌊📉 Expected Shortfall: la perdita oltre il VaR", "💥📈 Stress di correlazione: quanto sale il VaR se si rompono?", "🎯💥 Rho critica: a quale correlazione il VaR tocca il limite?", "💧📉 LVaR: il VaR corretto per il costo di liquidazione", "📐📉 Cornish-Fisher: il VaR corretto per skew e code grasse", "📐🌊 Expected Shortfall con Cornish-Fisher: la coda oltre il VaR con code grasse", "📉💥 VaR rotto: la probabilita' di breccia con code grasse", "⏳📉 VaR multi-orizzonte: lo scaling con autocorrelazione dei rendimenti", "🏔️📉 Valori estremi (Hill): il VaR oltre il massimo storico", "🌊📉 POT-GPD: il VaR dalla coda paretiana oltre soglia", "🧠📉 CAViaR: il VaR adattivo che impara dai rendimenti", "🌀📉 Copula t-Student: il VaR che vede le code muoversi insieme", "🎛📉 FHS: il VaR con la volatilita' di oggi", "⚙️📉 GARCH(1,1): la volatilita' che ricorda", "🧪📉 Backtest VaR: il modello resiste al tempo?", "🎯📉 Convergenza forward: il forward indovina lo spot?", "🔄📉 Half-life di mean reversion: lo spot torna alla media?", "Ω📊 Omega ratio: oltre Sharpe e Sortino", "📈📉 Calmar ratio: il rendimento che paga il drawdown", "🩹 Pain index e Pain ratio: il dolore medio oltre il peggio", "🛟 Sterling ratio: il Calmar mediato sui peggiori drawdown", "🔻 Burke ratio: il drawdown penalizzato al quadrato", "🌊📉 CDaR: il drawdown medio oltre la soglia (il VaR dei drawdown)", "🔍📉 Martin ratio: il Calmar che guarda tutto il dolore", "⛵ Tempo di recupero: quanto resta sott'acqua l'equity", "🎯 Information ratio: la strategia batte davvero il benchmark?", "📊 Capture ratio: quanto cattura la strategia nei mercati su e giù?", "🎯 Hit rate: quanto spesso la strategia batte il benchmark?", "📏 Tracking error: quanto si discosta la strategia dal benchmark?", "📉 Max drawdown relativo: quanto si scende sotto il benchmark?", "📐 Treynor & Jensen: il premio per unita' di rischio sistematico", "⚖️ M² Modigliani: il rendimento a parita' di rischio col benchmark", "📉 Sortino ratio: il rendimento per unità di rischio al ribasso", "📉 Calmar ratio: il rendimento annuo per unità di max drawdown", "📐 K-ratio: la regolarità della crescita dell'equity", "🎯 Volatilità target: il sizing a volatilità costante", "📐 Kelly criterion: il sizing ottimale dall'edge stimato", "🎲 Risk of ruin: probabilita' di toccare una barriera di drawdown", "🎯 Sizing anti-rovina: f massima con ROR vincolato", "📊 Monte Carlo: distribuzione del capitale dopo N trade", "VaR & Expected Shortfall del P&L dopo N trade", "Kelly con costi di trading: sizing netto", "Frazione di Kelly: half-Kelly e trade-off crescita/volatilità", "Kelly robusto: sizing con edge incerta", "Kelly con portafoglio: due posizioni simultanee", "Kelly con correlazione: due posizioni correlate", "Kelly adattivo: win-rate rolling e size dinamica", "Kelly con controllo drawdown: sizing frazionato al drawdown", "Kelly con target di volatilità: sizing riscalato sulla vol", "Kelly bayesiano: sizing con win-rate posterior", "Kelly con lotti interi: sizing discreto e drag di arrotondamento", "Kelly con stop-loss: sizing con perdita troncata", "Kelly con take-profit: sizing con vincita troncata", "Kelly frazionario (fractional Kelly): λ·f*", "Rischio di rovina (risk of ruin): probabilita' di rovina prima del target", "Kelly con tre esiti: sizing con vincita, perdita parziale e perdita piena", "Kelly con limite di posizione: sizing con cap f_max", "Kelly con vincoli multipli: cap, lotti, stop e drawdown", "Kelly con incertezza: haircut bayesiano sulla p stimata", "Kelly su N trade: raddoppio, dimezzamento e crescita attesa", "Kelly: mappa di sensibilità f* e crescita su (p, b)", "Kelly su ritorni continui: f* = μ/σ² e volatility drag", "Kelly con costi di transazione: f* netto = (μ-c)/σ²", "Kelly e drawdown: probabilità di toccare un max drawdown", "Kelly frazionario: frazione ottima per un budget di volatilità", "Monte Carlo: VaR e Expected Shortfall di una posizione power", "Kelly con limite VaR: sizing con vincolo di perdita massima", "Component VaR: contributo al rischio per posizione", "Component ES: contributo al rischio di coda per posizione", "Shock correlazioni: stress test sul rischio di coda", "Backtest VaR di Kupiec: copertura e likelihood ratio", "Reverse stress test: quanto shock regge il limite?", "Mappa di rottura: superficie VaR su shock congiunti vol+corr", "Liquidity-adjusted VaR: VaR + costo di liquidazione", "Component VaR: attribution del VaR per asset", "Hedge VaR: copertura ottimale con futures", "Jump VaR: VaR con salti di prezzo (Merton)", "Delta-Gamma VaR: VaR parametrico di una posizione con opzioni", "Expected Shortfall: misura di rischio coerente", "VaR ed ES con code pesanti (t-Student)", "🌈📉 Misura spettrale: l'ES pesato con l'avversione al rischio", "🧲📈 Misura entropica: rischio con avversione costante (CARA)", "🌀📈 Wang transform: misura distorsiva del rischio", "🎯📈 EVaR: il bound di Chernoff piu' conservativo", "🔀📊 RVaR: la media dei quantili tra VaR ed ES", "🎯📊 Median Shortfall: la mediana della coda, robusta tra VaR ed ES", "🎯📉 LPM: il rischio downside contro un target", "📐⚖ Expectile: la misura di rischio elicitabile e coerente", "🌀 Distortion risk measures: VaR, ES e Wang da un'unica formula", "📊 Spectral risk measure: VaR ponderato dal tuo spettro di avversione", "🔀 Entropic risk measure: avversione esponenziale al rischio", "🎯 Contributi di rischio ES: allocazione di Eulero del portafoglio", "🔱 Risk parity: pesi a parità di contributo di rischio (risk budgeting)", "🎯 Numero effettivo di scommesse (ENB): quante posizioni indipendenti hai davvero?", "📈 Massima diversificazione (MD): i pesi che massimizzano il rapporto DR", "🛡️ Minima varianza (MV): i pesi che minimizzano la volatilità di portafoglio", "🎯 Sharpe massimo (MS): i pesi che massimizzano il rendimento per unità di rischio", "🎯 Rendimento target (TR): minima varianza a rendimento atteso fissato", "κ Kappa ratio: un'unica famiglia per Omega e Sortino", "📏 Tail ratio: la coda destra contro la sinistra", "🔄 Recovery factor: quanto rende ogni euro di drawdown", "💢 Pain index: il dolore che serve per il rendimento", "🛟 Sterling ratio: quanto rende contro i K peggiori drawdown", "⚖ Gain-to-Pain ratio: quanto guadagno per ogni euro perso", "🌊 Volatility drag: quanto rendimento mangia la volatilita'", "🎯 Omega ratio: quanto upside prendi per ogni euro di downside", "📐 Sharpe corretto: il rendimento per unita' di rischio con code grasse", "🎯 Probabilistic Sharpe ratio: lo Sharpe e' davvero significativo?", "🎯 Deflated Sharpe ratio: lo Sharpe sopravvive ai backtest multipli?", "🎚️ Kappa ratio: Omega e Sortino sono lo stesso strumento", "🔺 Farinelli-Tibiletti: Omega e upside potential in un'unica formula", "📊 Rachev ratio: tutta la coda destra contro tutta la coda sinistra", "⭐ STAR ratio: il rendimento medio contro la perdita attesa di coda", "📈 Gain-Loss ratio: guadagno atteso contro perdita attesa", "📉 Ulcer Performance Index (Martin ratio): il rischio drawdown contro il rendimento", "🎯 Calmar ratio: il rendimento medio contro il peggior drawdown", "🔃 MAR ratio: il rendimento composto contro il peggior drawdown", "🤕 Pain ratio: il rendimento medio contro il drawdown medio", "🚀 Upside Potential ratio: il guadagno atteso contro la downside deviation", "🔀 Sequence risk: l'ordine dei rendimenti cambia il drawdown", "🛡 CDaR: la perdita media dei peggiori drawdown", "⏱️ Tempo sott'acqua: durata dei drawdown e recupero", "🎯 Attribuzione del drawdown: chi ha causato il peggior calo", "🔄 Recupero dal drawdown: quanto rimbalzo serve per tornare al picco", "📐 Calmar ratio: rendimento per unita' di peggior perdita", "⚖️ Sortino ratio: rendimento per unita' di volatilita' negativa", "🧮 Omega ratio: guadagni pesati contro perdite pesate", "📉 Burke ratio: rendimento per unita' di drawdown quadratico", "🎯 Kappa ratio (Kappa-3): rendimento per unita' di coda cubica", "📈 Martin ratio: rendimento per unita' di Ulcer Index", "📈 Sterling ratio: rendimento per unita' di drawdown medio annuo", "🩹 Pain ratio: rendimento per unita' di dolore medio (Pain Index)", "📉 CDaR ratio: rendimento per unita' di coda media (Conditional Drawdown-at-Risk)", "🎯 Drawdown-at-Risk (DaR): la soglia di drawdown superata solo nell'alpha% dei casi", "📈 Recovery Factor: profitto totale per unita' di peggior drawdown", "📐 Calmar geometrico: CAGR composto per unita' di peggior drawdown", "💹 Gain-to-Pain ratio: guadagni totali per ogni punto perso", "🏞️ Lake ratio: l'area del dolore sotto il picco", "🌀 Rolling drawdown: il peggior calo in ogni finestra", "📏 Variance ratio: il prezzo segue un random walk?", "⛓️ Johansen: power e gas cointegrati?", "🔗 ECM: quanto in fretta power torna all'equilibrio col gas?", "💥 Risposta allo shock: di quanto uno shock del gas muove power?", "📜 Scomposizione storica: cosa ha mosso davvero il prezzo power?", "🌊 Spillover gas↔power: chi trasmette e chi riceve gli shock?", "📈 Previsione VECM(1): dove vanno power e gas nei prossimi H giorni?", "📊 Backtest VECM(1): il modello batte il random walk?", "⚖️ Lo spread è stazionario? Test ADF", "🔮 Quando rientra lo spread? Forecast mean-reversion", "💰 Vale la pena tradare il rientro? P&L atteso del trade", "📐 Quanto puntare sul rientro? Sizing Kelly del trade", "⚠️ Quanto posso perdere? VaR del trade dimensionato", "🧪⚠️ Stress test del trade: VaR sotto shock", "🛑 Stop & target: dove chiudere il trade", "🧭 Ottimizza stop/target: i migliori k", "⏳ Time stop: uscire se non succede niente", "🔀 Scale-out: tutto insieme o a pezzi?", "🧺 Portafoglio: quanti trade insieme?", "📐 Correlazione: la diversificazione è reale?", "💸 Costi veri: l'edge sopravvive al netto?", "📅 L'edge annualizzato: il trade si ripete?", "📉 VaR annuale: quanto capitale di rischio?", "📊 VaR per segnale: chi mangia il capitale?", "📈 Expected Shortfall: quanto perdi quando perdi?", "🎯 Risk budgeting: ogni segnale si guadagna il suo capitale", "🔔 Drift dei budget: quando ribilanciare?", "🔁 Ribilanciare: i nuovi pesi post-shock", "⏰ Frequenza di ribilanciamento", "💰 Costo di esecuzione: quanto costa davvero ruotare", "🎯 Calibrazione: previsto vs realizzato", "⏳ Scheduling di esecuzione", "📉 Implementation shortfall: scomponi il costo realizzato", "🏦 Costo del margine: il capitale fermo al clearing", "📞 Margin call: variazione margine e buffer di liquidità", "📏 DV01 del portafoglio forward: sensibilità del MtM a uno shift parallelo della curva", "🗓️ Ladder delle scadenze: profilo temporale di volumi, MtM e DV01", "🧪💥 Shock di curva: P&L del portafoglio sotto scenari di prezzo", "⏳ Theta del portafoglio forward: quanto vale il passare del tempo", "🏦 Rho del portafoglio forward: il MtM sotto il tasso d'interesse", "🧾🔍 P&L spiegato dalle greche: theta, delta e rho contro il ΔMtM realizzato", "📉 VaR ed Expected Shortfall del portafoglio forward: il rischio giornaliero", "🌪️📉 Stressed VaR: il VaR sotto volatilità stressata", "🪓🌪️ Component Stressed VaR: quale linea tagliare sotto stress?", "🪓🌊 Component Stressed ES: chi alimenta la coda sotto stress?", "🛡️🌪️ Copertura dello Stressed ES: quanto hedgiare per rientrare nel limite?", "⏳🌪️ Decadimento dello stress: aspettare o coprire?", "💸⏳ Costo dell'attesa: il budget di rischio consumato", "🚨⏳ Monitoraggio dell'attesa: il trigger di escalation", "🛡️📋 Esecuzione della copertura: il piano ordini", "📊✅ Verifica della copertura: il piano ha funzionato?", "🔓🛡️ Rilascio della copertura: quando alleggerire l'hedge?", "📓 Blotter delle coperture: registro operazioni", "🎯 Regret della copertura: fissato vs spot", "📑 Efficacia contabile: dollar-offset delle coperture", "🛑 De-designazione: continuare o chiudere la copertura?", "⚖️ Ribilanciamento: aggiustare l'hedge ratio senza de-designare", "📦 Cost-of-carry: scomponi il premio del forward", "📊📓 Diario dell'inefficacia: OCI vs P&L per periodo", "♻️ Recycling OCI: rilascio della riserva a P&L", "📉 Regressione di efficacia (OLS)", "🔭 Test prospettico di efficacia (scenari forward)", "📝 Documentazione della copertura (IFRS 9)", "🧾 Scritture contabili (IFRS 9)", "📋 Informativa IFRS 7 (coperture)", "📉 Sensibilità al rischio di mercato (IFRS 7.40)", "📒 Rollforward riserva cash-flow hedge (OCI)", "🧪 Test retrospettivo di efficacia (look-back)", "📅 Piano di recycling futuro (proiezione release OCI→P&L)", "🛑 Cessazione della copertura (hedge discontinuation)", "⏳ Costo della copertura (time value, IFRS 9)", "🧩 Componenti di rischio designati (IFRS 9)", "➡️ Forward element escluso (IFRS 9)", "⚠️💳 Rischio di credito che domina (IFRS 9)", "🔁 Aggregated exposure (esposizione aggregata, IFRS 9 6.3.4)", "🧱 Basis adjustment (adeguamento del costo, IFRS 9 6.5.11)", "⚖️📋 Hedge ratio designato (IFRS 9 6.4.1(c)(iii))", "🔀📊 Tipo di copertura (IFRS 9 6.5.2)", "🧪📐 Derivato ipotetico (IFRS 9 B6.5.5)", "⚖️🔄 Ribilanciamento (IFRS 9 6.5.5)", "⚖️🧺 Posizione netta (IFRS 9 6.6)", "⚖️📉 Ammortamento adeguamento FV hedge (IFRS 9 6.5.10)", "⚖️🔌 Own-use exemption NPNS (IFRS 9 2.4)", "⚖️⏹️ Cessazione hedge accounting (IFRS 9 6.5.12)", "🔗📄 Derivati incorporati (IFRS 9 4.3)", "⚖️📶 Gerarchia fair value (IFRS 13)", "🧾💸 SPPI test (IFRS 9 4.1.2(b))", "📉⏳ ECL a 3 stadi (IFRS 9 5.5)", "📐📊 Tasso di interesse effettivo (IFRS 9 5.4.1)", "🏦📋 Business model assessment (IFRS 9 4.1.1/4.1.2(a))", "🔁🏦 Modifica di passività (IFRS 9 3.3.2)", "🏭📤 Cessione crediti (IFRS 9 3.2)", "🛡️📑 Informativa rischio di credito (IFRS 7.35)", "💧📋 Informativa rischio di liquidità (IFRS 7.39)", "🔁📂 Reclassifica attività finanziarie (IFRS 9 4.4)", "⚠️💰 Inadempimenti e violazioni covenant (IFRS 7.18-19)", "⚖️📑 Compensazione attività/passività finanziarie (IFRS 7.13A-13F)", "📊📋 P&L per categoria (IFRS 7.20)", "🏦📥 Collateral & garanzie reali (IFRS 7.15)", "🔄📤 Trasferimenti di attività finanziarie (IFRS 7.42A-42H)", "📒➡️ Rollforward fondo svalutazione crediti (IFRS 7.16)", "⏰📉 Crediti scaduti non deteriorati (IFRS 7.37)", "💲📊 Fair value vs valore contabile (IFRS 7.25)", "🧾📊 Valore contabile per categoria (IFRS 7.8)", "🏛️💳 Rischio di credito proprio su passività FVTPL (IFRS 7.9-7.10)", "💧📉 Scadenze delle passività finanziarie (IFRS 7.39)", "🏦🔑 Garanzie reali acquisite in possesso (IFRS 7.38)", "📊🕐 Day-1 P&L differito (IFRS 7.27)", "🛡️📊 Risk appetite & limiti (IFRS 7.33-7.34)", "📐⚖️ Fair value: movimenti livello 3 (IFRS 7.28)", "🏷️📋 Fair value: eccezioni e approssimazioni (IFRS 7.29)", "🗂️⚠️ Concentrazioni di rischio (IFRS 7.32)", "📊🔀 Trasferimenti tra livelli fair value (IFRS 7.30)", "💸📊 FVA: funding valuation adjustment del portafoglio", "🧾📝 Informativa sull'hedge accounting (IFRS 7.24A-24F)", "🧭📊 Esposizioni ai rischi e origine (IFRS 7.31)", "💳📊 DVA: debit valuation adjustment del portafoglio", "🏦📏 Limiti di credito controparte (fido)", "📊⚖️ Rappresentativita' analisi di sensibilita' (IFRS 7.41-7.42)", "📊🔬 Fair value: metodi e assunzioni (IFRS 7.27)", "📊🎯 Sensibilita' fair value livello 3 (IFRS 7.27(h))", "📊🏦 XVA: CVA + DVA + FVA + KVA + ColVA (aggiustamenti di valutazione)", "📊🈤 Riclassifiche di attività finanziarie (IFRS 7.12B-12D)", "📊📉 Utili/perdite da derecognition di attività al costo ammortizzato (IFRS 7.20A)", "💸📊 Proventi e oneri da commissioni (IFRS 7.17)", "🛡️📊 Esposizione max al rischio di credito (IFRS 7.36)", "🔗📊 Fair value hedges del rischio di credito (IFRS 7.11)", "📊⚠️ Fonti di inefficacia delle coperture (IFRS 7.24D)", "💶📊 Inefficacia a P&L per tipo di copertura (IFRS 7.24G)", "📊🔄 Importi a OCI e riciclo a P&L (IFRS 7.24E)", "📊🗂️ Strumenti di copertura per categoria di rischio (IFRS 7.24F)", "📊📦 Elementi coperti per categoria di rischio (IFRS 7.24B)", "📊⚡ Premio di rischio forward (ex-post)", "🔌💰 Rendita da congestione (congestion rent)", "📊📅 Flussi di cassa futuri coperti (IFRS 7.24C)", "🏭🤝 EPC: rendimento energetico garantito (ESCO)", "📊↔️ Bid-ask spread e costi di transazione", "💱📉 Rischio cambio: costo EUR del procurement in USD", "🔄📐 Convertitore unità di misura energia e prezzi", "📜⚖️ CfD a due vie: payoff, MtM e sensibilità", "🔌📉 LoLE & EENS: adeguatezza del parco di generazione", "🧾⚖️ M&V IPMVP: verifica dei risparmi energetici", "🔋⏱️ Dispatch ottimale accumulo day-ahead", "📉⏳ Curva di durata prezzi", "🧱📐 Bootstrap curva forward (mensile→oraria)", "🔌📏 ELCC: capacity credit delle rinnovabili", "⚡🏛️ Asta del mercato della capacità: clearing e de-rating", "🔥📈 Spark/Dark spread: margini di generazione (clean)", "💱⛽ Prezzo CO₂ di switch: gas vs carbone", "🚢⛽ Bunker fuel: VLSFO vs LNG vs metanolo vs ammoniaca", "🌍🏠 ETS2: costo carbonio per edifici & trasporti", "🌍📉 MACC: curva dei costi di abbattimento CO₂", "🪵 Biomassa legnosa: business case (CHP)", "🧊 Accumulo termico (TES): peak-shaving del calore", "🔌🔋 V2G: ricavi da vehicle-to-grid", "🏦📊 WACC: costo del capitale per progetti energetici", "📊💨 P50/P90: incertezza della producibilità rinnovabile", "⚡📊 Profile cost: il costo della forma", "☀️🔌 Rapporto DC/AC: clipping vs capex", "🌐⚡ Integration cost: profile + balancing + grid", "🌬️♻️ Repowering eolico: più MWh dagli stessi MW", "☀️🧹 Soiling & degrado FV: quanto perdi senza pulire i pannelli", "⚡🔀 Redispatch: costi e ottimo della congestione", "☀️📐 Tilt & orientamento FV: l'angolo che massimizza il rendimento", "🔌🚗 Colonnine di ricarica pubblica: il business case", "🌬️📦 CAES: l'accumulo ad aria compressa", "🔋♻️ Second-life: batterie EV → storage stazionario", "☀️🪞 FV bifacciale: il guadagno posteriore ripaga il sovraccosto?", "🟢📄 PPA vs merchant: il prezzo fisso vale lo sconto?", "🌀 Volano (flywheel): accumulo cinetico per FCR e servizi di rete", "🔋🌊 Batterie a flusso (VRFB): accumulo long-duration", "⛽🌱 Biocarburanti (HVO): il premium per decarbonizzare", "🔋🧂 Batterie al sodio (Na-ion): l'accumulo senza litio conviene?", "📐 LACE: il costo che la rete evita (il vero valore di un impianto)", "🧪 LCOH: il costo dell'idrogeno verde (quando l'elettrolisi conviene)", "💧⚗️ Blending idrogeno in rete gas: il premium per decarbonizzare", "🔥⛽ Metanazione (Power-to-Methane): il metano sintetico da CO2 catturata", "⚗️💚 Power-to-Ammonia: l'ammoniaca verde da H2 (Haber-Bosch)", "🧪⛽ Power-to-Methanol: il metanolo verde da CO₂ (sintesi catalitica)", "✈️⛽ Power-to-SAF: il cherosene sintetico da CO₂ (Fischer-Tropsch)", "🏭💚 Power-to-Steel: l'acciaio verde da H2 (DRI)", "💧🗄️ Stoccaggio H2: lo storage idrogeno rende? (caverna salina)", "🚚💧 Trasporto H2: pipeline, trailer o liquido? (logistica idrogeno)", "🌬️🏭 Direct Air Capture: il costo della CO2 dall'aria", "💧🌊 Desalinizzazione RO: il costo dell'acqua dall'energia", "🌱⚗️ BECCS: bioenergia con cattura CO2 (rimozione netta)", "⚓ Cold ironing: elettrificare le navi in banchina", "🔷 Idrogeno turchese: la pirolisi del metano", "🔵 Idrogeno blu: il reforming con cattura CO2 (SMR+CCS)", "🏛️🎯 Aste FER-X: a che strike conviene partecipare?", "🩷 Idrogeno rosa: l'elettrolisi alimentata dal nucleare", "🤍 Idrogeno bianco: l'H2 naturale dal sottosuolo", "💛 Idrogeno giallo: l'elettrolisi alimentata dal fotovoltaico", "🧪🛢️ LOHC: l'idrogeno nei liquidi organici", "♻️🔥 Termovalorizzatore: il business case waste-to-energy", "🧊❄️ Telerifreddamento (district cooling): centrale frigorifera vs chiller", "⚡🏭 VPP (Virtual Power Plant): aggregare la flessibilità distribuita", "🔥♨️ Waste heat data center: il calore di scarto diventa teleriscaldamento", "🤖⚡ Inferenza AI: dal MW delle GPU al costo per milione di token", "🏭📋 Diagnosi energetica: audit e piano di efficientamento", "🔧⚙️ Motori elettrici: l'inverter paga?", "🌬️🔧 Aria compressa: quanto costano le perdite?", "🔌📉 Trasformatore: quanto costano le perdite a vuoto?", "💡 Relamping LED: il passaggio a LED paga davvero?", "❄️ Free cooling: quanto vale il freddo gratis?", "🔥 Caldaia a condensazione: il retrofit paga?", "🏢 Cappotto termico: il retrofit dell'involucro paga?", "❄️ Trigenerazione (CCHP): un solo combustibile, elettricita' + calore + freddo", "☀️🚿 Solare termico: quanta acqua calda dal tetto?", "♨️⚡ ORC: il calore di scarto diventa elettricità", "🌊 Energia delle maree: il business case tidal", "🌊⚡ Armoniche: quanto costano le distorsioni?", "⚡ Rifasamento: quanto costa il cos(phi) basso?", "🔥 Economizzatore fumi: il calore che esce dal camino", "⚖️ Sbilanciamento fasi: quanto costa la corrente nel neutro?", "💡🌃 Illuminazione pubblica: LED + telecontrollo — il business case", "🔥⚡ Forno a induzione: elettrificare il forno industriale paga?", "🌡💨 Essiccazione industriale: quanta energia per togliere l'acqua?", "🔌🏝️ Microrete industriale: quanto costa staccarsi dalla rete?", "♨️🕳️ Trappole di vapore: quanto vapore perdi dalle trappole rotte?", "🌡️🔥 Pompa di calore industriale ad alta temperatura: il COP di Carnot dal calore di scarto", "🌊〰️ Moto ondoso: il business case wave energy", "❄️🏭 Refrigerazione industriale: quanto costa il freddo?", "⚡📋 Demand response: quanto rendono i servizi di flessibilità?", "🧱💧 Essiccazione fanghi: togliere l'acqua dai fanghi paga?", "⚡📡 Riserva primaria FCR: vendere banda di regolazione di frequenza paga?", "⚡🔄 Riserva secondaria aFRR: la banda automatica di ripristino frequenza paga?", "⚡📋 Riserva terziaria mFRR: la banda manuale di bilanciamento paga?", "🔌📋 Riserva di sostituzione RR: la riserva lenta di Terna paga?", "🏛️⚡ Mercato della capacità: la remunerazione della capacità disponibile paga?", "📜💹 Trading GO: il market making sui certificati verdi paga?", "🌊💨 Eolico offshore flottante: il vento in mare aperto paga?", "☀️🌾 Agrivoltaico: doppio raccolto, un solo terreno?", "❄️💨 Aria liquida (LAES): l'accumulo criogenico di lunga durata?", "🏔️⚖️ Accumulo gravitazionale: blocchi, altezza e gravità come batteria?", "🔋⚡ Celle a combustibile: elettricità + calore senza combustione?", "🌬️🧪 DAC: la cattura diretta di CO2 dall'aria paga?", "🌱🔥 Biochar: il carbonio della biomassa resta nel suolo?", "☀️🔥 Solare termico: calore dal sole senza fotovoltaico?", "🌊☀️ Fotovoltaico galleggiante (FPV): il business case", "🏘️⚡ Comunità energetiche rinnovabili (CER): l'energia condivisa paga?", "🔌🏠 Vehicle-to-home (V2H): la batteria dell'auto alimenta la casa?", "💧🖥️ Immersion cooling: il raffreddamento a liquido del data center paga?", "⚡🏁 Black start: il riavvio della rete dopo il blackout paga?", "🔌⚡ Grid-forming + inerzia sintetica: la batteria che forma la rete paga?", "⚡ Supercondensatori: potenza istantanea per FFR e peak shaving paga?", "🔋♻️ Second life batterie EV: il riuso stazionario paga?", "☀️🗄️ Accumulo termico stagionale: il calore dell'estate per l'inverno paga?", "⚡🔌 Interconnessione HVDC: il cavo in corrente continua paga?", "🔋🌊 Batterie a flusso redox: potenza ed energia separate pagano?", "⚡🤝 Scambio peer-to-peer: vendere il surplus al vicino conviene?", "♨️💧 Calore dalle acque reflue: la fognatura scalda l'edificio?", "🌡️🕳️ Sonde geotermiche: la pompa di calore dal sottosuolo paga?", "🌬️🔥 Pompa di calore aerotermica: l'aria esterna scalda l'edificio a prezzo giusto?", "💧🔥 Pompa di calore ad acqua di falda: l'acqua del sottosuolo scalda l'edificio?", "🌬️♻️ Recuperatore di calore per ventilazione: l'aria esausta scalda l'aria nuova?", "🔥⚡ Pompa di calore ibrida: caldaia + pompa di calore, chi fa cosa?", "🔥 Pompa di calore ad assorbimento: il calore dal gas senza compressore paga?", "💧 Raffrescamento evaporativo (adiabatico): il freddo dall'acqua senza compressore paga?", "❄️🔥 Pompa di calore a CO2 transcritica: alta temperatura senza gas?", "🌱🔥 Biogas da digestione anaerobica: il business case dell'impianto", "🏝️ Microgrid in isola: PV + batteria + generatore, quanto costa l'autonomia?", "🚌🔌 Ricarica in deposito per bus elettrici: la gestione intelligente della potenza paga?", "🏭🌡️ Teleriscaldamento con pompa di calore di rete: la PdC distrettuale paga contro la caldaia a gas?", "🧱🔥 Accumulo termico a cambiamento di fase (PCM): il calore latente paga?", "🔋🧂 Batterie sodio-ione: senza litio, l'accumulo stazionario paga?", "🏜️🔥 Batteria a sabbia: il calore rinnovabile stoccato paga?", "🔥♻️ Teleriscaldamento 5G: l'anello a bassa temperatura paga?", "🌊⚡ Eolico offshore galleggiante: l'acqua profonda paga?", "🧂💧 Idrogeno in caverne saline: lo stoccaggio sotterraneo paga?", "🌊🧂 Energia da gradiente salino: la foce del fiume genera elettricità?", "🔋⚙️ Batterie ferro-aria: l'accumulo multi-giorno paga?", "🌊🔥 Pompa di calore ad acqua di mare: il mare scalda la città?", "🪵🔥 Torrefazione: i pellet torrefatti sostituiscono il carbone?", "🌿🔥 Syngas da gassificazione: la biomassa diventa gas combustibile?", "☀️❄️ Raffrescamento solare: il sole fa freddo con l'assorbitore?", "❄️🏙️ District cooling: il freddo centralizzato paga contro i chiller singoli?", "🔋♻️ Riciclo batterie al litio: il metallo recuperato paga lo smaltimento?", "☀️🗼 Solare a concentrazione (CSP) a torre: l'elettricità dispacciabile dal sole paga?", "🔥💧 Turbina a gas H2-ready: il co-firing a idrogeno paga il retrofit?", "🚚💧 Camion pesante a idrogeno: il fuel-cell paga contro il diesel?", "⚡🔥 Cogenerazione CAR: il risparmio di energia primaria paga i certificati?", "🔋🟡 Batterie zinco-aria: l'accumulo a basso costo paga contro LFP?", "⚗️ Elettrolizzatori a confronto: alcalino vs PEM vs SOEC — quale tecnologia paga?", "🌿⚗️ Ammoniaca verde: Haber-Bosch da H2 verde — il prezzo dell'NH3 paga?", "💧⚡ Mini-idroelettrico ad acqua fluente: il salto del torrente paga?", "🌿⛽ Biometano da upgrading del biogas: il metano pulito paga?", "💧❄️ Idrogeno liquido (LH2): la liquefazione paga?", "🌡️💧 Accumulo termico in acquifero (ATES): il calore estivo paga d'inverno?", "⚛️🔥 Fusione nucleare: a quale prezzo il primo impianto paga?", "🌡️🌋 Geotermia avanzata (EGS): il calore profondo diventa elettricità?", "🌊🌡️ OTEC: l'energia termica degli oceani paga?", "🧂🔥 Sali fusi: il calore stoccato ridà elettricità a prezzo giusto?", "🏭 Cemento verde: la cattura CO2 sul clinker paga?", "🔥🪟 Forno fusorio del vetro: l'elettrificazione paga?", "🏺🔥 Forno ceramico: l'elettrificazione della cottura paga?", "🌱🔥 Serra riscaldata: la pompa di calore batte la caldaia a gas?", "✈️⚡ Ground power elettrico in aeroporto: l'e-GPU batte diesel + APU?", "❄️⛷️ Innevamento artificiale: cannoni ventilatori o lance ad aria compressa?", "❄️🏭 Cella frigorifera: free-cooling e pompa di calore battono il gruppo tradizionale?", "🏊♨️ Piscina coperta riscaldata: pompa di calore + copertura battono la caldaia a gas?", "⚓🔌 Cold ironing portuale: la corrente da banchina batte i generatori diesel di bordo?", "⛴️🔋 Traghetto elettrico a batteria: la batteria batte il diesel sulla rotta breve?", "🚛🔋 Camion elettrico a batteria: la ricarica megawatt batte il diesel sul lungo raggio?", "🚆💧 Treno regionale a idrogeno: il fuel-cell batte il diesel sulle linee non elettrificate?", "🏭♨️ Calore di scarto industriale: il recupero termico paga contro la caldaia a gas?", "🏋️ Accumulo a gravità: sollevare pesi quando l'energia costa poco, venderla quando costa tanto?", "☀️🔥 Pannelli ibridi PVT: elettricità + calore dallo stesso tetto — il doppio rendimento paga?", "⚡🔥 Caldaia a elettrodi: vapore e calore industriale con elettricità in surplus — conviene più del gas?", "♻️🔥 Forno ad arco elettrico (EAF): fondere rottame con elettricità batte l'altoforno?", "📄 Cartiera: essiccare la carta con vapore o con pompa di calore?", "🍺 Birrificio: bollire il mosto con calore recuperato e pompa di calore batte la caldaia a gas?", "🧀 Caseificio: pastorizzare il latte con calore recuperato e pompa di calore batte la caldaia a gas?", "🧺 Lavanderia industriale: lavare a caldo con calore recuperato e pompa di calore batte la caldaia a gas?", "🥫 Conservificio: sterilizzare le conserve con calore recuperato e pompa di calore batte la caldaia a gas?", "🧵 Tintoria: tingere il tessuto con bagni caldi recuperati e pompa di calore batte la caldaia a gas?", "🪵 Essiccazione del legno: essiccare il legname con pompa di calore batte l'essiccatore a gas?", "🍝 Pastificio: essiccare la pasta con calore recuperato e pompa di calore batte l'essiccatore a gas?", "🍞 Panificio: forno elettrico con recupero fumi batte il forno a gas?", "🏭 Fonderia: fondere la ghisa a induzione con preriscaldo della carica batte il cubilotto a coke?", "🍬 Zuccherificio: concentrare il succo con multi-effetto e MVR batte l'evaporatore a singolo effetto a gas?", "🫙 Vetreria: fondere il vetro con forno ossi-combustibile + boost elettrico batte il forno rigenerativo a gas?", "🧵 Tintoria tessile: recuperare calore dalle acque reflue di tintura batte scaldare acqua nuova in caldaia a gas?", "🐄 Conceria: scaldare le vasche di concia con pompa di calore + recupero calore batte la caldaia a gas?", "🫒 Oleificio: la sansa che avanza alimenta un cogeneratore a biomassa e batte rete + caldaia a gas?", "🥩 Salumificio: stagionare e cuocere i salumi con pompa di calore + recupero calore batte caldaia a gas + frigorifero elettrico?", "🥃 Distilleria: distillare con pompa di calore + recupero calore dai condensatori batte la caldaia a gas?", "🏭 Cementificio: recuperare calore dai fumi del forno per preriscaldare la farina batte il combustibile comprato?", "🧱 Laterizi: cuocere i mattoni con recupero calore dai fumi batte il forno tunnel a gas?", "🐔 Mangimificio: essiccare il mangime con recupero calore dall'aria esausta batte l'essiccatore a gas?", "📦 Cartotecnica: la cogenerazione (CHP) batte caldaia + rete per un cartotecnico?", "🏭 Acciaieria: forno elettrico ad arco (EAF) vs altoforno — quando il rottame batte la ghisa?", "🔩 Galvanica: zincatura a caldo vs elettrolitica — quando lo zinco freddo batte il bagno a 450 °C?", "🫠 Pressofusione alluminio: forno fusorio elettrico a induzione batte il forno a gas?", "🎨 Verniciatura industriale: essiccare la vernice con pompa di calore + recupero calore dall'aria esausta batte il bruciatore a gas?", "🍷 Cantina vinicola: pompa di calore geotermica reversibile batte chiller + caldaia a gas?", "🥩♻️ Macelleria: il calore dei frigoriferi scalda acqua e negozio?", "🍦 Gelateria: pastorizzare con pompa di calore e freddo efficiente batte caldaia a gas + chiller tradizionale?", "🚗 Autolavaggio: pompa di calore + recupero calore dalle acque reflue batte la caldaia a gas per acqua calda e asciugatura?", "🍺 Birreria: scaldare il mosto con pompa di calore + recupero calore dal raffreddamento batte caldaia a gas + chiller tradizionale?", "🏋️ Palestra: pompa di calore + recupero calore dalle docce batte la caldaia a gas per acqua calda e riscaldamento?", "⛸️ Palaghiaccio: il calore di scarto del freddo pista scalda gli spogliatoi e batte caldaia a gas + chiller tradizionale?", "🏫 Scuola: pompa di calore + recupero calore dalla ventilazione batte la caldaia a gas per aule e mensa?", "🏛️ Museo: pompa di calore reversibile + recupero calore dalla ventilazione batte caldaia a gas + chiller per sale espositive?", "📚 Biblioteca: pompa di calore reversibile + recupero calore ventilazione sale lettura + climatizzazione continua depositi batte caldaia a gas + chiller?", "🎭 Teatro: pompa di calore reversibile + recupero calore ventilazione sala batte caldaia a gas + chiller?", "🎬 Cinema: pompa di calore reversibile + recupero calore ventilazione sale batte caldaia a gas + chiller?", "🏨 Albergo: pompa di calore reversibile + recupero calore docce su ACS batte caldaia a gas + chiller?", "🏥 Ospedale: pompa di calore reversibile + recupero calore ventilazione batte caldaia a gas + chiller?", "🛒 Supermercato: recupero calore banchi frigo + pompa di calore batte caldaia a gas + chiller?", "🍽️ Ristorante: pompa di calore + recupero calore celle frigo su ACS batte caldaia a gas + chiller?", "🏭 Centro logistico: pompa di calore per riscaldare un magazzino alto batte caldaia a gas + chiller uffici?", "🏛️ Biblioteca: pompa di calore reversibile + recupero calore dalla ventilazione sale lettura batte caldaia a gas + chiller?", "💊 Farmacia: pompa di calore reversibile + recupero calore dai frigoriferi farmaceutici batte caldaia a gas + chiller?", "💇 Parrucchiere: pompa di calore + recupero calore dalle acque di lavaggio batte caldaia a gas + chiller?", "🌸 Fioraio: pompa di calore + recupero calore dalla cella frigo fiori batte caldaia a gas + frigo tradizionale?", "🐟 Pescheria: macchina del ghiaccio in loco + celle efficienti + recupero calore condensatori su ACS batte ghiaccio comprato + celle tradizionali + caldaia a gas?", "🧁 Pasticceria: forno a gas efficiente + recupero calore forno su ACS + freddo efficiente batte forno a gas vecchio + celle tradizionali + caldaia a gas?", "🍗 Rosticceria: girarrosto a gas efficiente + recupero calore girarrosto su ACS + celle e banchi caldi efficienti batte girarrosto vecchio + celle tradizionali + caldaia a gas?", "🍲 Tavola calda: forno combinato efficiente + banchi caldi efficienti + celle efficienti + recupero calore cucina su ACS batte cucina a gas vecchia + banchi e celle tradizionali + caldaia a gas?", "☕ Bar / caffetteria: macchina espresso efficiente + frigo bibite efficiente + recupero calore macchina su ACS batte macchina espresso tradizionale + frigo tradizionale + caldaia a gas?", "🧺 Lavanderia self-service / a gettoni: lavatrici efficienti + asciugatrici a pompa di calore + recupero calore acque reflue su ACS batte lavatrici tradizionali + asciugatrici elettriche tradizionali + caldaia a gas?", "🦷 Studio dentistico: pompa di calore + recupero calore compressore su ACS + autoclave efficiente batte caldaia a gas + chiller + autoclave tradizionale?", "🧖 Centro estetico / SPA: pompa di calore + recupero calore acque reflue su ACS batte caldaia a gas + chiller + sauna elettrica tradizionale?", "🐾 Clinica veterinaria: pompa di calore + recupero calore ventilazione sale operatorie batte caldaia a gas + chiller + autoclave tradizionale?", "🧒 Asilo nido: pompa di calore + recupero calore ventilazione aule + mensa e lavanderia efficienti batte caldaia a gas + chiller + mensa tradizionale?", "⛪ Chiesa / luogo di culto: riscaldamento localizzato a panche + pompa di calore batte caldaia a gas ad aria + illuminazione tradizionale?", "🔧 Officina meccanica / autoriparazione: pompa di calore aria-aria + compressore VSD con recupero calore + LED battono caldaia a gas + compressore standard + illuminazione tradizionale?", "🛍️ Centro commerciale: pompa di calore + LED + banchi frigo chiusi + scale mobili con standby battono caldaia a gas + illuminazione tradizionale + banchi frigo aperti + scale sempre accese?", "💧 Depuratore: cogenerazione biogas + soffianti efficienti battono rete + caldaia a gas?", "🪩 Discoteca / locale notturno: pompa di calore + recupero calore ventilazione + LED battono caldaia a gas + chiller + illuminazione tradizionale?", "🫒 Frantoio oleario: pompa di calore + recupero calore acque reflue + motori efficienti battono caldaia a gas + motori tradizionali?", "🪵 Falegnameria: motori efficienti + aspirazione con inverter + caldaia a biomassa da scarti battono motori tradizionali + aspirazione sempre accesa + caldaia a gas?", "🖨️ Tipografia: presse efficienti + finitura servo + recupero calore essiccazione battono presse tradizionali + finitura tradizionale + essiccazione a gas?", "🍾 Impianto di imbottigliamento: riempitrici efficienti + soffiaggio efficiente + recupero calore lavaggio battono riempitrici tradizionali + soffiaggio tradizionale + lavaggio a gas?", "🌾 Mulino / molitura cereali: motori efficienti + trasporto pneumatico ottimizzato + recupero calore essiccazione battono motori tradizionali + trasporto tradizionale + essiccazione a gas?", "🐄 Sala mungitura: pompa del vuoto a velocita' variabile + refrigerazione latte efficiente + recupero calore acqua lavaggio battono pompa fissa + refrigerazione tradizionale + acqua calda a gas?", "🐖 Porcilaia / allevamento suino: ventilazione con inverter + raffrescamento evaporativo + recupero calore aria esausta battono ventilazione on/off + raffrescamento tradizionale + riscaldamento a gas?", "🐔 Allevamento avicolo / pollaio da carne: ventilazione con inverter + raffrescamento evaporativo + recupero calore aria esausta battono ventilazione on/off + raffrescamento tradizionale + riscaldamento a gas?", "🍫 Cioccolateria: raffinazione con motori efficienti + refrigerazione efficiente + recupero calore su concheggio battono raffinazione tradizionale + refrigerazione tradizionale + riscaldamento a gas?", "🚗 Carrozzeria: ventilazione cabina con inverter + aria compressa efficiente + recupero calore su cabina battono ventilazione tradizionale + aria compressa tradizionale + riscaldamento a gas?", "🧵 Tessitura: telai con azionamento efficiente + aria compressa efficiente + recupero calore su climatizzazione sala telai battono telai tradizionali + aria compressa tradizionale + riscaldamento a gas?", "👞 Calzaturificio: cucitura/montaggio con motori efficienti + aria compressa efficiente + recupero calore su forni di asciugatura collanti battono cucitura tradizionale + aria compressa tradizionale + riscaldamento a gas?", "🪟 Serramenti in legno: taglio/fresatura con motori efficienti + aria compressa efficiente + recupero calore su essiccazione vernici battono taglio tradizionale + aria compressa tradizionale + essiccazione a gas?", "🛣️ Impianto di asfalto: mescolatore efficiente + aspirazione con inverter + recupero calore fumi su tamburo battono mescolatore tradizionale + aspirazione tradizionale + bruciatore a gas?", "🏗️ Impianto di betonaggio: miscelatore ad alta efficienza + nastri con inverter + pompa di calore per acqua di impasto battono miscelatore tradizionale + nastri tradizionali + caldaia a gas per acqua?", "🪵 Segheria: seghe efficienti + aspirazione con inverter + essiccatoio a pompa di calore battono seghe tradizionali + aspirazione tradizionale + essiccatoio a gas?", "🌾 Malteria: ventilazione germinazione con inverter + ventilazione essiccatoio con inverter + recupero calore fumi + essiccatoio a pompa di calore battono ventilazione tradizionale + essiccatoio a gas?", "🏟️ Palazzetto: LED + pompa di calore + fotovoltaico battono illuminazione tradizionale + caldaia a gas?", "🚰 Acquedotto: pompe a velocita' variabile + riduzione perdite + fotovoltaico battono pompe a velocita' fissa + perdite alte?", "🚡 Funivia: azionamento con recupero in frenata + motori efficienti + fotovoltaico in stazione battono azionamento tradizionale senza recupero + riscaldamento stazione a gas?", "🍄 Fungaia: climatizzazione efficiente + recupero calore aria esausta + fotovoltaico in copertura + pompa di calore per pastorizzazione battono climatizzazione tradizionale + pastorizzazione substrato a gas?", "♨️ Terme: pompa di calore + recupero calore acque termali reflue + fotovoltaico battono caldaia a gas per vasche, ACS e ambienti?", "🏔️ Rifugio alpino: fotovoltaico + batteria + pompa di calore battono generatore diesel + caldaia a gasolio in autonomia off-grid?", "🏕️ Campeggio: fotovoltaico + batteria + pompa di calore + LED battono generatore diesel + caldaia a gas per piazzole, servizi e piscina in stagione?", "🐴 Maneggio: fotovoltaico + batteria + pompa di calore + LED arena battono caldaia a gas + prelievo da rete per box, scuderie e maneggio coperto?", "🚗 Autosalone: fotovoltaico + ricarica EV + pompa di calore battono caldaia a gas + prelievo da rete per showroom, officina e piazzale?", "🏡 Agriturismo: fotovoltaico + batteria + pompa di calore + solare termico battono caldaia a gas + prelievo da rete per camere e ristorante?", "📦 Magazzino logistico: fotovoltaico + batteria + pompa di calore + illuminazione LED battono caldaia a gas + rete + illuminazione tradizionale?", "🏭 Impianto di depurazione: soffianti ad alta efficienza + fotovoltaico + biogas da digestione anaerobica battono soffianti tradizionali + rete?", "🎓 Campus universitario: fotovoltaico + batteria + pompa di calore + LED + recupero calore laboratori battono caldaia a gas + rete + illuminazione tradizionale?", "⛸️ Palaghiaccio: frigorifero efficiente + recupero calore + fotovoltaico battono frigorifero tradizionale + caldaia a gas?", "🛣️ Autogrill: pompa di calore + recupero calore cucina + FV pensiline battono caldaia a gas + chiller?", "🍕 Pizzeria: forno elettrico con recupero fumi + pompa di calore batte il forno a gas?", "🐄 Stalla bovina da latte: raffreddamento latte + recupero calore + pompa di calore battono caldaia a gas + tank frigo tradizionale?", "🛞 Gommista: compressore a velocita' variabile + recupero calore compressore + pompa di calore battono caldaia a gas + compressore on/off tradizionale?", "🧺 Lavasecco: macchine efficienti + recupero calore vapore + pompa di calore + FV battono caldaia a gas + macchine tradizionali?", "🐟 Acquacoltura: pompe e ossigenatori efficienti + recupero calore + pompa di calore + FV battono caldaia a gas + pompaggio tradizionale?", "❄️ Surgelati: surgelazione rapida + celle frigorifere efficienti + recupero calore + pompa di calore + FV battono caldaia a gas + freddo tradizionale?", "🪑 Mobilificio: lavorazione legno efficiente + essiccazione a pompa di calore + verniciatura ad acqua + FV battono lavorazione tradizionale + essiccazione a gas + caldaia a gas?", "🐝 Apicoltura: smielatura + fusione cera + deumidificazione miele con pompa di calore + FV battono laboratorio tradizionale + caldaia a gas?", "🏥 RSA / casa di riposo: pompa di calore + recupero calore lavanderia e cucina + FV battono caldaia a gas + chiller tradizionale?", "☕ Torrefazione caffè: tostatore elettrico + recupero fumi + FV batte il tostatore a gas?", "🚗 Autonoleggio: flotta elettrica + ricarica in sede batte la flotta diesel?", "🌱 Vivaio floricolo: pompa di calore + irrigazione efficiente + FV in copertura battono caldaia a gas + pompaggio tradizionale?", "🏢 Coworking: pompa di calore reversibile + recupero calore ventilazione + LED + FV battono caldaia a gas + chiller + illuminazione tradizionale?", "🅿️ Parcheggio coperto: LED + ventilazione a controllo CO + FV su pensiline/copertura + ricarica EV battono illuminazione tradizionale + ventilazione sempre accesa?", "🤖 Magazzino automatizzato: LED + sensoristica + trasloelevatori/AGV elettrici + FV su tetto battono magazzino tradizionale con illuminazione sempre accesa e carrelli termici?", "♻️ Impianto di compostaggio: aerazione forzata + biofiltro + recupero calore + FV batte compostaggio tradizionale in cumuli aperti con rivoltamento diesel?", "🌾 Molino: motori efficienti + inverter + aspirazione efficiente + FV battono molino tradizionale con motori vecchi + aspirazione sempre accesa?", "🧱 Laterizio: recupero calore forno + essiccatoio efficiente + FV battono forno ed essiccatoio tradizionali a gas?", "🥩 Macello: celle frigorifere efficienti + recupero calore + FV battono celle tradizionali + caldaia a gas?", "🏭 Stampaggio plastica a iniezione: presse servo-elettriche + free-cooling stampi + FV battono presse idrauliche tradizionali + essiccazione a gas?", "⛏️ Cava / frantumazione inerti: frantoi elettrici efficienti + nastri con inverter + FV battono frantumazione diesel + nastri tradizionali?", "🪨 Marmificio / lavorazione marmo e pietra: seghe diamantate con inverter + lucidatura efficiente + FV battono seghe tradizionali + essiccazione a gas?", "🚰 Rubinetteria / produzione rubinetti e valvolame: CNC con inverter + lucidatura efficiente + FV battono lavorazioni tradizionali + essiccazione a gas?", "👓 Occhialeria / produzione occhiali e montature: stampaggio/fresatura efficienti + lucidatura efficiente + FV battono lavorazioni tradizionali + essiccazione a gas?", "👜 Pelletteria / borse, cinture e portafogli: taglio laser + rifinitura efficiente + FV battono taglio/cucitura tradizionali + essiccazione a gas?", "🧶 Maglieria / capi in maglia: macchine elettroniche efficienti + stiratura efficiente + FV battono maglieria tradizionale + vaporizzazione a gas?", "💎 Gioielleria / oreficeria: forni a induzione efficienti + lucidatura efficiente + FV battono fusione tradizionale + ricottura a gas?", "⌚ Orologeria: micromeccanica CNC efficiente + lucidatura efficiente + FV battono micromeccanica tradizionale + trattamenti termici a gas?", "🏭 Carpenteria metallica: taglio laser efficiente + saldatura efficiente + FV battono taglio plasma tradizionale + saldatura tradizionale + gas per preriscaldo?", "🏭 Prosciuttificio: stagionare e asciugare i prosciutti con pompa di calore + recupero calore + FV battono caldaia a gas + freddo tradizionale?", "🍇 Vigneto: irrigazione a goccia + ventilatori antibrina elettrici + FV battono irrigazione tradizionale + riscaldamento antibrina a gas?", "🍎 Frutteto: irrigazione a goccia + ventilatori antibrina + celle frigo efficienti + FV battono irrigazione tradizionale + antibrina a gas + celle tradizionali?", "🐑 Allevamento ovino: tosatura efficiente + illuminazione LED + acqua calda da pompa di calore + FV battono tosatura tradizionale + illuminazione tradizionale + acqua calda a gas?", "🐰 Coniglicoltura: ventilazione efficiente + illuminazione LED + riscaldamento da pompa di calore + FV battono ventilazione tradizionale + illuminazione tradizionale + riscaldamento a gas?", "🐌 Elicicoltura: irrigazione efficiente + ventilazione efficiente + riscaldamento da pompa di calore + FV battono irrigazione tradizionale + ventilazione tradizionale + riscaldamento a gas?", "🐛 Sericoltura: ventilazione efficiente + illuminazione LED + riscaldamento da pompa di calore + FV battono ventilazione tradizionale + illuminazione tradizionale + riscaldamento a gas?", "🌳 Tartuficoltura: irrigazione a goccia + celle frigo efficienti + riscaldamento da pompa di calore + FV battono irrigazione tradizionale + celle tradizionali + riscaldamento a gas?", "🫒 Olivicoltura: irrigazione a goccia + frantoio efficiente + pompa di calore + FV battono irrigazione tradizionale + frantoio tradizionale + riscaldamento a gas?", "🍬 Confetteria: cottura con pompa di calore + recupero calore + essiccazione efficiente + lucidatura efficiente + LED + FV battono cottura a gas + essiccazione a gas + lucidatura tradizionale + illuminazione tradizionale?", "🌾 Risaia: essiccare il risone con pompa di calore + recupero calore e irrigare efficiente + FV battono essiccatore a gas + irrigazione tradizionale?", "🏗️ Cantiere edile: gruppo elettrogeno diesel + riscaldamento a gasolio battono allaccio rete + batteria + FV + pompa di calore + LED?", "🗑️ Discarica: il biogas da discarica alimenta un cogeneratore e batte la torcia?", "🔥🌲 Teleriscaldamento a biomassa: la caldaia a cippato di rete batte le caldaie a gas dei singoli edifici?", "⚡🔋 Cogenerazione a fuel cell: l'elettricità + calore senza combustione paga?", "🏠 NZEB: l'edificio a energia quasi zero paga?", "☀️📉 Cannibalizzazione FV: il prezzo catturato crolla con la penetrazione solare?", "⛏️💰 Bitcoin mining: il miner come carico flessibile monetizza l'energia in eccesso?", "☀️🔋 Ibrido FV + accumulo co-locato: un solo allaccio, due ricavi — il sizing della batteria paga?", "🔋📉 Degradazione batteria: l'accumulo invecchia — augmentation o sostituzione?", "🌍📜 EU ETS: le quote CO2 dell'impianto — comprare, coprirsi o abbattere?", "♨️🏛️ Conto Termico: l'incentivo GSE sul calore rinnovabile paga davvero?", "🤝🌐 VPPA (Virtual PPA): il prezzo fisso rinnovabile senza ritirare l'energia paga?", "⚡🤝 PPA fisico: l'energia rinnovabile ritirata davvero a prezzo fisso paga?", "📜💶 CCfD (Carbon Contract for Difference): il prezzo CO2 garantito sblocca la decarbonizzazione industriale?", "⏱️⚡ Mercato infragiornaliero (MI): l'arbitraggio intraday con batteria paga?", "🔀📜 FTR: il diritto finanziario di trasmissione copre la congestione?", "🌱📜 Garanzie di Origine (GO): il certificato rinnovabile paga?", "🤍📜 Certificati Bianchi (TEE): il risparmio energetico si vende?", "⚡🏛️ UVAM sul MSD di Terna: aggregare flessibilità e venderla a Terna paga?", "🏛️💶 Ecobonus: quanto vale davvero lo sconto fiscale sul retrofit energetico?", "🤝☀️ Comunità Energetica Rinnovabile (CER): l'energia condivisa paga?", "⚡🏛️ Ritiro Dedicato (RID): vendere l'energia al GSE paga?"])
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10, tab11, tab12, tab13, tab14, tab15, tab16, tab17, tab18, tab19, tab20, tab21, tab22, tab23, tab24, tab25, tab26, tab27, tab28, tab29, tab30, tab31, tab32, tab33, tab34, tab35, tab36, tab37, tab38, tab39, tab40, tab41, tab42, tab43, tab44, tab45, tab46, tab47, tab48, tab49, tab50, tab51, tab52, tab53, tab54, tab55, tab56, tab57, tab58, tab59, tab60, tab61, tab62, tab63, tab64, tab65, tab66, tab67, tab68, tab69, tab70, tab71, tab72, tab73, tab74, tab75, tab76, tab77, tab78, tab79, tab80, tab81, tab82, tab83, tab84, tab85, tab86, tab87, tab88, tab89, tab90, tab91, tab92, tab93, tab94, tab95, tab96, tab97, tab98, tab99, tab100, tab101, tab102, tab103, tab104, tab105, tab106, tab107, tab108, tab109, tab110, tab111, tab112, tab113, tab114, tab115, tab116, tab117, tab118, tab119, tab120, tab121, tab122, tab123, tab124, tab125, tab126, tab127, tab128, tab129, tab130, tab131, tab132, tab133, tab134, tab135, tab136, tab137, tab138, tab139, tab140, tab141, tab142, tab143, tab144, tab145, tab146, tab147, tab148, tab149, tab150, tab151, tab152, tab153, tab154, tab155, tab156, tab157, tab158, tab159, tab160, tab161, tab162, tab163, tab164, tab165, tab166, tab167, tab168, tab169, tab170, tab171, tab172, tab173, tab174, tab175, tab176, tab177, tab178, tab179, tab180, tab181, tab182, tab183, tab184, tab185, tab186, tab187, tab188, tab189, tab190, tab191, tab192, tab193, tab194, tab195, tab196, tab197, tab198, tab199, tab200, tab201, tab202, tab203, tab204, tab205, tab206, tab207, tab208, tab209, tab210, tab211, tab212, tab213, tab214, tab215, tab216, tab217, tab218, tab219, tab220, tab221, tab222, tab223, tab224, tab225, tab226, tab227, tab228, tab229, tab230, tab231, tab232, tab233, tab234, tab235, tab236, tab237, tab238, tab239, tab240, tab241, tab242, tab243, tab244, tab245, tab246, tab247, tab248, tab249, tab250, tab251, tab252, tab253, tab254, tab255, tab256, tab257, tab258, tab259, tab260, tab261, tab262, tab263, tab264, tab265, tab266, tab267, tab268, tab269, tab270, tab271, tab272, tab273, tab274, tab275, tab276, tab277, tab278, tab279, tab280, tab281, tab282, tab283, tab284, tab285, tab286, tab287, tab288, tab289, tab290, tab291, tab292, tab293, tab294, tab295, tab296, tab297, tab298, tab299, tab300, tab301, tab302, tab303, tab304, tab305, tab306, tab307, tab308, tab309, tab310, tab311, tab312, tab313, tab314, tab315, tab316, tab317, tab318, tab319, tab320, tab321, tab322, tab323, tab324, tab325, tab326, tab327, tab328, tab329, tab330, tab331, tab332, tab333, tab334, tab335, tab336, tab337, tab338, tab339, tab340, tab341, tab342, tab343, tab344, tab345, tab346, tab347, tab348, tab349, tab350, tab351, tab352, tab353, tab354, tab355, tab356, tab357, tab358, tab359, tab360, tab361, tab362, tab363, tab364, tab365, tab366, tab367, tab368, tab369, tab370, tab371, tab372, tab373, tab374, tab375, tab376, tab377, tab378, tab379, tab380, tab381, tab382, tab383, tab384, tab385, tab386, tab387, tab388, tab389, tab390, tab391, tab392, tab393, tab394, tab395, tab396, tab397, tab398, tab399, tab400, tab401, tab402, tab403, tab404, tab405, tab406, tab407, tab408, tab409, tab410, tab411, tab412, tab413, tab414, tab415, tab416, tab417, tab418, tab419, tab420, tab421, tab422, tab423, tab424, tab425, tab426, tab427, tab428, tab429, tab430, tab431, tab432, tab433, tab434, tab435, tab436, tab437, tab438, tab439, tab440, tab441, tab442, tab443, tab444, tab445, tab446, tab447, tab448, tab449, tab450, tab451, tab452, tab453, tab454, tab455, tab456, tab457, tab458, tab459, tab460, tab461, tab462, tab463, tab464, tab465, tab466, tab467, tab468, tab469, tab470, tab471, tab472, tab473, tab474, tab475, tab476, tab477, tab478, tab479, tab480, tab481, tab482, tab483, tab484, tab485, tab486, tab487, tab488, tab489, tab490, tab491, tab492, tab493, tab494, tab495, tab496, tab497, tab498, tab499, tab500, tab501, tab502, tab503, tab504, tab505, tab506, tab507, tab508, tab509, tab510, tab511, tab512, tab513, tab514, tab515, tab516, tab517, tab518, tab519, tab520, tab521, tab522, tab523, tab524, tab525, tab526, tab527, tab528, tab529, tab530, tab531, tab532, tab533, tab534, tab535, tab536, tab537, tab538, tab539, tab540, tab541, tab542, tab543, tab544, tab545, tab546, tab547, tab548, tab549, tab550, tab551, tab552, tab553, tab554, tab555, tab556, tab557, tab558, tab559, tab560, tab561, tab562, tab563, tab564, tab565, tab566, tab567, tab568, tab569, tab570, tab571, tab572, tab573, tab574, tab575, tab576, tab577, tab578, tab579, tab580, tab581, tab582, tab583, tab584, tab585, tab586, tab587, tab588, tab589, tab590, tab591, tab592, tab593, tab594, tab595, tab596, tab597, tab598, tab599, tab600, tab601, tab602, tab603, tab604, tab605, tab606, tab607, tab608, tab609, tab610, tab611, tab612, tab613, tab614, tab615, tab616, tab617, tab618, tab619, tab620, tab621, tab622, tab623, tab624, tab625, tab626, tab627, tab628, tab629, tab630, tab631, tab632, tab633, tab634, tab635, tab636, tab637, tab638, tab639, tab640, tab641, tab642, tab643, tab644, tab645, tab646, tab647, tab648, tab649, tab650, tab651, tab652, tab653, tab654, tab655, tab656, tab657, tab658, tab659, tab660, tab661, tab662, tab663, tab664, tab665, tab666, tab667, tab668, tab669, tab670, tab671, tab672, tab673, tab674, tab675, tab676, tab677, tab678, tab679, tab680, tab681, tab682, tab683, tab684, tab685, tab686, tab687, tab688, tab689, tab690, tab691, tab692, tab693, tab694, tab695, tab696, tab697, tab698, tab699, tab700, tab701, tab702, tab703, tab704, tab705, tab706, tab707, tab708, tab709, tab710, tab711, tab712, tab713, tab714, tab715, tab716, tab717, tab718, tab719, tab720, tab721, tab722, tab723, tab724, tab725, tab726, tab727, tab728, tab729, tab730, tab731, tab732, tab733, tab734, tab735, tab736, tab737, tab738, tab739, tab740, tab741, tab742, tab743, tab744, tab745, tab746, tab747, tab748, tab749, tab750, tab751, tab752, tab753, tab754, tab755, tab756, tab757, tab758, tab759, tab760, tab761, tab762, tab763, tab764, tab765, tab766, tab767, tab768, tab769, tab770, tab771, tab772, tab773, tab774, tab775, tab776, tab777, tab778, tab779, tab780, tab781, tab782, tab783, tab784, tab785, tab786, tab787, tab788, tab789, tab790, tab791, tab792, tab793, tab794, tab795, tab796, tab797, tab798, tab799, tab800, tab801, tab802, tab803, tab804, tab805, tab806, tab807, tab808, tab809, tab810, tab811, tab812, tab813, tab814, tab815, tab816, tab817, tab818, tab819, tab820, tab821, tab822, tab823, tab824, tab825, tab826, tab827, tab828, tab829, tab830, tab831, tab832, tab833, tab834, tab835, tab836, tab837, tab838, tab839, tab840, tab841, tab842, tab843, tab844, tab845, tab846, tab847, tab848, tab849, tab850, tab851, tab852, tab853, tab854, tab855, tab856, tab857, tab858, tab859, tab860, tab861, tab862, tab863, tab864, tab865, tab866, tab867, tab868, tab869, tab870, tab871, tab872, tab873, tab874, tab875, tab876, tab877, tab878, tab879, tab880, tab881, tab882, tab883, tab884, tab885, tab886, tab887, tab888, tab889, tab890, tab891, tab892, tab893, tab894, tab895, tab896, tab897, tab898, tab899, tab900, tab901, tab902, tab903, tab904, tab905, tab906, tab907, tab908, tab909, tab910, tab911 = st.tabs(["⏱️ Profilo giornaliero", "🔥 Heatmap oraria", "⚡ Fasce F1/F2/F3", "📋 Tabella dati", "⚠️ Rischio & Durata", "🔋 Arbitraggio Batteria", "📊 Base/Peak mensile", "💰 Costo fornitura", "📈 MtM hedging", "🔥 Spark spread", "📐 Shaping curva", "📅 Weekend", "☀️ Price capture", "📉 Volatilità", "🗓️ YoY", "⬇️ Prezzi negativi", "↕️ Spread intra-day", "📍 Picchi di prezzo", "📆 Settimana tipo", "📉 Curva durata", "🎯 Concentrazione costo", "🔄 Shifting carico", "🎯 Finestre di acquisto", "🗓️ Stagionalità", "💼 Budget tracker", "🎚️ Sensitività profilo", "🎲 VaR costo (MC)", "🔝 Top giorni di costo", "🎛️ Fasce ottimali", "📈 Autocorrelazione", "🧪 Stress test", "🔮 Forecast prezzo", "⚡ Rampe di prezzo", "🔁 Persistenza sopra soglia", "📆 Spread calendario", "🧩 Decomposizione", "📊 Sequenze", "💡 Valore flessibilità", "🕐 Top ore di costo", "🕯️ Candele OHLC", "📉 Crolli & recuperi", "🔄 Mean reversion", "📦 Strip forward", "🌡️ Climatologia prezzo", "🔀 Stabilità profilo", "⚖️ Fisso vs indicizzato", "🛡️ Cap & Floor", "🧾 Stima bolletta", "🧮 Margine fornitore", "🌉 Ponte budget", "🧬 Driver del costo", "🎯 Hedge ratio", "📏 Shape premium", "💸 Sbilanciamento", "🏭 Costo CO₂", "🛡️ Expected Shortfall", "⚡ Potenza di picco", "🏭 Costo per turno", "🧲 Concentrazione per fascia", "⏰ Ora di punta", "🧠 Efficienza profilo", "🪟 Finestra ottimale", "💹 Margine per impianto", "🔌 Picchi coincidenti", "🔗 Correlazione impianti", "🪜 Curva di merito", "🗓️ Giorni tipo", "📐 Struttura a termine", "🚨 Giorni critici", "🪜 Tranche di acquisto", "📊 Distribuzione prezzi", "⏳ Timing del costo", "🚨 Anomalie di prezzo", "🎯 Backtest ordini limite", "📜 Take-or-pay", "🔋 Sizing batteria", "🔔 Alert personalizzati", "☀️ Autoconsumo FV", "➕ Nuovo carico", "⛽ Fuel switching", "🔥⚡ Power-to-heat", "🗻 Valore idro", "🤝 PPA vs merchant", "⚡ Carico interrompibile", "🔌 Tolling agreement", "🔧 Fermo impianto", "📊 Profilo di carico", "🧪 Shock di scenario", "🪫 Degrado batteria", "⚫ Dark spread", "🏗️ LCOE vs prezzo", "🔧 Payback efficienza", "💰 Opzioni sul prezzo", "🔀 Opzione spark spread", "🔛 Dispatch ottimale", "🏭 Dispatch di portafoglio", "🌀 Opzione swing", "📊 Greche opzioni", "🌀 Opzione asiatica", "🎯 Strategie opzionarie", "🗓️ Opzione Bermudiana", "🛡️ Opzione barriera", "🔭 Opzione lookback", "🪆 Opzione composta", "🪙 Opzione digitale", "🧭 Opzione chooser", "⏳ Opzione forward start", "🌡️ Opzione quanto", "🗽 Opzione americana", "🟣 Opzione rainbow", "🔌 Ricarica EV ottimale", "🔀 Spread transfrontaliero", "🛢️ Stoccaggio gas", "🛢️📈 Stoccaggio estrinseco", "🧾 Comparatore tariffe", "📤 Il mio carico", "🗓️ Calendario del costo", "🎯 Fixing advisor", "📉 Margin call", "📈 Frontiera di fissazione", "🎰 Ventaglio di prezzo", "⚡ Rischio quanto", "🕰️ Lag di indicizzazione", "💱 Costo in franchi", "🌱 Garanzie d'origine", "⚡ Ricavi da riserva", "🛡️ CVA controparte", "🔋 LCOS batteria", "📊 Attribuzione P&L", "📉 Drawdown MtM", "🧪 Test efficacia hedge", "🕐 Volatilità intraday", "🔀 Regimi di prezzo", "📑 Report di periodo", "📏 Premio di rischio", "🎄 Effetto festività", "🎯 Radar prezzo obiettivo", "📝 Riconciliazione fattura", "🔍 Qualità dati", "🔗 Beta gas-power", "🌊 Volatilità a termine", "🚨 Indice di stress di mercato", "📊 Efficienza del fixing", "⏳ Baricentro del costo", "⚡ Energia reattiva", "⚡ Potenza impegnata", "🔄 Rollover coperture", "🔋 Peak shaving", "🌀 Esponente di Hurst", "🎯 Tornado sensibilità", "📈 Segnali tecnici", "⚠️ Rischio orario", "👥 Profili tipo", "🎯 Accuratezza forecast", "🌡️ Normalizzazione climatica", "📏 EnPI energetico", "🌍 Impronta CO₂", "📍 Event study", "☀️ Business case rinnovabile", "💧 Idrogeno verde", "📦 Rischio volume", "💰 Prezzo fisso equo", "🏭 Costo per sito", "⚡ Elasticità domanda", "📊 Fattore di carico", "🔥 Heat rate implicito", "🔌 Diversità di carico", "🌫️ Dunkelflaute", "🌞 Hellbrise", "🪜 Scala di copertura", "📏 Test di stazionarietà", "⛓️ Cointegrazione", "🔀 Causalità di Granger", "⏮️ Anticipo gas→power", "🎯 Matrice costo giorno×ora", "🛠️ Fermo manutenzione", "⚖️ Autoproduzione vs acquisto", "⚡ Flessibilità oraria", "🕰️ Orologio del prezzo", "📊 Quantili orari", "📆 Curva forward attesa", "⏳ Costo del ritardo", "💸 Slippage di esecuzione", "🪙 Revenue stacking", "💨 CO₂ implicita", "🏔️ Pompaggio", "🕐 Matching orario PPA", "🤝 Comunità energetica", "⚡🔥 Cogenerazione (CHP)", "⏸️ Curtailment rinnovabile", "🎯 Strategia di offerta", "⚡ Remunerazione capacità", "💨 Cattura CO₂ (CCS)", "🧬 Fattori di forma (PCA)", "🛡️ Copertura proxy", "🔋 Business case accumulo", "📊 KPI di performance", "🎲 VaR di portafoglio", "📊 Basis risk", "🌀 Rolling VaR", "📅 Radar scadenze contratti", "⚖️ Concentrazione controparte", "💧 Costo di liquidazione", "⏳ Opzione di differimento", "🏦 Dimensionamento debito (DSCR)", "🎯 Competitività offerta", "🌡️ Gradi giorno", "📊 Confronto fornitori", "💸 Sconto pronta cassa", "🤝 Scoring offerte PPA", "🎖️ Certificati Bianchi (TEE)", "🚪 Costo di uscita contratto", "🔄 Rinnovo vs switch fornitore", "📉 Backtest offerta indicizzata", "🛡️ Robustezza offerta", "💰 VAN offerte pluriennali", "🎯 Break-even offerte", "🔁 Opzione di estensione", "🚨 Anomalie di carico", "🌍 Costo CBAM stimato", "⚡ Oneri di dispacciamento", "💶 Oneri generali", "📦 Componenti trasporto & misura", "💡 Cessione eccedenze", "🔁 Scambio sul posto (SSP)", "🧾 Accise e IVA", "🦆 Duck curve", "🌍 Emissioni marginali (MEF)", "💡 Valore del forecast", "🧮 Budget di rischio", "🔍 Qualità dati (gap & outlier)", "🧮 Concentrazione temporale (HHI)", "💧 Waterfall del costo", "🎯 Score di timing", "🔁 Correlazione carico-prezzo", "📊 Curva di carico residua", "⚡ Flessibilità implicita", "🌙 Baseload notturno", "📊 Probabilità sforamento budget", "📋 Checklist gara fornitura", "🗺️ Mappa prezzo×carico", "⚡ Potenza impegnata ottimale", "⏱️ Picchi quartorari (15')", "🧾 Acconto & conguaglio", "💳 Conguaglio a rate", "🛡️ Deposito cauzionale", "🔄 Voltura e subentro", "💲 Interessi moratori & ritardo pagamenti", "🔌 Preventivo allacciamento", "💸 Capitale circolante", "⚡ Energia reattiva & penali cosφ", "⚖️ Bilancio energetico", "🌑 Costo interruzioni (VoLL)", "♨️ Recupero calore di scarto", "⛽ Capacità gas giornaliera", "⚡ Perdite di rete", "🔥 Teleriscaldamento vs caldaia", "🌿 Clean spread (con CO₂)", "🇮🇹 PUN da prezzi zonali", "❄️ Pompa di calore vs caldaia", "🏢 PUE & costo data center", "🔌 Gruppo elettrogeno vs blackout", "🚗 Flotta aziendale: TCO diesel vs elettrico", "📜 Garanzie di origine: costo del 100% rinnovabile", "♻️ Fine vita FV: revamping vs dismissione", "🌾️ Agrivoltaico: doppio reddito", "🟢 Biometano: business case", "🌬️ Eolico onshore: business case", "🌊 Idroelettrico run-of-river: business case", "🔥 Geotermia profonda: business case", "☀️ Solare termodinamico (CSP): business case", "🌬️ Eolico offshore: business case", "☀️ Fotovoltaico utility-scale: business case", "⚛️ Nucleare SMR: business case", "📊 Posizione vs limiti di rischio", "💧 Cash flow at risk (CFaR)", "⚡ Aste MI: scostamenti vs MGP", "🌡️ Stress climatico: domanda e prezzo", "🌪️ Derivati meteo: pricing HDD/CDD", "🚢 LNG vs gasdotto: costo delivered", "🛢️ Crack spread: margine raffinazione 3-2-1", "🧪 Margine petrolchimico: nafta → etilene", "🛢️ Carry petrolio: contango & stoccaggio fisico", "🏭 Unit commitment CCGT: accendere o no?", "🛛️ Differenziali greggio: sweet vs sour", "⛽ Basis gas TTF–PSV", "🚢⚡ Rigassificazione GNL: margine terminale", "⚡🔥 Clean spark spread: margine centrale a gas", "⚫🔥 Clean dark spread: margine centrale a carbone", "🔀💰 PTR transfrontaliero: vale il prezzo d'asta?", "📊💹 Sharpe & Sortino: la strategia rende davvero?", "🪓📊 Component VaR: quale posizione tagliare per prima?", "🛡📉 Hedge ratio ottimale: quanto coprire con i futures?", "🧪📉 Backtest del VaR: il modello tiene?", "🧪🛡 Backtest dell'ES: la coda e' sottostimata?", "🪓🛡 Component ES: chi contribuisce alla coda?", "➕📊 Marginal VaR: quanto rischio aggiunge il nuovo trade?", "🚦📏 Limite VaR: quanto margine resta?", "🧪⚡ Stress test: quanto perde il book negli scenari?", "🧮📊 Rapporto di diversificazione: quanto rischio risparmia il book?", "🛡️🔍 Rischio di modello: quale VaR credere?", "✂️📉 Incremental VaR: quanto rischio togli chiudendo la posizione?", "🧱📉 Capacità VaR: quanto nozionale puoi ancora aggiungere?", "🗂️📊 VaR per segmento: dove si concentra il rischio?", "🎯🛡 Risk budgeting: il book rispetta i target?", "💎📊 RAROC: il rendimento ripaga il rischio?", "🌊📉 Expected Shortfall: la perdita oltre il VaR", "💥📈 Stress di correlazione: quanto sale il VaR se si rompono?", "🎯💥 Rho critica: a quale correlazione il VaR tocca il limite?", "💧📉 LVaR: il VaR corretto per il costo di liquidazione", "📐📉 Cornish-Fisher: il VaR corretto per skew e code grasse", "📐🌊 Expected Shortfall con Cornish-Fisher: la coda oltre il VaR con code grasse", "📉💥 VaR rotto: la probabilita' di breccia con code grasse", "⏳📉 VaR multi-orizzonte: lo scaling con autocorrelazione dei rendimenti", "🏔️📉 Valori estremi (Hill): il VaR oltre il massimo storico", "🌊📉 POT-GPD: il VaR dalla coda paretiana oltre soglia", "🧠📉 CAViaR: il VaR adattivo che impara dai rendimenti", "🌀📉 Copula t-Student: il VaR che vede le code muoversi insieme", "🎛📉 FHS: il VaR con la volatilita' di oggi", "⚙️📉 GARCH(1,1): la volatilita' che ricorda", "🧪📉 Backtest VaR: il modello resiste al tempo?", "🎯📉 Convergenza forward: il forward indovina lo spot?", "🔄📉 Half-life di mean reversion: lo spot torna alla media?", "Ω📊 Omega ratio: oltre Sharpe e Sortino", "📈📉 Calmar ratio: il rendimento che paga il drawdown", "🩹 Pain index e Pain ratio: il dolore medio oltre il peggio", "🛟 Sterling ratio: il Calmar mediato sui peggiori drawdown", "🔻 Burke ratio: il drawdown penalizzato al quadrato", "🌊📉 CDaR: il drawdown medio oltre la soglia (il VaR dei drawdown)", "🔍📉 Martin ratio: il Calmar che guarda tutto il dolore", "⛵ Tempo di recupero: quanto resta sott'acqua l'equity", "🎯 Information ratio: la strategia batte davvero il benchmark?", "📊 Capture ratio: quanto cattura la strategia nei mercati su e giù?", "🎯 Hit rate: quanto spesso la strategia batte il benchmark?", "📏 Tracking error: quanto si discosta la strategia dal benchmark?", "📉 Max drawdown relativo: quanto si scende sotto il benchmark?", "📐 Treynor & Jensen: il premio per unita' di rischio sistematico", "⚖️ M² Modigliani: il rendimento a parita' di rischio col benchmark", "📉 Sortino ratio: il rendimento per unità di rischio al ribasso", "📉 Calmar ratio: il rendimento annuo per unità di max drawdown", "📐 K-ratio: la regolarità della crescita dell'equity", "🎯 Volatilità target: il sizing a volatilità costante", "📐 Kelly criterion: il sizing ottimale dall'edge stimato", "🎲 Risk of ruin: probabilita' di toccare una barriera di drawdown", "🎯 Sizing anti-rovina: f massima con ROR vincolato", "📊 Monte Carlo: distribuzione del capitale dopo N trade", "VaR & Expected Shortfall del P&L dopo N trade", "Kelly con costi di trading: sizing netto", "Frazione di Kelly: half-Kelly e trade-off crescita/volatilità", "Kelly robusto: sizing con edge incerta", "Kelly con portafoglio: due posizioni simultanee", "Kelly con correlazione: due posizioni correlate", "Kelly adattivo: win-rate rolling e size dinamica", "Kelly con controllo drawdown: sizing frazionato al drawdown", "Kelly con target di volatilità: sizing riscalato sulla vol", "Kelly bayesiano: sizing con win-rate posterior", "Kelly con lotti interi: sizing discreto e drag di arrotondamento", "Kelly con stop-loss: sizing con perdita troncata", "Kelly con take-profit: sizing con vincita troncata", "Kelly frazionario (fractional Kelly): λ·f*", "Rischio di rovina (risk of ruin): probabilita' di rovina prima del target", "Kelly con tre esiti: sizing con vincita, perdita parziale e perdita piena", "Kelly con limite di posizione: sizing con cap f_max", "Kelly con vincoli multipli: cap, lotti, stop e drawdown", "Kelly con incertezza: haircut bayesiano sulla p stimata", "Kelly su N trade: raddoppio, dimezzamento e crescita attesa", "Kelly: mappa di sensibilità f* e crescita su (p, b)", "Kelly su ritorni continui: f* = μ/σ² e volatility drag", "Kelly con costi di transazione: f* netto = (μ-c)/σ²", "Kelly e drawdown: probabilità di toccare un max drawdown", "Kelly frazionario: frazione ottima per un budget di volatilità", "Monte Carlo: VaR e Expected Shortfall di una posizione power", "Kelly con limite VaR: sizing con vincolo di perdita massima", "Component VaR: contributo al rischio per posizione", "Component ES: contributo al rischio di coda per posizione", "Shock correlazioni: stress test sul rischio di coda", "Backtest VaR di Kupiec: copertura e likelihood ratio", "Reverse stress test: quanto shock regge il limite?", "Mappa di rottura: superficie VaR su shock congiunti vol+corr", "Liquidity-adjusted VaR: VaR + costo di liquidazione", "Component VaR: attribution del VaR per asset", "Hedge VaR: copertura ottimale con futures", "Jump VaR: VaR con salti di prezzo (Merton)", "Delta-Gamma VaR: VaR parametrico di una posizione con opzioni", "Expected Shortfall: misura di rischio coerente", "VaR ed ES con code pesanti (t-Student)", "🌈📉 Misura spettrale: l'ES pesato con l'avversione al rischio", "🧲📈 Misura entropica: rischio con avversione costante (CARA)", "🌀📈 Wang transform: misura distorsiva del rischio", "🎯📈 EVaR: il bound di Chernoff piu' conservativo", "🔀📊 RVaR: la media dei quantili tra VaR ed ES", "🎯📊 Median Shortfall: la mediana della coda, robusta tra VaR ed ES", "🎯📉 LPM: il rischio downside contro un target", "📐⚖ Expectile: la misura di rischio elicitabile e coerente", "🌀 Distortion risk measures: VaR, ES e Wang da un'unica formula", "📊 Spectral risk measure: VaR ponderato dal tuo spettro di avversione", "🔀 Entropic risk measure: avversione esponenziale al rischio", "🎯 Contributi di rischio ES: allocazione di Eulero del portafoglio", "🔱 Risk parity: pesi a parità di contributo di rischio (risk budgeting)", "🎯 Numero effettivo di scommesse (ENB): quante posizioni indipendenti hai davvero?", "📈 Massima diversificazione (MD): i pesi che massimizzano il rapporto DR", "🛡️ Minima varianza (MV): i pesi che minimizzano la volatilità di portafoglio", "🎯 Sharpe massimo (MS): i pesi che massimizzano il rendimento per unità di rischio", "🎯 Rendimento target (TR): minima varianza a rendimento atteso fissato", "κ Kappa ratio: un'unica famiglia per Omega e Sortino", "📏 Tail ratio: la coda destra contro la sinistra", "🔄 Recovery factor: quanto rende ogni euro di drawdown", "💢 Pain index: il dolore che serve per il rendimento", "🛟 Sterling ratio: quanto rende contro i K peggiori drawdown", "⚖ Gain-to-Pain ratio: quanto guadagno per ogni euro perso", "🌊 Volatility drag: quanto rendimento mangia la volatilita'", "🎯 Omega ratio: quanto upside prendi per ogni euro di downside", "📐 Sharpe corretto: il rendimento per unita' di rischio con code grasse", "🎯 Probabilistic Sharpe ratio: lo Sharpe e' davvero significativo?", "🎯 Deflated Sharpe ratio: lo Sharpe sopravvive ai backtest multipli?", "🎚️ Kappa ratio: Omega e Sortino sono lo stesso strumento", "🔺 Farinelli-Tibiletti: Omega e upside potential in un'unica formula", "📊 Rachev ratio: tutta la coda destra contro tutta la coda sinistra", "⭐ STAR ratio: il rendimento medio contro la perdita attesa di coda", "📈 Gain-Loss ratio: guadagno atteso contro perdita attesa", "📉 Ulcer Performance Index (Martin ratio): il rischio drawdown contro il rendimento", "🎯 Calmar ratio: il rendimento medio contro il peggior drawdown", "🔃 MAR ratio: il rendimento composto contro il peggior drawdown", "🤕 Pain ratio: il rendimento medio contro il drawdown medio", "🚀 Upside Potential ratio: il guadagno atteso contro la downside deviation", "🔀 Sequence risk: l'ordine dei rendimenti cambia il drawdown", "🛡 CDaR: la perdita media dei peggiori drawdown", "⏱️ Tempo sott'acqua: durata dei drawdown e recupero", "🎯 Attribuzione del drawdown: chi ha causato il peggior calo", "🔄 Recupero dal drawdown: quanto rimbalzo serve per tornare al picco", "📐 Calmar ratio: rendimento per unita' di peggior perdita", "⚖️ Sortino ratio: rendimento per unita' di volatilita' negativa", "🧮 Omega ratio: guadagni pesati contro perdite pesate", "📉 Burke ratio: rendimento per unita' di drawdown quadratico", "🎯 Kappa ratio (Kappa-3): rendimento per unita' di coda cubica", "📈 Martin ratio: rendimento per unita' di Ulcer Index", "📈 Sterling ratio: rendimento per unita' di drawdown medio annuo", "🩹 Pain ratio: rendimento per unita' di dolore medio (Pain Index)", "📉 CDaR ratio: rendimento per unita' di coda media (Conditional Drawdown-at-Risk)", "🎯 Drawdown-at-Risk (DaR): la soglia di drawdown superata solo nell'alpha% dei casi", "📈 Recovery Factor: profitto totale per unita' di peggior drawdown", "📐 Calmar geometrico: CAGR composto per unita' di peggior drawdown", "💹 Gain-to-Pain ratio: guadagni totali per ogni punto perso", "🏞️ Lake ratio: l'area del dolore sotto il picco", "🌀 Rolling drawdown: il peggior calo in ogni finestra", "📏 Variance ratio: il prezzo segue un random walk?", "⛓️ Johansen: power e gas cointegrati?", "🔗 ECM: quanto in fretta power torna all'equilibrio col gas?", "💥 Risposta allo shock: di quanto uno shock del gas muove power?", "📜 Scomposizione storica: cosa ha mosso davvero il prezzo power?", "🌊 Spillover gas↔power: chi trasmette e chi riceve gli shock?", "📈 Previsione VECM(1): dove vanno power e gas nei prossimi H giorni?", "📊 Backtest VECM(1): il modello batte il random walk?", "⚖️ Lo spread è stazionario? Test ADF", "🔮 Quando rientra lo spread? Forecast mean-reversion", "💰 Vale la pena tradare il rientro? P&L atteso del trade", "📐 Quanto puntare sul rientro? Sizing Kelly del trade", "⚠️ Quanto posso perdere? VaR del trade dimensionato", "🧪⚠️ Stress test del trade: VaR sotto shock", "🛑 Stop & target: dove chiudere il trade", "🧭 Ottimizza stop/target: i migliori k", "⏳ Time stop: uscire se non succede niente", "🔀 Scale-out: tutto insieme o a pezzi?", "🧺 Portafoglio: quanti trade insieme?", "📐 Correlazione: la diversificazione è reale?", "💸 Costi veri: l'edge sopravvive al netto?", "📅 L'edge annualizzato: il trade si ripete?", "📉 VaR annuale: quanto capitale di rischio?", "📊 VaR per segnale: chi mangia il capitale?", "📈 Expected Shortfall: quanto perdi quando perdi?", "🎯 Risk budgeting: ogni segnale si guadagna il suo capitale", "🔔 Drift dei budget: quando ribilanciare?", "🔁 Ribilanciare: i nuovi pesi post-shock", "⏰ Frequenza di ribilanciamento", "💰 Costo di esecuzione: quanto costa davvero ruotare", "🎯 Calibrazione: previsto vs realizzato", "⏳ Scheduling di esecuzione", "📉 Implementation shortfall: scomponi il costo realizzato", "🏦 Costo del margine: il capitale fermo al clearing", "📞 Margin call: variazione margine e buffer di liquidità", "📏 DV01 del portafoglio forward: sensibilità del MtM a uno shift parallelo della curva", "🗓️ Ladder delle scadenze: profilo temporale di volumi, MtM e DV01", "🧪💥 Shock di curva: P&L del portafoglio sotto scenari di prezzo", "⏳ Theta del portafoglio forward: quanto vale il passare del tempo", "🏦 Rho del portafoglio forward: il MtM sotto il tasso d'interesse", "🧾🔍 P&L spiegato dalle greche: theta, delta e rho contro il ΔMtM realizzato", "📉 VaR ed Expected Shortfall del portafoglio forward: il rischio giornaliero", "🌪️📉 Stressed VaR: il VaR sotto volatilità stressata", "🪓🌪️ Component Stressed VaR: quale linea tagliare sotto stress?", "🪓🌊 Component Stressed ES: chi alimenta la coda sotto stress?", "🛡️🌪️ Copertura dello Stressed ES: quanto hedgiare per rientrare nel limite?", "⏳🌪️ Decadimento dello stress: aspettare o coprire?", "💸⏳ Costo dell'attesa: il budget di rischio consumato", "🚨⏳ Monitoraggio dell'attesa: il trigger di escalation", "🛡️📋 Esecuzione della copertura: il piano ordini", "📊✅ Verifica della copertura: il piano ha funzionato?", "🔓🛡️ Rilascio della copertura: quando alleggerire l'hedge?", "📓 Blotter delle coperture: registro operazioni", "🎯 Regret della copertura: fissato vs spot", "📑 Efficacia contabile: dollar-offset delle coperture", "🛑 De-designazione: continuare o chiudere la copertura?", "⚖️ Ribilanciamento: aggiustare l'hedge ratio senza de-designare", "📦 Cost-of-carry: scomponi il premio del forward", "📊📓 Diario dell'inefficacia: OCI vs P&L per periodo", "♻️ Recycling OCI: rilascio della riserva a P&L", "📉 Regressione di efficacia (OLS)", "🔭 Test prospettico di efficacia (scenari forward)", "📝 Documentazione della copertura (IFRS 9)", "🧾 Scritture contabili (IFRS 9)", "📋 Informativa IFRS 7 (coperture)", "📉 Sensibilità al rischio di mercato (IFRS 7.40)", "📒 Rollforward riserva cash-flow hedge (OCI)", "🧪 Test retrospettivo di efficacia (look-back)", "📅 Piano di recycling futuro (proiezione release OCI→P&L)", "🛑 Cessazione della copertura (hedge discontinuation)", "⏳ Costo della copertura (time value, IFRS 9)", "🧩 Componenti di rischio designati (IFRS 9)", "➡️ Forward element escluso (IFRS 9)", "⚠️💳 Rischio di credito che domina (IFRS 9)", "🔁 Aggregated exposure (esposizione aggregata, IFRS 9 6.3.4)", "🧱 Basis adjustment (adeguamento del costo, IFRS 9 6.5.11)", "⚖️📋 Hedge ratio designato (IFRS 9 6.4.1(c)(iii))", "🔀📊 Tipo di copertura (IFRS 9 6.5.2)", "🧪📐 Derivato ipotetico (IFRS 9 B6.5.5)", "⚖️🔄 Ribilanciamento (IFRS 9 6.5.5)", "⚖️🧺 Posizione netta (IFRS 9 6.6)", "⚖️📉 Ammortamento adeguamento FV hedge (IFRS 9 6.5.10)", "⚖️🔌 Own-use exemption NPNS (IFRS 9 2.4)", "⚖️⏹️ Cessazione hedge accounting (IFRS 9 6.5.12)", "🔗📄 Derivati incorporati (IFRS 9 4.3)", "⚖️📶 Gerarchia fair value (IFRS 13)", "🧾💸 SPPI test (IFRS 9 4.1.2(b))", "📉⏳ ECL a 3 stadi (IFRS 9 5.5)", "📐📊 Tasso di interesse effettivo (IFRS 9 5.4.1)", "🏦📋 Business model assessment (IFRS 9 4.1.1/4.1.2(a))", "🔁🏦 Modifica di passività (IFRS 9 3.3.2)", "🏭📤 Cessione crediti (IFRS 9 3.2)", "🛡️📑 Informativa rischio di credito (IFRS 7.35)", "💧📋 Informativa rischio di liquidità (IFRS 7.39)", "🔁📂 Reclassifica attività finanziarie (IFRS 9 4.4)", "⚠️💰 Inadempimenti e violazioni covenant (IFRS 7.18-19)", "⚖️📑 Compensazione attività/passività finanziarie (IFRS 7.13A-13F)", "📊📋 P&L per categoria (IFRS 7.20)", "🏦📥 Collateral & garanzie reali (IFRS 7.15)", "🔄📤 Trasferimenti di attività finanziarie (IFRS 7.42A-42H)", "📒➡️ Rollforward fondo svalutazione crediti (IFRS 7.16)", "⏰📉 Crediti scaduti non deteriorati (IFRS 7.37)", "💲📊 Fair value vs valore contabile (IFRS 7.25)", "🧾📊 Valore contabile per categoria (IFRS 7.8)", "🏛️💳 Rischio di credito proprio su passività FVTPL (IFRS 7.9-7.10)", "💧📉 Scadenze delle passività finanziarie (IFRS 7.39)", "🏦🔑 Garanzie reali acquisite in possesso (IFRS 7.38)", "📊🕐 Day-1 P&L differito (IFRS 7.27)", "🛡️📊 Risk appetite & limiti (IFRS 7.33-7.34)", "📐⚖️ Fair value: movimenti livello 3 (IFRS 7.28)", "🏷️📋 Fair value: eccezioni e approssimazioni (IFRS 7.29)", "🗂️⚠️ Concentrazioni di rischio (IFRS 7.32)", "📊🔀 Trasferimenti tra livelli fair value (IFRS 7.30)", "💸📊 FVA: funding valuation adjustment del portafoglio", "🧾📝 Informativa sull'hedge accounting (IFRS 7.24A-24F)", "🧭📊 Esposizioni ai rischi e origine (IFRS 7.31)", "💳📊 DVA: debit valuation adjustment del portafoglio", "🏦📏 Limiti di credito controparte (fido)", "📊⚖️ Rappresentativita' analisi di sensibilita' (IFRS 7.41-7.42)", "📊🔬 Fair value: metodi e assunzioni (IFRS 7.27)", "📊🎯 Sensibilita' fair value livello 3 (IFRS 7.27(h))", "📊🏦 XVA: CVA + DVA + FVA + KVA + ColVA (aggiustamenti di valutazione)", "📊🈤 Riclassifiche di attività finanziarie (IFRS 7.12B-12D)", "📊📉 Utili/perdite da derecognition di attività al costo ammortizzato (IFRS 7.20A)", "💸📊 Proventi e oneri da commissioni (IFRS 7.17)", "🛡️📊 Esposizione max al rischio di credito (IFRS 7.36)", "🔗📊 Fair value hedges del rischio di credito (IFRS 7.11)", "📊⚠️ Fonti di inefficacia delle coperture (IFRS 7.24D)", "💶📊 Inefficacia a P&L per tipo di copertura (IFRS 7.24G)", "📊🔄 Importi a OCI e riciclo a P&L (IFRS 7.24E)", "📊🗂️ Strumenti di copertura per categoria di rischio (IFRS 7.24F)", "📊📦 Elementi coperti per categoria di rischio (IFRS 7.24B)", "📊⚡ Premio di rischio forward (ex-post)", "🔌💰 Rendita da congestione (congestion rent)", "📊📅 Flussi di cassa futuri coperti (IFRS 7.24C)", "🏭🤝 EPC: rendimento energetico garantito (ESCO)", "📊↔️ Bid-ask spread e costi di transazione", "💱📉 Rischio cambio: costo EUR del procurement in USD", "🔄📐 Convertitore unità di misura energia e prezzi", "📜⚖️ CfD a due vie: payoff, MtM e sensibilità", "🔌📉 LoLE & EENS: adeguatezza del parco di generazione", "🧾⚖️ M&V IPMVP: verifica dei risparmi energetici", "🔋⏱️ Dispatch ottimale accumulo day-ahead", "📉⏳ Curva di durata prezzi", "🧱📐 Bootstrap curva forward (mensile→oraria)", "🔌📏 ELCC: capacity credit delle rinnovabili", "⚡🏛️ Asta del mercato della capacità: clearing e de-rating", "🔥📈 Spark/Dark spread: margini di generazione (clean)", "💱⛽ Prezzo CO₂ di switch: gas vs carbone", "🚢⛽ Bunker fuel: VLSFO vs LNG vs metanolo vs ammoniaca", "🌍🏠 ETS2: costo carbonio per edifici & trasporti", "🌍📉 MACC: curva dei costi di abbattimento CO₂", "🪵 Biomassa legnosa: business case (CHP)", "🧊 Accumulo termico (TES): peak-shaving del calore", "🔌🔋 V2G: ricavi da vehicle-to-grid", "🏦📊 WACC: costo del capitale per progetti energetici", "📊💨 P50/P90: incertezza della producibilità rinnovabile", "⚡📊 Profile cost: il costo della forma", "☀️🔌 Rapporto DC/AC: clipping vs capex", "🌐⚡ Integration cost: profile + balancing + grid", "🌬️♻️ Repowering eolico: più MWh dagli stessi MW", "☀️🧹 Soiling & degrado FV: quanto perdi senza pulire i pannelli", "⚡🔀 Redispatch: costi e ottimo della congestione", "☀️📐 Tilt & orientamento FV: l'angolo che massimizza il rendimento", "🔌🚗 Colonnine di ricarica pubblica: il business case", "🌬️📦 CAES: l'accumulo ad aria compressa", "🔋♻️ Second-life: batterie EV → storage stazionario", "☀️🪞 FV bifacciale: il guadagno posteriore ripaga il sovraccosto?", "🟢📄 PPA vs merchant: il prezzo fisso vale lo sconto?", "🌀 Volano (flywheel): accumulo cinetico per FCR e servizi di rete", "🔋🌊 Batterie a flusso (VRFB): accumulo long-duration", "⛽🌱 Biocarburanti (HVO): il premium per decarbonizzare", "🔋🧂 Batterie al sodio (Na-ion): l'accumulo senza litio conviene?", "📐 LACE: il costo che la rete evita (il vero valore di un impianto)", "🧪 LCOH: il costo dell'idrogeno verde (quando l'elettrolisi conviene)", "💧⚗️ Blending idrogeno in rete gas: il premium per decarbonizzare", "🔥⛽ Metanazione (Power-to-Methane): il metano sintetico da CO2 catturata", "⚗️💚 Power-to-Ammonia: l'ammoniaca verde da H2 (Haber-Bosch)", "🧪⛽ Power-to-Methanol: il metanolo verde da CO₂ (sintesi catalitica)", "✈️⛽ Power-to-SAF: il cherosene sintetico da CO₂ (Fischer-Tropsch)", "🏭💚 Power-to-Steel: l'acciaio verde da H2 (DRI)", "💧🗄️ Stoccaggio H2: lo storage idrogeno rende? (caverna salina)", "🚚💧 Trasporto H2: pipeline, trailer o liquido? (logistica idrogeno)", "🌬️🏭 Direct Air Capture: il costo della CO2 dall'aria", "💧🌊 Desalinizzazione RO: il costo dell'acqua dall'energia", "🌱⚗️ BECCS: bioenergia con cattura CO2 (rimozione netta)", "⚓ Cold ironing: elettrificare le navi in banchina", "🔷 Idrogeno turchese: la pirolisi del metano", "🔵 Idrogeno blu: il reforming con cattura CO2 (SMR+CCS)", "🏛️🎯 Aste FER-X: a che strike conviene partecipare?", "🩷 Idrogeno rosa: l'elettrolisi alimentata dal nucleare", "🤍 Idrogeno bianco: l'H2 naturale dal sottosuolo", "💛 Idrogeno giallo: l'elettrolisi alimentata dal fotovoltaico", "🧪🛢️ LOHC: l'idrogeno nei liquidi organici", "♻️🔥 Termovalorizzatore: il business case waste-to-energy", "🧊❄️ Telerifreddamento (district cooling): centrale frigorifera vs chiller", "⚡🏭 VPP (Virtual Power Plant): aggregare la flessibilità distribuita", "🔥♨️ Waste heat data center: il calore di scarto diventa teleriscaldamento", "🤖⚡ Inferenza AI: dal MW delle GPU al costo per milione di token", "🏭📋 Diagnosi energetica: audit e piano di efficientamento", "🔧⚙️ Motori elettrici: l'inverter paga?", "🌬️🔧 Aria compressa: quanto costano le perdite?", "🔌📉 Trasformatore: quanto costano le perdite a vuoto?", "💡 Relamping LED: il passaggio a LED paga davvero?", "❄️ Free cooling: quanto vale il freddo gratis?", "🔥 Caldaia a condensazione: il retrofit paga?", "🏢 Cappotto termico: il retrofit dell'involucro paga?", "❄️ Trigenerazione (CCHP): un solo combustibile, elettricita' + calore + freddo", "☀️🚿 Solare termico: quanta acqua calda dal tetto?", "♨️⚡ ORC: il calore di scarto diventa elettricità", "🌊 Energia delle maree: il business case tidal", "🌊⚡ Armoniche: quanto costano le distorsioni?", "⚡ Rifasamento: quanto costa il cos(phi) basso?", "🔥 Economizzatore fumi: il calore che esce dal camino", "⚖️ Sbilanciamento fasi: quanto costa la corrente nel neutro?", "💡🌃 Illuminazione pubblica: LED + telecontrollo — il business case", "🔥⚡ Forno a induzione: elettrificare il forno industriale paga?", "🌡💨 Essiccazione industriale: quanta energia per togliere l'acqua?", "🔌🏝️ Microrete industriale: quanto costa staccarsi dalla rete?", "♨️🕳️ Trappole di vapore: quanto vapore perdi dalle trappole rotte?", "🌡️🔥 Pompa di calore industriale ad alta temperatura: il COP di Carnot dal calore di scarto", "🌊〰️ Moto ondoso: il business case wave energy", "❄️🏭 Refrigerazione industriale: quanto costa il freddo?", "⚡📋 Demand response: quanto rendono i servizi di flessibilità?", "🧱💧 Essiccazione fanghi: togliere l'acqua dai fanghi paga?", "⚡📡 Riserva primaria FCR: vendere banda di regolazione di frequenza paga?", "⚡🔄 Riserva secondaria aFRR: la banda automatica di ripristino frequenza paga?", "⚡📋 Riserva terziaria mFRR: la banda manuale di bilanciamento paga?", "🔌📋 Riserva di sostituzione RR: la riserva lenta di Terna paga?", "🏛️⚡ Mercato della capacità: la remunerazione della capacità disponibile paga?", "📜💹 Trading GO: il market making sui certificati verdi paga?", "🌊💨 Eolico offshore flottante: il vento in mare aperto paga?", "☀️🌾 Agrivoltaico: doppio raccolto, un solo terreno?", "❄️💨 Aria liquida (LAES): l'accumulo criogenico di lunga durata?", "🏔️⚖️ Accumulo gravitazionale: blocchi, altezza e gravità come batteria?", "🔋⚡ Celle a combustibile: elettricità + calore senza combustione?", "🌬️🧪 DAC: la cattura diretta di CO2 dall'aria paga?", "🌱🔥 Biochar: il carbonio della biomassa resta nel suolo?", "☀️🔥 Solare termico: calore dal sole senza fotovoltaico?", "🌊☀️ Fotovoltaico galleggiante (FPV): il business case", "🏘️⚡ Comunità energetiche rinnovabili (CER): l'energia condivisa paga?", "🔌🏠 Vehicle-to-home (V2H): la batteria dell'auto alimenta la casa?", "💧🖥️ Immersion cooling: il raffreddamento a liquido del data center paga?", "⚡🏁 Black start: il riavvio della rete dopo il blackout paga?", "🔌⚡ Grid-forming + inerzia sintetica: la batteria che forma la rete paga?", "⚡ Supercondensatori: potenza istantanea per FFR e peak shaving paga?", "🔋♻️ Second life batterie EV: il riuso stazionario paga?", "☀️🗄️ Accumulo termico stagionale: il calore dell'estate per l'inverno paga?", "⚡🔌 Interconnessione HVDC: il cavo in corrente continua paga?", "🔋🌊 Batterie a flusso redox: potenza ed energia separate pagano?", "⚡🤝 Scambio peer-to-peer: vendere il surplus al vicino conviene?", "♨️💧 Calore dalle acque reflue: la fognatura scalda l'edificio?", "🌡️🕳️ Sonde geotermiche: la pompa di calore dal sottosuolo paga?", "🌬️🔥 Pompa di calore aerotermica: l'aria esterna scalda l'edificio a prezzo giusto?", "💧🔥 Pompa di calore ad acqua di falda: l'acqua del sottosuolo scalda l'edificio?", "🌬️♻️ Recuperatore di calore per ventilazione: l'aria esausta scalda l'aria nuova?", "🔥⚡ Pompa di calore ibrida: caldaia + pompa di calore, chi fa cosa?", "🔥 Pompa di calore ad assorbimento: il calore dal gas senza compressore paga?", "💧 Raffrescamento evaporativo (adiabatico): il freddo dall'acqua senza compressore paga?", "❄️🔥 Pompa di calore a CO2 transcritica: alta temperatura senza gas?", "🌱🔥 Biogas da digestione anaerobica: il business case dell'impianto", "🏝️ Microgrid in isola: PV + batteria + generatore, quanto costa l'autonomia?", "🚌🔌 Ricarica in deposito per bus elettrici: la gestione intelligente della potenza paga?", "🏭🌡️ Teleriscaldamento con pompa di calore di rete: la PdC distrettuale paga contro la caldaia a gas?", "🧱🔥 Accumulo termico a cambiamento di fase (PCM): il calore latente paga?", "🔋🧂 Batterie sodio-ione: senza litio, l'accumulo stazionario paga?", "🏜️🔥 Batteria a sabbia: il calore rinnovabile stoccato paga?", "🔥♻️ Teleriscaldamento 5G: l'anello a bassa temperatura paga?", "🌊⚡ Eolico offshore galleggiante: l'acqua profonda paga?", "🧂💧 Idrogeno in caverne saline: lo stoccaggio sotterraneo paga?", "🌊🧂 Energia da gradiente salino: la foce del fiume genera elettricità?", "🔋⚙️ Batterie ferro-aria: l'accumulo multi-giorno paga?", "🌊🔥 Pompa di calore ad acqua di mare: il mare scalda la città?", "🪵🔥 Torrefazione: i pellet torrefatti sostituiscono il carbone?", "🌿🔥 Syngas da gassificazione: la biomassa diventa gas combustibile?", "☀️❄️ Raffrescamento solare: il sole fa freddo con l'assorbitore?", "❄️🏙️ District cooling: il freddo centralizzato paga contro i chiller singoli?", "🔋♻️ Riciclo batterie al litio: il metallo recuperato paga lo smaltimento?", "☀️🗼 Solare a concentrazione (CSP) a torre: l'elettricità dispacciabile dal sole paga?", "🔥💧 Turbina a gas H2-ready: il co-firing a idrogeno paga il retrofit?", "🚚💧 Camion pesante a idrogeno: il fuel-cell paga contro il diesel?", "⚡🔥 Cogenerazione CAR: il risparmio di energia primaria paga i certificati?", "🔋🟡 Batterie zinco-aria: l'accumulo a basso costo paga contro LFP?", "⚗️ Elettrolizzatori a confronto: alcalino vs PEM vs SOEC — quale tecnologia paga?", "🌿⚗️ Ammoniaca verde: Haber-Bosch da H2 verde — il prezzo dell'NH3 paga?", "💧⚡ Mini-idroelettrico ad acqua fluente: il salto del torrente paga?", "🌿⛽ Biometano da upgrading del biogas: il metano pulito paga?", "💧❄️ Idrogeno liquido (LH2): la liquefazione paga?", "🌡️💧 Accumulo termico in acquifero (ATES): il calore estivo paga d'inverno?", "⚛️🔥 Fusione nucleare: a quale prezzo il primo impianto paga?", "🌡️🌋 Geotermia avanzata (EGS): il calore profondo diventa elettricità?", "🌊🌡️ OTEC: l'energia termica degli oceani paga?", "🧂🔥 Sali fusi: il calore stoccato ridà elettricità a prezzo giusto?", "🏭 Cemento verde: la cattura CO2 sul clinker paga?", "🔥🪟 Forno fusorio del vetro: l'elettrificazione paga?", "🏺🔥 Forno ceramico: l'elettrificazione della cottura paga?", "🌱🔥 Serra riscaldata: la pompa di calore batte la caldaia a gas?", "✈️⚡ Ground power elettrico in aeroporto: l'e-GPU batte diesel + APU?", "❄️⛷️ Innevamento artificiale: cannoni ventilatori o lance ad aria compressa?", "❄️🏭 Cella frigorifera: free-cooling e pompa di calore battono il gruppo tradizionale?", "🏊♨️ Piscina coperta riscaldata: pompa di calore + copertura battono la caldaia a gas?", "⚓🔌 Cold ironing portuale: la corrente da banchina batte i generatori diesel di bordo?", "⛴️🔋 Traghetto elettrico a batteria: la batteria batte il diesel sulla rotta breve?", "🚛🔋 Camion elettrico a batteria: la ricarica megawatt batte il diesel sul lungo raggio?", "🚆💧 Treno regionale a idrogeno: il fuel-cell batte il diesel sulle linee non elettrificate?", "🏭♨️ Calore di scarto industriale: il recupero termico paga contro la caldaia a gas?", "🏋️ Accumulo a gravità: sollevare pesi quando l'energia costa poco, venderla quando costa tanto?", "☀️🔥 Pannelli ibridi PVT: elettricità + calore dallo stesso tetto — il doppio rendimento paga?", "⚡🔥 Caldaia a elettrodi: vapore e calore industriale con elettricità in surplus — conviene più del gas?", "♻️🔥 Forno ad arco elettrico (EAF): fondere rottame con elettricità batte l'altoforno?", "📄 Cartiera: essiccare la carta con vapore o con pompa di calore?", "🍺 Birrificio: bollire il mosto con calore recuperato e pompa di calore batte la caldaia a gas?", "🧀 Caseificio: pastorizzare il latte con calore recuperato e pompa di calore batte la caldaia a gas?", "🧺 Lavanderia industriale: lavare a caldo con calore recuperato e pompa di calore batte la caldaia a gas?", "🥫 Conservificio: sterilizzare le conserve con calore recuperato e pompa di calore batte la caldaia a gas?", "🧵 Tintoria: tingere il tessuto con bagni caldi recuperati e pompa di calore batte la caldaia a gas?", "🪵 Essiccazione del legno: essiccare il legname con pompa di calore batte l'essiccatore a gas?", "🍝 Pastificio: essiccare la pasta con calore recuperato e pompa di calore batte l'essiccatore a gas?", "🍞 Panificio: forno elettrico con recupero fumi batte il forno a gas?", "🏭 Fonderia: fondere la ghisa a induzione con preriscaldo della carica batte il cubilotto a coke?", "🍬 Zuccherificio: concentrare il succo con multi-effetto e MVR batte l'evaporatore a singolo effetto a gas?", "🫙 Vetreria: fondere il vetro con forno ossi-combustibile + boost elettrico batte il forno rigenerativo a gas?", "🧵 Tintoria tessile: recuperare calore dalle acque reflue di tintura batte scaldare acqua nuova in caldaia a gas?", "🐄 Conceria: scaldare le vasche di concia con pompa di calore + recupero calore batte la caldaia a gas?", "🫒 Oleificio: la sansa che avanza alimenta un cogeneratore a biomassa e batte rete + caldaia a gas?", "🥩 Salumificio: stagionare e cuocere i salumi con pompa di calore + recupero calore batte caldaia a gas + frigorifero elettrico?", "🥃 Distilleria: distillare con pompa di calore + recupero calore dai condensatori batte la caldaia a gas?", "🏭 Cementificio: recuperare calore dai fumi del forno per preriscaldare la farina batte il combustibile comprato?", "🧱 Laterizi: cuocere i mattoni con recupero calore dai fumi batte il forno tunnel a gas?", "🐔 Mangimificio: essiccare il mangime con recupero calore dall'aria esausta batte l'essiccatore a gas?", "📦 Cartotecnica: la cogenerazione (CHP) batte caldaia + rete per un cartotecnico?", "🏭 Acciaieria: forno elettrico ad arco (EAF) vs altoforno — quando il rottame batte la ghisa?", "🔩 Galvanica: zincatura a caldo vs elettrolitica — quando lo zinco freddo batte il bagno a 450 °C?", "🫠 Pressofusione alluminio: forno fusorio elettrico a induzione batte il forno a gas?", "🎨 Verniciatura industriale: essiccare la vernice con pompa di calore + recupero calore dall'aria esausta batte il bruciatore a gas?", "🍷 Cantina vinicola: pompa di calore geotermica reversibile batte chiller + caldaia a gas?", "🥩♻️ Macelleria: il calore dei frigoriferi scalda acqua e negozio?", "🍦 Gelateria: pastorizzare con pompa di calore e freddo efficiente batte caldaia a gas + chiller tradizionale?", "🚗 Autolavaggio: pompa di calore + recupero calore dalle acque reflue batte la caldaia a gas per acqua calda e asciugatura?", "🍺 Birreria: scaldare il mosto con pompa di calore + recupero calore dal raffreddamento batte caldaia a gas + chiller tradizionale?", "🏋️ Palestra: pompa di calore + recupero calore dalle docce batte la caldaia a gas per acqua calda e riscaldamento?", "⛸️ Palaghiaccio: il calore di scarto del freddo pista scalda gli spogliatoi e batte caldaia a gas + chiller tradizionale?", "🏫 Scuola: pompa di calore + recupero calore dalla ventilazione batte la caldaia a gas per aule e mensa?", "🏛️ Museo: pompa di calore reversibile + recupero calore dalla ventilazione batte caldaia a gas + chiller per sale espositive?", "📚 Biblioteca: pompa di calore reversibile + recupero calore ventilazione sale lettura + climatizzazione continua depositi batte caldaia a gas + chiller?", "🎭 Teatro: pompa di calore reversibile + recupero calore ventilazione sala batte caldaia a gas + chiller?", "🎬 Cinema: pompa di calore reversibile + recupero calore ventilazione sale batte caldaia a gas + chiller?", "🏨 Albergo: pompa di calore reversibile + recupero calore docce su ACS batte caldaia a gas + chiller?", "🏥 Ospedale: pompa di calore reversibile + recupero calore ventilazione batte caldaia a gas + chiller?", "🛒 Supermercato: recupero calore banchi frigo + pompa di calore batte caldaia a gas + chiller?", "🍽️ Ristorante: pompa di calore + recupero calore celle frigo su ACS batte caldaia a gas + chiller?", "🏭 Centro logistico: pompa di calore per riscaldare un magazzino alto batte caldaia a gas + chiller uffici?", "🏛️ Biblioteca: pompa di calore reversibile + recupero calore dalla ventilazione sale lettura batte caldaia a gas + chiller?", "💊 Farmacia: pompa di calore reversibile + recupero calore dai frigoriferi farmaceutici batte caldaia a gas + chiller?", "💇 Parrucchiere: pompa di calore + recupero calore dalle acque di lavaggio batte caldaia a gas + chiller?", "🌸 Fioraio: pompa di calore + recupero calore dalla cella frigo fiori batte caldaia a gas + frigo tradizionale?", "🐟 Pescheria: macchina del ghiaccio in loco + celle efficienti + recupero calore condensatori su ACS batte ghiaccio comprato + celle tradizionali + caldaia a gas?", "🧁 Pasticceria: forno a gas efficiente + recupero calore forno su ACS + freddo efficiente batte forno a gas vecchio + celle tradizionali + caldaia a gas?", "🍗 Rosticceria: girarrosto a gas efficiente + recupero calore girarrosto su ACS + celle e banchi caldi efficienti batte girarrosto vecchio + celle tradizionali + caldaia a gas?", "🍲 Tavola calda: forno combinato efficiente + banchi caldi efficienti + celle efficienti + recupero calore cucina su ACS batte cucina a gas vecchia + banchi e celle tradizionali + caldaia a gas?", "☕ Bar / caffetteria: macchina espresso efficiente + frigo bibite efficiente + recupero calore macchina su ACS batte macchina espresso tradizionale + frigo tradizionale + caldaia a gas?", "🧺 Lavanderia self-service / a gettoni: lavatrici efficienti + asciugatrici a pompa di calore + recupero calore acque reflue su ACS batte lavatrici tradizionali + asciugatrici elettriche tradizionali + caldaia a gas?", "🦷 Studio dentistico: pompa di calore + recupero calore compressore su ACS + autoclave efficiente batte caldaia a gas + chiller + autoclave tradizionale?", "🧖 Centro estetico / SPA: pompa di calore + recupero calore acque reflue su ACS batte caldaia a gas + chiller + sauna elettrica tradizionale?", "🐾 Clinica veterinaria: pompa di calore + recupero calore ventilazione sale operatorie batte caldaia a gas + chiller + autoclave tradizionale?", "🧒 Asilo nido: pompa di calore + recupero calore ventilazione aule + mensa e lavanderia efficienti batte caldaia a gas + chiller + mensa tradizionale?", "⛪ Chiesa / luogo di culto: riscaldamento localizzato a panche + pompa di calore batte caldaia a gas ad aria + illuminazione tradizionale?", "🔧 Officina meccanica / autoriparazione: pompa di calore aria-aria + compressore VSD con recupero calore + LED battono caldaia a gas + compressore standard + illuminazione tradizionale?", "🛍️ Centro commerciale: pompa di calore + LED + banchi frigo chiusi + scale mobili con standby battono caldaia a gas + illuminazione tradizionale + banchi frigo aperti + scale sempre accese?", "💧 Depuratore: cogenerazione biogas + soffianti efficienti battono rete + caldaia a gas?", "🪩 Discoteca / locale notturno: pompa di calore + recupero calore ventilazione + LED battono caldaia a gas + chiller + illuminazione tradizionale?", "🫒 Frantoio oleario: pompa di calore + recupero calore acque reflue + motori efficienti battono caldaia a gas + motori tradizionali?", "🪵 Falegnameria: motori efficienti + aspirazione con inverter + caldaia a biomassa da scarti battono motori tradizionali + aspirazione sempre accesa + caldaia a gas?", "🖨️ Tipografia: presse efficienti + finitura servo + recupero calore essiccazione battono presse tradizionali + finitura tradizionale + essiccazione a gas?", "🍾 Impianto di imbottigliamento: riempitrici efficienti + soffiaggio efficiente + recupero calore lavaggio battono riempitrici tradizionali + soffiaggio tradizionale + lavaggio a gas?", "🌾 Mulino / molitura cereali: motori efficienti + trasporto pneumatico ottimizzato + recupero calore essiccazione battono motori tradizionali + trasporto tradizionale + essiccazione a gas?", "🐄 Sala mungitura: pompa del vuoto a velocita' variabile + refrigerazione latte efficiente + recupero calore acqua lavaggio battono pompa fissa + refrigerazione tradizionale + acqua calda a gas?", "🐖 Porcilaia / allevamento suino: ventilazione con inverter + raffrescamento evaporativo + recupero calore aria esausta battono ventilazione on/off + raffrescamento tradizionale + riscaldamento a gas?", "🐔 Allevamento avicolo / pollaio da carne: ventilazione con inverter + raffrescamento evaporativo + recupero calore aria esausta battono ventilazione on/off + raffrescamento tradizionale + riscaldamento a gas?", "🍫 Cioccolateria: raffinazione con motori efficienti + refrigerazione efficiente + recupero calore su concheggio battono raffinazione tradizionale + refrigerazione tradizionale + riscaldamento a gas?", "🚗 Carrozzeria: ventilazione cabina con inverter + aria compressa efficiente + recupero calore su cabina battono ventilazione tradizionale + aria compressa tradizionale + riscaldamento a gas?", "🧵 Tessitura: telai con azionamento efficiente + aria compressa efficiente + recupero calore su climatizzazione sala telai battono telai tradizionali + aria compressa tradizionale + riscaldamento a gas?", "👞 Calzaturificio: cucitura/montaggio con motori efficienti + aria compressa efficiente + recupero calore su forni di asciugatura collanti battono cucitura tradizionale + aria compressa tradizionale + riscaldamento a gas?", "🪟 Serramenti in legno: taglio/fresatura con motori efficienti + aria compressa efficiente + recupero calore su essiccazione vernici battono taglio tradizionale + aria compressa tradizionale + essiccazione a gas?", "🛣️ Impianto di asfalto: mescolatore efficiente + aspirazione con inverter + recupero calore fumi su tamburo battono mescolatore tradizionale + aspirazione tradizionale + bruciatore a gas?", "🏗️ Impianto di betonaggio: miscelatore ad alta efficienza + nastri con inverter + pompa di calore per acqua di impasto battono miscelatore tradizionale + nastri tradizionali + caldaia a gas per acqua?", "🪵 Segheria: seghe efficienti + aspirazione con inverter + essiccatoio a pompa di calore battono seghe tradizionali + aspirazione tradizionale + essiccatoio a gas?", "🌾 Malteria: ventilazione germinazione con inverter + ventilazione essiccatoio con inverter + recupero calore fumi + essiccatoio a pompa di calore battono ventilazione tradizionale + essiccatoio a gas?", "🏟️ Palazzetto: LED + pompa di calore + fotovoltaico battono illuminazione tradizionale + caldaia a gas?", "🚰 Acquedotto: pompe a velocita' variabile + riduzione perdite + fotovoltaico battono pompe a velocita' fissa + perdite alte?", "🚡 Funivia: azionamento con recupero in frenata + motori efficienti + fotovoltaico in stazione battono azionamento tradizionale senza recupero + riscaldamento stazione a gas?", "🍄 Fungaia: climatizzazione efficiente + recupero calore aria esausta + fotovoltaico in copertura + pompa di calore per pastorizzazione battono climatizzazione tradizionale + pastorizzazione substrato a gas?", "♨️ Terme: pompa di calore + recupero calore acque termali reflue + fotovoltaico battono caldaia a gas per vasche, ACS e ambienti?", "🏔️ Rifugio alpino: fotovoltaico + batteria + pompa di calore battono generatore diesel + caldaia a gasolio in autonomia off-grid?", "🏕️ Campeggio: fotovoltaico + batteria + pompa di calore + LED battono generatore diesel + caldaia a gas per piazzole, servizi e piscina in stagione?", "🐴 Maneggio: fotovoltaico + batteria + pompa di calore + LED arena battono caldaia a gas + prelievo da rete per box, scuderie e maneggio coperto?", "🚗 Autosalone: fotovoltaico + ricarica EV + pompa di calore battono caldaia a gas + prelievo da rete per showroom, officina e piazzale?", "🏡 Agriturismo: fotovoltaico + batteria + pompa di calore + solare termico battono caldaia a gas + prelievo da rete per camere e ristorante?", "📦 Magazzino logistico: fotovoltaico + batteria + pompa di calore + illuminazione LED battono caldaia a gas + rete + illuminazione tradizionale?", "🏭 Impianto di depurazione: soffianti ad alta efficienza + fotovoltaico + biogas da digestione anaerobica battono soffianti tradizionali + rete?", "🎓 Campus universitario: fotovoltaico + batteria + pompa di calore + LED + recupero calore laboratori battono caldaia a gas + rete + illuminazione tradizionale?", "⛸️ Palaghiaccio: frigorifero efficiente + recupero calore + fotovoltaico battono frigorifero tradizionale + caldaia a gas?", "🛣️ Autogrill: pompa di calore + recupero calore cucina + FV pensiline battono caldaia a gas + chiller?", "🍕 Pizzeria: forno elettrico con recupero fumi + pompa di calore batte il forno a gas?", "🐄 Stalla bovina da latte: raffreddamento latte + recupero calore + pompa di calore battono caldaia a gas + tank frigo tradizionale?", "🛞 Gommista: compressore a velocita' variabile + recupero calore compressore + pompa di calore battono caldaia a gas + compressore on/off tradizionale?", "🧺 Lavasecco: macchine efficienti + recupero calore vapore + pompa di calore + FV battono caldaia a gas + macchine tradizionali?", "🐟 Acquacoltura: pompe e ossigenatori efficienti + recupero calore + pompa di calore + FV battono caldaia a gas + pompaggio tradizionale?", "❄️ Surgelati: surgelazione rapida + celle frigorifere efficienti + recupero calore + pompa di calore + FV battono caldaia a gas + freddo tradizionale?", "🪑 Mobilificio: lavorazione legno efficiente + essiccazione a pompa di calore + verniciatura ad acqua + FV battono lavorazione tradizionale + essiccazione a gas + caldaia a gas?", "🐝 Apicoltura: smielatura + fusione cera + deumidificazione miele con pompa di calore + FV battono laboratorio tradizionale + caldaia a gas?", "🏥 RSA / casa di riposo: pompa di calore + recupero calore lavanderia e cucina + FV battono caldaia a gas + chiller tradizionale?", "☕ Torrefazione caffè: tostatore elettrico + recupero fumi + FV batte il tostatore a gas?", "🚗 Autonoleggio: flotta elettrica + ricarica in sede batte la flotta diesel?", "🌱 Vivaio floricolo: pompa di calore + irrigazione efficiente + FV in copertura battono caldaia a gas + pompaggio tradizionale?", "🏢 Coworking: pompa di calore reversibile + recupero calore ventilazione + LED + FV battono caldaia a gas + chiller + illuminazione tradizionale?", "🅿️ Parcheggio coperto: LED + ventilazione a controllo CO + FV su pensiline/copertura + ricarica EV battono illuminazione tradizionale + ventilazione sempre accesa?", "🤖 Magazzino automatizzato: LED + sensoristica + trasloelevatori/AGV elettrici + FV su tetto battono magazzino tradizionale con illuminazione sempre accesa e carrelli termici?", "♻️ Impianto di compostaggio: aerazione forzata + biofiltro + recupero calore + FV batte compostaggio tradizionale in cumuli aperti con rivoltamento diesel?", "🌾 Molino: motori efficienti + inverter + aspirazione efficiente + FV battono molino tradizionale con motori vecchi + aspirazione sempre accesa?", "🧱 Laterizio: recupero calore forno + essiccatoio efficiente + FV battono forno ed essiccatoio tradizionali a gas?", "🥩 Macello: celle frigorifere efficienti + recupero calore + FV battono celle tradizionali + caldaia a gas?", "🏭 Stampaggio plastica a iniezione: presse servo-elettriche + free-cooling stampi + FV battono presse idrauliche tradizionali + essiccazione a gas?", "⛏️ Cava / frantumazione inerti: frantoi elettrici efficienti + nastri con inverter + FV battono frantumazione diesel + nastri tradizionali?", "🪨 Marmificio / lavorazione marmo e pietra: seghe diamantate con inverter + lucidatura efficiente + FV battono seghe tradizionali + essiccazione a gas?", "🚰 Rubinetteria / produzione rubinetti e valvolame: CNC con inverter + lucidatura efficiente + FV battono lavorazioni tradizionali + essiccazione a gas?", "👓 Occhialeria / produzione occhiali e montature: stampaggio/fresatura efficienti + lucidatura efficiente + FV battono lavorazioni tradizionali + essiccazione a gas?", "👜 Pelletteria / borse, cinture e portafogli: taglio laser + rifinitura efficiente + FV battono taglio/cucitura tradizionali + essiccazione a gas?", "🧶 Maglieria / capi in maglia: macchine elettroniche efficienti + stiratura efficiente + FV battono maglieria tradizionale + vaporizzazione a gas?", "💎 Gioielleria / oreficeria: forni a induzione efficienti + lucidatura efficiente + FV battono fusione tradizionale + ricottura a gas?", "⌚ Orologeria: micromeccanica CNC efficiente + lucidatura efficiente + FV battono micromeccanica tradizionale + trattamenti termici a gas?", "🏭 Carpenteria metallica: taglio laser efficiente + saldatura efficiente + FV battono taglio plasma tradizionale + saldatura tradizionale + gas per preriscaldo?", "🏭 Prosciuttificio: stagionare e asciugare i prosciutti con pompa di calore + recupero calore + FV battono caldaia a gas + freddo tradizionale?", "🍇 Vigneto: irrigazione a goccia + ventilatori antibrina elettrici + FV battono irrigazione tradizionale + riscaldamento antibrina a gas?", "🍎 Frutteto: irrigazione a goccia + ventilatori antibrina + celle frigo efficienti + FV battono irrigazione tradizionale + antibrina a gas + celle tradizionali?", "🐑 Allevamento ovino: tosatura efficiente + illuminazione LED + acqua calda da pompa di calore + FV battono tosatura tradizionale + illuminazione tradizionale + acqua calda a gas?", "🐰 Coniglicoltura: ventilazione efficiente + illuminazione LED + riscaldamento da pompa di calore + FV battono ventilazione tradizionale + illuminazione tradizionale + riscaldamento a gas?", "🐌 Elicicoltura: irrigazione efficiente + ventilazione efficiente + riscaldamento da pompa di calore + FV battono irrigazione tradizionale + ventilazione tradizionale + riscaldamento a gas?", "🐛 Sericoltura: ventilazione efficiente + illuminazione LED + riscaldamento da pompa di calore + FV battono ventilazione tradizionale + illuminazione tradizionale + riscaldamento a gas?", "🌳 Tartuficoltura: irrigazione a goccia + celle frigo efficienti + riscaldamento da pompa di calore + FV battono irrigazione tradizionale + celle tradizionali + riscaldamento a gas?", "🫒 Olivicoltura: irrigazione a goccia + frantoio efficiente + pompa di calore + FV battono irrigazione tradizionale + frantoio tradizionale + riscaldamento a gas?", "🍬 Confetteria: cottura con pompa di calore + recupero calore + essiccazione efficiente + lucidatura efficiente + LED + FV battono cottura a gas + essiccazione a gas + lucidatura tradizionale + illuminazione tradizionale?", "🌾 Risaia: essiccare il risone con pompa di calore + recupero calore e irrigare efficiente + FV battono essiccatore a gas + irrigazione tradizionale?", "🏗️ Cantiere edile: gruppo elettrogeno diesel + riscaldamento a gasolio battono allaccio rete + batteria + FV + pompa di calore + LED?", "🗑️ Discarica: il biogas da discarica alimenta un cogeneratore e batte la torcia?", "🔥🌲 Teleriscaldamento a biomassa: la caldaia a cippato di rete batte le caldaie a gas dei singoli edifici?", "⚡🔋 Cogenerazione a fuel cell: l'elettricità + calore senza combustione paga?", "🏠 NZEB: l'edificio a energia quasi zero paga?", "☀️📉 Cannibalizzazione FV: il prezzo catturato crolla con la penetrazione solare?", "⛏️💰 Bitcoin mining: il miner come carico flessibile monetizza l'energia in eccesso?", "☀️🔋 Ibrido FV + accumulo co-locato: un solo allaccio, due ricavi — il sizing della batteria paga?", "🔋📉 Degradazione batteria: l'accumulo invecchia — augmentation o sostituzione?", "🌍📜 EU ETS: le quote CO2 dell'impianto — comprare, coprirsi o abbattere?", "♨️🏛️ Conto Termico: l'incentivo GSE sul calore rinnovabile paga davvero?", "🤝🌐 VPPA (Virtual PPA): il prezzo fisso rinnovabile senza ritirare l'energia paga?", "⚡🤝 PPA fisico: l'energia rinnovabile ritirata davvero a prezzo fisso paga?", "📜💶 CCfD (Carbon Contract for Difference): il prezzo CO2 garantito sblocca la decarbonizzazione industriale?", "⏱️⚡ Mercato infragiornaliero (MI): l'arbitraggio intraday con batteria paga?", "🔀📜 FTR: il diritto finanziario di trasmissione copre la congestione?", "🌱📜 Garanzie di Origine (GO): il certificato rinnovabile paga?", "🤍📜 Certificati Bianchi (TEE): il risparmio energetico si vende?", "⚡🏛️ UVAM sul MSD di Terna: aggregare flessibilità e venderla a Terna paga?", "🏛️💶 Ecobonus: quanto vale davvero lo sconto fiscale sul retrofit energetico?", "🤝☀️ Comunità Energetica Rinnovabile (CER): l'energia condivisa paga?", "⚡🏛️ Ritiro Dedicato (RID): vendere l'energia al GSE paga?", "🏛️⚡ FER X: il contratto per differenza ventennale paga?"])
 
     with tab1:
         st.markdown("**Curva di carico giornaliera**: prezzo medio per ora del giorno (banda = ±1 deviazione std, linea tratteggiata = massimo).")
@@ -515346,6 +516806,370 @@ Spark spread;1200000;4,0"""
                     "text/csv", key="st910_csv_scenari")
             except ValueError as _e910:
                 st.error(f"Input non valido: {_e910}")
+
+
+    # W916
+    with tab911:
+        st.markdown("<h1>🏛️⚡ FER X: il contratto per differenza ventennale paga?</h1>", unsafe_allow_html=True)
+        st.info(edu("🏛️⚡ FER X: il contratto per differenza ventennale paga?", "Il FER X e il meccanismo del Decreto FER X definitivo, DM MASE 18/06/2026 n. 194, in vigore 07/08/2026 e fino al 31/12/2030: 37,15 GW totali di cui 10 GW in accesso diretto fino a 1 MW e 27,15 GW in aste, FV 10 GW, eolico 16,5 GW, idro 0,63 GW, circa 23 miliardi EUR di aiuti autorizzati UE. Per 20 anni il GSE riconosce un contratto per differenza bidirezionale: il ricavo FER X e energia incentivata per prezzo di esercizio in EUR/kWh e NON dipende dal prezzo di mercato, ed e il punto del CfD. Il conguaglio GSE e energia incentivata per strike meno prezzo di mercato: positivo se il GSE integra, negativo se il GSE incassa (demo 6.000.000 per 0,080 meno 0,070 = 60.000 EUR/anno). Il ricavo merchant e energia incentivata per prezzo di mercato (demo 6.000.000 per 0,070 = 420.000 EUR/anno). L'energia immessa e potenza per produzione specifica (demo 5.000 per 1.200 = 6.000.000 kWh/anno, tutto immesso, nessun autoconsumo). L'energia incentivata e energia immessa per quota incentivata in frazione (demo 6.000.000 per 1,0 = 6.000.000 kWh/anno). Il ricavo FER X e energia incentivata per strike (demo 6.000.000 per 0,080 = 480.000 EUR/anno). I costi annui sono O&M per kWp (demo 15 per 5.000 = 75.000 EUR/anno). Il margine annuo e ricavo FER X meno costi (demo 480.000 meno 75.000 = 405.000 EUR/anno). Il CAPEX e CAPEX unitario per potenza (demo 800 per 5.000 = 4.000.000 EUR). Il VAN e meno CAPEX piu margine per l'annualita a tasso dato sulla vita utile (demo meno 4.000.000 piu 405.000 per 12,4622103425 = 1.047.195,19 EUR). La TIR e il tasso che azzera il VAN a CAPEX fissato (demo 7,92 %). Il payback e il primo anno in cui il cumulato del margine raggiunge il CAPEX (demo 10 anni: cumulato anno 9 = 3.645.000 sotto CAPEX, anno 10 = 4.050.000 sopra CAPEX; frazionale 9,88 anni). Il breakeven strike e lo strike che azzera il VAN in EUR/kWh (demo 0,0660, pari a 66,00 EUR/MWh): NON e lo strike che azzera il margine. Il breakeven produzione specifica e la produzione specifica che azzera il VAN (demo 989,93 kWh/kWp/anno). La CO2 evitata e kWh annui incentivati per fattore CO2 diviso 1000 in t/anno (demo 6.000.000 per 0,25 diviso 1000 = 1.500). Per il FV sopra 1 MW il prezzo di esercizio e 80 EUR/MWh, con tetto 95 e pavimento 65, piu 27 EUR/MWh per la sostituzione amianto e piu 10 EUR/MWh per specchi d'acqua; il prezzo per l'accesso diretto fino a 1 MW e fissato da ARERA ed e in attesa; la prima asta FV sopra 1 MW e attesa a dicembre 2026 e le regole GSE per l'accesso diretto sono del 11/11/2026. Gli scenari sono: base con potenza 5.000 kWp, E immessa 6.000.000 kWh, E incentivata 6.000.000 kWh, ricavo FER X 480.000, conguaglio 60.000, ricavo merchant 420.000, costi 75.000, margine 405.000, VAN 1.047.195,19, TIR 7,92 %, payback 10 anni, breakeven strike 0,0660, breakeven produzione specifica 989,93, CO2 1.500 t/anno, CONVIENTE; strike 0,065 EUR/kWh al pavimento con ricavo FER X 390.000, conguaglio meno 30.000, margine 315.000, VAN meno 74.403,74, TIR 4,78 %, payback 13 anni, breakeven strike 0,0660, breakeven produzione specifica 1.218,37, MARGINALE; strike 0,095 EUR/kWh al tetto con ricavo FER X 570.000, conguaglio 150.000, margine 495.000, VAN 2.168.794,12, TIR 10,78 %, payback 9 anni, breakeven strike 0,0660, breakeven produzione specifica 833,62, CONVIENTE; prezzo di mercato 0,090 EUR/kWh sopra lo strike con ricavo FER X IDENTICO 480.000, conguaglio meno 60.000, ricavo merchant 540.000, margine 405.000, VAN IDENTICO 1.047.195,19, TIR 7,92 %, payback 10 anni, CONVIENTE; CAPEX 1.000 EUR/kWp (CAPEX 5.000.000 EUR) con VAN 47.195,19, TIR 5,11 %, payback 13 anni, breakeven strike 0,0794, breakeven produzione specifica 1.190,53, MARGINALE; tasso 8 % con VAN meno 23.650,30, TIR 7,92 %, payback 10 anni, breakeven strike 0,0804, breakeven produzione specifica 1.206,02, MARGINALE. Il confronto FER X contro PPA fisico contro merchant dice: FER X ricavo 480.000, margine 405.000, VAN 1.047.195,19, TIR 7,92 %, payback 10 anni, CONVIENTE; PPA fisico a prezzo fisso 0,075 EUR/kWh con ricavo 450.000, margine 375.000, VAN 673.328,88, TIR 6,91 %, payback 11 anni, CONVIENTE; merchant a prezzo di mercato 0,070 EUR/kWh con ricavo 420.000, margine 345.000, VAN 299.462,57, TIR 5,87 %, payback 12 anni, MARGINALE. Insight chiave: con potenza 5.000 kWp e produzione specifica 1.200 kWh/kWp/anno il caso e CONVIENTE con VAN 1.047.195,19; il margine annuo e 405.000 EUR e la TIR e 7,92 %, sopra il tasso di attualizzazione del 5 %, e il VAN resta sopra il 10 % del CAPEX. Con strike 0,065 EUR/kWh al pavimento il VAN scende a meno 74.403,74 e il verdetto diventa MARGINALE. Con strike 0,095 EUR/kWh al tetto il VAN sale a 2.168.794,12 e il verdetto resta CONVIENTE. Con prezzo di mercato 0,090 EUR/kWh, sopra lo strike, il ricavo FER X resta IDENTICO alla base (480.000 EUR/anno) e il VAN resta IDENTICO: il CfD bidirezionale isola il ricavo dal mercato, il conguaglio diventa negativo (meno 60.000 EUR/anno, il GSE incassa). Con CAPEX 1.000 EUR/kWp il VAN scende a 47.195,19 e il verdetto diventa MARGINALE. Con tasso 8 % il VAN scende a meno 23.650,30 e il verdetto diventa MARGINALE. Con potenza zero l'energia e zero, il ricavo e zero, i costi sono zero, il margine e zero, il CAPEX e zero, il VAN e zero e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, breakeven non definiti, CO2 zero). Con strike zero il ricavo e zero e il margine e meno 75.000 e il VAN e meno 4.934.665,78 e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, conguaglio meno 420.000, breakeven strike 0,0660, breakeven produzione specifica non definito). Con prezzo di mercato zero il ricavo FER X resta 480.000 e il VAN e 1.047.195,19 e il verdetto e CONVIENTE (conguaglio 480.000, margine 405.000, TIR 7,92 %, payback 10 anni, breakeven strike 0,0660, breakeven produzione specifica 989,93). Con CAPEX zero il VAN e 5.047.195,19 e il verdetto e CONVIENTE (payback zero anni, TIR non definita, breakeven strike 0,0125, breakeven produzione specifica 187,50). Con vita zero il VAN e meno 4.000.000 e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, breakeven non definiti). Con tasso zero il VAN e 4.100.000 e il verdetto e CONVIENTE (TIR 7,92 %, payback 10 anni, breakeven strike 0,0458, breakeven produzione specifica 687,50). Con produzione specifica zero l'energia e zero e il margine e meno 75.000 e il VAN e meno 4.934.665,78 e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, breakeven strike non definito, breakeven produzione specifica 989,93, CO2 zero). Con O&M 96 EUR/kWp/anno il margine e zero e il VAN e meno 4.000.000 e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, breakeven strike 0,1335, breakeven produzione specifica 2.002,43). I flussi per VAN, TIR e payback sono meno CAPEX all'anno zero e margine annuo costante per ogni anno di vita utile, SOLO anni di vita utile, SEMPLIFICAZIONE DICHIARATA; nel mondo reale produzione e prezzi possono variare, qui si usano i valori medi annui costanti; dopo la fine della vita utile l'impianto puo continuare ma fuori da questo conto. Il CfD dura 20 anni: qui la vita utile e il parametro della scheda e puo differire dai 20 anni del contratto, SEMPLIFICAZIONE DICHIARATA (nella demo vita 20 anni uguale alla durata del contratto). Il fattore CO2 0,25 e una SEMPLIFICAZIONE DICHIARATA: i kWh prodotti evitano emissioni secondo il mix elettrico reale, ma il fattore vero dipende da fonte, ora e stagione. La tolleranza e in FRAZIONE (0,10 = 10 % del CAPEX), usata diretta nel verdetto, NON divisa per 100. Il verdetto e: NON_CALCOLABILE se il margine annuo e zero o negativo oppure se potenza, produzione specifica o vita sono zero oppure se un input e degenere (potenza negativa, produzione specifica negativa, strike negativo, prezzo di mercato negativo, quota incentivata negativa o sopra 1, O&M negativo, CAPEX unitario negativo, vita negativa o non intera, tasso negativo, tolleranza negativa o sopra 1); altrimenti CONVIENTE se il VAN e maggiore di tolleranza per CAPEX, MARGINALE se il valore assoluto del VAN e minore o uguale a tolleranza per CAPEX, NON_CONVIENTE altrimenti. NOTA SULLA GUARD: la guard UI e IDENTICA a quella degli helper, nessuna divergenza di verdetto. Tutti gli slider hanno minimo 0, quindi i casi negativi sono NON RAGGIUNGIBILI via slider, ma la guard li controlla comunque; i casi uguali a zero raggiungibili via slider sono bloccati in UI esattamente come negli helper dove previsto (potenza zero, produzione zero, vita zero, margine zero o negativo). Gli zeri ammessi in entrambi (strike, prezzo di mercato, quota incentivata, O&M, CAPEX unitario, tasso, tolleranza) non creano divergenza: danno casi calcolabili con verdetto economico o NON_CALCOLABILE per margine; strike zero da ricavo zero e verdetto NON_CALCOLABILE in entrambi; prezzo di mercato zero da ricavo FER X 480.000 e verdetto CONVIENTE in entrambi; CAPEX zero da VAN 5.047.195,19 e verdetto CONVIENTE in entrambi; tasso zero da VAN 4.100.000 e verdetto CONVIENTE in entrambi. La vita sopra 30 non e raggiungibile via slider (massimo 30) ma e ammessa in entrambi allo stesso modo. La tolleranza sopra 0,50 e ammessa negli helper e limitata solo dallo slider: la guard controlla solo gli stessi limiti degli helper. Il tasso sopra 0,20 non e raggiungibile via slider (massimo 0,20) ma e ammesso in entrambi allo stesso modo. Lo strike sopra 0,30 non e raggiungibile via slider (massimo 0,30) ma e ammesso in entrambi allo stesso modo. Distinzione esplicita: qui SOLO il FER X del GSE, un contratto per differenza bidirezionale di 20 anni sull'energia incentivata, NIENTE incentivo in conto capitale (contributo una tantum sul CAPEX, non un ricavo annuo per kWh: qui il beneficio e il ricavo annuo per kWh allo strike, non un contributo sul CAPEX), NIENTE prezzo massimo tra zonale e minimo garantito (la scheda RID copre quel meccanismo: qui il ricavo NON dipende dal prezzo di mercato, il conguaglio lo compensa in entrambe le direzioni), NIENTE scambio sul posto (compensazione tra energia immessa e prelevata, non vendita dell'energia incentivata: qui si vende tutta l'energia incentivata, la scheda SSP copre lo scambio), NIENTE tariffa premio per l'energia condivisa (la scheda CER copre la condivisione virtuale e la tariffa premio: qui il beneficio e lo strike ventennale, non un premio), NIENTE vendita a prezzo fisso bilaterale senza GSE (la scheda del PPA fisico e solo un termine di paragone nel confronto, non il meccanismo di questa scheda: qui il GSE e controparte del CfD), NIENTE VPPA (contratto virtuale senza consegna fisica, non un CfD del GSE sull'energia immessa), NIENTE certificato di origine (titolo negoziabile sul mercato, non prezzo di esercizio: la scheda GO copre le Garanzie di Origine; qui il beneficio e il ricavo allo strike, non un titolo), NIENTE Conto Termico (contributo per il calore, non per l'elettricita: la scheda del Conto Termico copre il calore; qui si misura elettricita immessa, non calore), NIENTE detrazione fiscale (sconto in dichiarazione dei redditi, non ricavo del GSE: la scheda Ecobonus copre lo sconto fiscale; qui il beneficio e il ricavo di vendita, non una detrazione). Nota: qui si misura quanto paga il CfD ventennale del GSE per l'energia incentivata, non un titolo e non uno sconto fiscale."))
+        _def911 = mh911_demo()
+        st.markdown("**Impianto e produzione**")
+        _c911a = st.columns(4)
+        with _c911a[0]:
+            _po911 = st.slider("Potenza (kWp)",
+                               min_value=0, max_value=10000,
+                               value=int(_def911["potenza_kwp"]),
+                               step=100, key="st911_potenza_kwp")
+        with _c911a[1]:
+            _pr911 = st.slider("Produzione specifica (kWh/kWp/anno)",
+                               min_value=0, max_value=2000,
+                               value=int(_def911["produzione_specifica"]),
+                               step=50, key="st911_produzione_specifica")
+        with _c911a[2]:
+            _st911 = st.slider("Strike FER X (EUR/kWh)",
+                               min_value=0.0, max_value=0.30,
+                               value=float(_def911["strike_eur_kwh"]),
+                               step=0.005, key="st911_strike_eur_kwh")
+        with _c911a[3]:
+            _me911 = st.slider("Prezzo mercato (EUR/kWh)",
+                               min_value=0.0, max_value=0.30,
+                               value=float(_def911["prezzo_mercato_eur_kwh"]),
+                               step=0.005, key="st911_prezzo_mercato_eur_kwh")
+        st.markdown("**Quota, costi e CAPEX**")
+        _c911b = st.columns(4)
+        with _c911b[0]:
+            _qu911 = st.slider("Quota incentivata (frazione)",
+                               min_value=0.0, max_value=1.0,
+                               value=float(_def911["quota_incentivata_frazione"]),
+                               step=0.05, key="st911_quota_incentivata_frazione")
+        with _c911b[1]:
+            _om911 = st.slider("O&M (EUR/kWp/anno)",
+                               min_value=0, max_value=100,
+                               value=int(_def911["om_eur_kwp_anno"]),
+                               step=1, key="st911_om_eur_kwp_anno")
+        with _c911b[2]:
+            _ck911 = st.slider("CAPEX unitario (EUR/kWp)",
+                               min_value=0, max_value=3000,
+                               value=int(_def911["capex_eur_kwp"]),
+                               step=50, key="st911_capex_eur_kwp")
+        with _c911b[3]:
+            _vi911 = st.slider("Vita utile (anni)",
+                               min_value=0, max_value=30,
+                               value=int(_def911["vita_anni"]),
+                               step=1, key="st911_vita_anni")
+        st.markdown("**Finanza**")
+        _c911c = st.columns(4)
+        with _c911c[0]:
+            _ta911 = st.slider("Tasso attualizzazione (frazione)",
+                               min_value=0.0, max_value=0.20,
+                               value=float(_def911["tasso_frazione"]),
+                               step=0.005, key="st911_tasso_frazione")
+        with _c911c[1]:
+            _tol911 = st.slider("Tolleranza MARGINALE (frazione)",
+                                min_value=0.0, max_value=0.50,
+                                value=float(_def911["tol_frazione"]),
+                                step=0.01, key="st911_tol_frazione")
+        with _c911c[2]:
+            _stb911 = st.checkbox("Mostra tabella dettaglio",
+                                  value=True,
+                                  key="st911_show_tabella")
+        with _c911c[3]:
+            _ssc911 = st.checkbox("Mostra scenari",
+                                  value=True,
+                                  key="st911_show_scenari")
+        _c911d = st.columns(4)
+        with _c911d[0]:
+            _scf911 = st.checkbox("Mostra confronto",
+                                  value=True,
+                                  key="st911_show_confronto")
+        with _c911d[1]:
+            _nota911 = st.checkbox("Mostra nota didattica",
+                                   value=True,
+                                   key="st911_nota")
+        if st.button("Calcola FER X",
+                     key="st911_calcola"):
+            try:
+                _ep911 = float(_po911) * float(_pr911)
+                _ei911 = _ep911 * float(_qu911)
+                _ri911 = _ei911 * float(_st911)
+                _cs911 = float(_om911) * float(_po911)
+                _ma911 = _ri911 - _cs911
+                _deg911 = (float(_po911) < 0.0 or
+                           float(_pr911) < 0.0 or
+                           float(_st911) < 0.0 or
+                           float(_me911) < 0.0 or
+                           float(_qu911) < 0.0 or
+                           float(_qu911) > 1.0 or
+                           float(_om911) < 0.0 or
+                           float(_ck911) < 0.0 or
+                           float(_vi911) < 0.0 or
+                           float(_vi911) != float(int(float(_vi911))) or
+                           float(_ta911) < 0.0 or
+                           float(_tol911) < 0.0 or
+                           float(_tol911) > 1.0 or
+                           float(_po911) == 0.0 or
+                           float(_pr911) == 0.0 or
+                           float(_vi911) == 0.0 or
+                           _ma911 <= 0.0)
+                if _deg911:
+                    st.warning("Verdetto: NON_CALCOLABILE "
+                            "(regime degenere: potenza "
+                            "negativa, produzione specifica "
+                            "negativa, strike negativo, "
+                            "prezzo di mercato negativo, "
+                            "quota incentivata negativa o "
+                            "sopra 1, O&M negativo, CAPEX "
+                            "unitario negativo, vita "
+                            "negativa o non intera, tasso "
+                            "negativo, tolleranza negativa "
+                            "o sopra 1, oppure potenza zero, "
+                            "produzione specifica zero, vita "
+                            "zero, oppure margine annuo zero "
+                            "o negativo: l'impianto non "
+                            "genera cassa e VAN, TIR e "
+                            "payback non hanno senso "
+                            "economico). "
+                            "KPI, grafico, tabella e CSV non "
+                            "calcolabili: si mostra solo il verdetto "
+                            "e questa nota. NOTA: la guard UI e "
+                            "IDENTICA a quella degli helper, nessuna "
+                            "divergenza di verdetto. Tutti gli "
+                            "slider hanno minimo 0, quindi i "
+                            "casi negativi sono NON RAGGIUNGIBILI "
+                            "via slider, ma la guard li "
+                            "controlla comunque; i casi uguali "
+                            "a zero raggiungibili via slider "
+                            "sono bloccati in UI esattamente "
+                            "come negli helper dove previsto "
+                            "(potenza zero, produzione zero, "
+                            "vita zero, margine zero o "
+                            "negativo). "
+                            "Gli zeri ammessi in "
+                            "entrambi (strike, prezzo di "
+                            "mercato, quota incentivata, "
+                            "O&M, CAPEX unitario, tasso, "
+                            "tolleranza) non creano "
+                            "divergenza: danno casi "
+                            "calcolabili con verdetto economico "
+                            "o NON_CALCOLABILE per margine; "
+                            "strike zero da ricavo zero e "
+                            "verdetto NON_CALCOLABILE in "
+                            "entrambi; prezzo di mercato zero "
+                            "da ricavo FER X 480.000 e "
+                            "verdetto CONVIENTE in entrambi; "
+                            "CAPEX zero da VAN 5.047.195,19 e "
+                            "verdetto CONVIENTE in entrambi; "
+                            "tasso zero da VAN 4.100.000 e "
+                            "verdetto CONVIENTE in entrambi. "
+                            "La vita sopra 30 non "
+                            "e raggiungibile via slider "
+                            "(massimo 30) ma e ammessa in "
+                            "entrambi allo stesso modo. "
+                            "La tolleranza sopra 0,50 "
+                            "e ammessa negli helper e limitata "
+                            "solo dallo slider: la guard "
+                            "controlla solo gli stessi limiti "
+                            "degli helper. Il tasso sopra 0,20 "
+                            "non e raggiungibile via slider "
+                            "(massimo 0,20) ma e ammesso in "
+                            "entrambi allo stesso modo. Lo "
+                            "strike sopra 0,30 non e "
+                            "raggiungibile via slider "
+                            "(massimo 0,30) ma e ammesso in "
+                            "entrambi allo stesso modo.")
+                    st.stop()
+                _bc911 = mh911_calcola(
+                    potenza_kwp=float(_po911),
+                    produzione_specifica=float(_pr911),
+                    strike_eur_kwh=float(_st911),
+                    prezzo_mercato_eur_kwh=float(_me911),
+                    quota_incentivata_frazione=float(_qu911),
+                    om_eur_kwp_anno=float(_om911),
+                    capex_eur_kwp=float(_ck911),
+                    vita_anni=int(_vi911),
+                    tasso_frazione=float(_ta911),
+                    tol_frazione=float(_tol911))
+                _k911a = st.columns(2)
+                _k911a[0].paiac("VAN (EUR)",
+                                 f"{_bc911['van_eur']:,.2f}")
+                _k911a[1].paiac("TIR (%)",
+                                 f"{_bc911['tir_frazione'] * 100:,.2f}" if _bc911['tir_frazione'] is not None else "n/d")
+                _k911b = st.columns(2)
+                _k911b[0].paiac("Ricavo FER X (EUR/anno)",
+                                 f"{_bc911['ricavo_ferx_eur_anno']:,.2f}")
+                _k911b[1].paiac("Margine annuo (EUR/anno)",
+                                 f"{_bc911['margine_eur_anno']:,.2f}")
+                _v911 = _bc911["verdetto"]
+                _tir911 = (f"{_bc911['tir_frazione'] * 100:,.2f} %"
+                           if _bc911['tir_frazione'] is not None
+                           else "n/d")
+                _pb911 = (f"{_bc911['payback_anni']} anni"
+                          if _bc911['payback_anni'] is not None
+                          else "n/d")
+                _bes911 = (f"{_bc911['be_strike_eur_kwh']:,.4f}"
+                           if _bc911['be_strike_eur_kwh'] is not None
+                           else "n/d")
+                _besm911 = (f"{_bc911['be_strike_eur_mwh']:,.2f}"
+                            if _bc911['be_strike_eur_mwh'] is not None
+                            else "n/d")
+                _bep911 = (f"{_bc911['be_produzione_kwh_kwp_anno']:,.2f}"
+                           if _bc911['be_produzione_kwh_kwp_anno'] is not None
+                           else "n/d")
+                _txt911 = (f"Verdetto: {_v911} : E immessa "
+                           f"{_bc911['e_immessa_kwh']:,.2f} kWh/anno, "
+                           f"E incentivata "
+                           f"{_bc911['e_incentivata_kwh']:,.2f} kWh/anno, "
+                           f"CAPEX "
+                           f"{_bc911['capex_eur']:,.2f} EUR, "
+                           f"ricavo FER X "
+                           f"{_bc911['ricavo_ferx_eur_anno']:,.2f} EUR/anno, "
+                           f"conguaglio GSE "
+                           f"{_bc911['conguaglio_eur_anno']:,.2f} EUR/anno, "
+                           f"ricavo merchant "
+                           f"{_bc911['ricavo_merchant_eur_anno']:,.2f} EUR/anno, "
+                           f"costi "
+                           f"{_bc911['costi_eur_anno']:,.2f} EUR/anno, "
+                           f"margine annuo "
+                           f"{_bc911['margine_eur_anno']:,.2f} EUR/anno, "
+                           f"VAN "
+                           f"{_bc911['van_eur']:,.2f} EUR, "
+                           f"TIR {_tir911}, "
+                           f"payback {_pb911}, "
+                           f"breakeven strike "
+                           f"{_bes911} EUR/kWh "
+                           f"({_besm911} EUR/MWh), "
+                           f"breakeven produzione specifica "
+                           f"{_bep911} kWh/kWp/anno, CO2 evitata "
+                           f"{_bc911['co2_t_anno']:,.2f} t/anno.")
+                if _v911 == "CONVIENTE":
+                    st.success(f"{_txt911}")
+                elif _v911 == "MARGINALE":
+                    st.warning(f"{_txt911}")
+                elif _v911 == "NON_CONVIENTE":
+                    st.error(f"{_txt911}")
+                else:
+                    st.info(f"{_txt911}")
+                st.markdown(f"**Riepilogo** : potenza "
+                            f"{_bc911['potenza_kwp']:,.2f} kWp, "
+                            f"produzione specifica "
+                            f"{_bc911['produzione_specifica']:,.2f} kWh/kWp/anno, "
+                            f"strike "
+                            f"{_bc911['strike_eur_kwh']:,.4f} EUR/kWh, "
+                            f"prezzo mercato "
+                            f"{_bc911['prezzo_mercato_eur_kwh']:,.4f} EUR/kWh, "
+                            f"quota incentivata "
+                            f"{_bc911['quota_incentivata_frazione']:,.2f}, "
+                            f"O&M "
+                            f"{_bc911['om_eur_kwp_anno']:,.2f} EUR/kWp/anno, "
+                            f"CAPEX unitario "
+                            f"{_bc911['capex_eur_kwp']:,.2f} EUR/kWp, "
+                            f"vita utile "
+                            f"{_bc911['vita_anni']} anni, "
+                            f"tasso attualizzazione "
+                            f"{_bc911['tasso_frazione']:,.2f}, "
+                            f"tolleranza "
+                            f"{_bc911['tol_frazione']:,.2f}, "
+                            f"E immessa "
+                            f"{_bc911['e_immessa_kwh']:,.2f} kWh/anno, "
+                            f"E incentivata "
+                            f"{_bc911['e_incentivata_kwh']:,.2f} kWh/anno, "
+                            f"CAPEX "
+                            f"{_bc911['capex_eur']:,.2f} EUR, "
+                            f"ricavo FER X "
+                            f"{_bc911['ricavo_ferx_eur_anno']:,.2f} EUR/anno, "
+                            f"conguaglio GSE "
+                            f"{_bc911['conguaglio_eur_anno']:,.2f} EUR/anno, "
+                            f"ricavo merchant "
+                            f"{_bc911['ricavo_merchant_eur_anno']:,.2f} EUR/anno, "
+                            f"costi "
+                            f"{_bc911['costi_eur_anno']:,.2f} EUR/anno, "
+                            f"margine annuo "
+                            f"{_bc911['margine_eur_anno']:,.2f} EUR/anno, "
+                            f"VAN "
+                            f"{_bc911['van_eur']:,.2f} EUR, "
+                            f"TIR {_tir911}, "
+                            f"payback {_pb911}, "
+                            f"breakeven strike "
+                            f"{_bes911} EUR/kWh "
+                            f"({_besm911} EUR/MWh), "
+                            f"breakeven produzione specifica "
+                            f"{_bep911} kWh/kWp/anno, "
+                            f"CO2 evitata "
+                            f"{_bc911['co2_t_anno']:,.2f} t/anno, "
+                            f"verdetto {_bc911['verdetto']}.")
+                if _nota911:
+                    st.info("NOTA DIDATTICA : Con potenza 5.000 kWp, produzione specifica 1.200 kWh/kWp/anno, strike 0,080 EUR/kWh, prezzo di mercato 0,070 EUR/kWh, quota incentivata 1,0, O&M 15 EUR/kWp/anno, CAPEX unitario 800 EUR/kWp, vita 20 anni e tasso 0,05 i driver sono strike, CAPEX e produzione specifica, non il prezzo di mercato da solo: E immessa 6.000.000 kWh/anno, E incentivata 6.000.000 kWh/anno, CAPEX 4.000.000 EUR, ricavo FER X 480.000 EUR/anno, conguaglio GSE 60.000 EUR/anno, ricavo merchant 420.000 EUR/anno, costi 75.000 EUR/anno, margine 405.000 EUR/anno, VAN 1.047.195,19 EUR, TIR 7,92 %, payback 10 anni (frazionale 9,88), breakeven strike 0,0660 EUR/kWh (66,00 EUR/MWh), breakeven produzione specifica 989,93 kWh/kWp/anno, CO2 evitata 1.500 t/anno. Con strike 0,065 EUR/kWh al pavimento il VAN diventa meno 74.403,74 EUR e il verdetto diventa MARGINALE (ricavo FER X 390.000 EUR/anno, conguaglio meno 30.000 EUR/anno, margine 315.000 EUR/anno, TIR 4,78 %, payback 13 anni). Con strike 0,095 EUR/kWh al tetto il VAN diventa 2.168.794,12 EUR e il verdetto resta CONVIENTE (ricavo FER X 570.000 EUR/anno, conguaglio 150.000 EUR/anno, margine 495.000 EUR/anno, TIR 10,78 %, payback 9 anni). Con prezzo di mercato 0,090 EUR/kWh, sopra lo strike, il ricavo FER X resta IDENTICO a 480.000 EUR/anno e il VAN resta IDENTICO a 1.047.195,19 EUR: il CfD bidirezionale isola il ricavo dal mercato, il conguaglio diventa negativo (meno 60.000 EUR/anno, il GSE incassa) e il ricavo merchant sale a 540.000 EUR/anno. Con CAPEX 1.000 EUR/kWp il VAN diventa 47.195,19 EUR e il verdetto diventa MARGINALE (CAPEX 5.000.000 EUR, TIR 5,11 %, payback 13 anni, breakeven strike 0,0794 EUR/kWh, breakeven produzione specifica 1.190,53 kWh/kWp/anno). Con tasso 8 % il VAN diventa meno 23.650,30 EUR e il verdetto diventa MARGINALE (TIR 7,92 %, payback 10 anni, breakeven strike 0,0804 EUR/kWh, breakeven produzione specifica 1.206,02 kWh/kWp/anno). Con potenza zero l'energia e zero e il margine e zero e il verdetto e NON_CALCOLABILE (VAN zero, TIR e payback non definiti, breakeven non definiti, CO2 zero). Con strike zero il VAN e meno 4.934.665,78 EUR e il verdetto e NON_CALCOLABILE (margine meno 75.000 EUR/anno, TIR e payback non definiti, conguaglio meno 420.000 EUR/anno, breakeven strike 0,0660 EUR/kWh, breakeven produzione specifica non definito). Con prezzo di mercato zero il VAN e 1.047.195,19 EUR e il verdetto e CONVIENTE (margine 405.000 EUR/anno, TIR 7,92 %, payback 10 anni, conguaglio 480.000 EUR/anno, breakeven strike 0,0660 EUR/kWh, breakeven produzione specifica 989,93 kWh/kWp/anno). Con CAPEX zero il VAN diventa 5.047.195,19 EUR e il verdetto e CONVIENTE (payback zero anni, TIR non definita, breakeven strike 0,0125 EUR/kWh, breakeven produzione specifica 187,50 kWh/kWp/anno). Con vita zero il VAN e meno 4.000.000 EUR e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, breakeven non definiti). Con tasso zero il VAN e 4.100.000 EUR e il verdetto e CONVIENTE (TIR 7,92 %, payback 10 anni, breakeven strike 0,0458 EUR/kWh, breakeven produzione specifica 687,50 kWh/kWp/anno). Con produzione specifica zero il VAN e meno 4.934.665,78 EUR e il verdetto e NON_CALCOLABILE (margine meno 75.000 EUR/anno, TIR e payback non definiti, breakeven strike non definito, breakeven produzione specifica 989,93 kWh/kWp/anno, CO2 zero). Con O&M 96 EUR/kWp/anno il margine e zero e il VAN e meno 4.000.000 EUR e il verdetto e NON_CALCOLABILE (TIR e payback non definiti, breakeven strike 0,1335 EUR/kWh, breakeven produzione specifica 2.002,43 kWh/kWp/anno). Con O&M zero il VAN diventa 1.981.860,96 EUR (margine 480.000 EUR/anno, TIR 10,32 %, payback 9 anni). Con vita 30 anni il VAN diventa 2.225.842,67 EUR (TIR 9,45 %, payback 10 anni). Con produzione specifica 1.500 kWh/kWp/anno il VAN diventa 2.542.660,43 EUR (E immessa 7.500.000 kWh/anno, margine 525.000 EUR/anno, TIR 11,69 %, payback 8 anni, CO2 1.875 t/anno). Il confronto FER X contro PPA fisico contro merchant dice: FER X VAN 1.047.195,19 EUR, CONVIENTE; PPA fisico a prezzo fisso 0,075 EUR/kWh con VAN 673.328,88 EUR, CONVIENTE; merchant a prezzo di mercato 0,070 EUR/kWh con VAN 299.462,57 EUR, MARGINALE. Il breakeven strike e lo strike che azzera il VAN, NON lo strike che azzera il margine: a 0,0660 EUR/kWh il VAN e zero nella demo; a 0,0804 EUR/kWh il VAN e zero con tasso 8 %. Il breakeven strike e INVARIANTE allo strike corrente: con strike 0,065 e con strike 0,095 resta 0,0660 EUR/kWh. Il breakeven strike e INVARIANTE al prezzo di mercato corrente: con prezzo di mercato 0,090 resta 0,0660 EUR/kWh, perche il ricavo FER X non dipende dal mercato. Il breakeven strike demo 0,0660 sta SOPRA il pavimento 65 EUR/MWh: con strike al pavimento 0,065 il VAN e gia negativo (meno 74.403,74 EUR). Il breakeven produzione specifica e la produzione specifica che azzera il VAN, NON la produzione che azzera il margine: a 989,93 kWh/kWp/anno il VAN e zero nella demo; con strike 0,065 e 1.218,37; con strike 0,095 e 833,62; con tasso 8 % e 1.206,02. Il breakeven produzione specifica e INVARIANTE alla produzione specifica corrente: con produzione 1.200 e con produzione 1.500 resta 989,93 kWh/kWp/anno. La TIR azzera il VAN a CAPEX fissato: con tasso 8 % la TIR resta 7,92 %, con tasso zero la TIR resta 7,92 %. La CO2 evitata e kWh annui incentivati per fattore CO2 diviso 1000, in t/anno: 6.000.000 per 0,25 diviso 1000 = 1.500. Lo strike e un parametro: per il FV sopra 1 MW il prezzo di esercizio e 80 EUR/MWh, con tetto 95 e pavimento 65, piu 27 EUR/MWh per la sostituzione amianto e piu 10 EUR/MWh per specchi d'acqua; il prezzo per l'accesso diretto fino a 1 MW e fissato da ARERA ed e in attesa; i valori ufficiali vanno verificati sul sito del GSE prima di una decisione reale. Guard UI identica agli helper, nessuna divergenza di verdetto: i casi negativi sono non raggiungibili via slider (minimo 0) ma controllati comunque; i casi uguali a zero raggiungibili via slider sono bloccati in UI esattamente come negli helper dove previsto (potenza zero, produzione zero, vita zero, margine zero o negativo); gli zeri ammessi in entrambi non creano divergenza; strike zero da ricavo zero e verdetto NON_CALCOLABILE in entrambi; prezzo di mercato zero da ricavo FER X 480.000 e verdetto CONVIENTE in entrambi; CAPEX zero da VAN 5.047.195,19 e verdetto CONVIENTE in entrambi; tasso zero da VAN 4.100.000 e verdetto CONVIENTE in entrambi; la vita sopra 30 non e raggiungibile via slider (massimo 30) ma e ammessa in entrambi allo stesso modo; la tolleranza sopra 0,50 e ammessa negli helper e limitata solo dallo slider; il tasso sopra 0,20 non e raggiungibile via slider (massimo 0,20) ma e ammesso in entrambi allo stesso modo; lo strike sopra 0,30 non e raggiungibile via slider (massimo 0,30) ma e ammesso in entrambi allo stesso modo. Distinzione esplicita: qui SOLO il FER X del GSE, un contratto per differenza bidirezionale di 20 anni sull'energia incentivata, NIENTE incentivo in conto capitale (contributo una tantum sul CAPEX, non un ricavo annuo per kWh: qui il beneficio e il ricavo annuo per kWh allo strike, non un contributo sul CAPEX), NIENTE prezzo massimo tra zonale e minimo garantito (la scheda RID copre quel meccanismo: qui il ricavo NON dipende dal prezzo di mercato, il conguaglio lo compensa in entrambe le direzioni), NIENTE scambio sul posto (compensazione tra energia immessa e prelevata, non vendita dell'energia incentivata: qui si vende tutta l'energia incentivata, la scheda SSP copre lo scambio), NIENTE tariffa premio per l'energia condivisa (la scheda CER copre la condivisione virtuale e la tariffa premio: qui il beneficio e lo strike ventennale, non un premio), NIENTE vendita a prezzo fisso bilaterale senza GSE (la scheda del PPA fisico e solo un termine di paragone nel confronto, non il meccanismo di questa scheda: qui il GSE e controparte del CfD), NIENTE VPPA (contratto virtuale senza consegna fisica, non un CfD del GSE sull'energia immessa), NIENTE certificato di origine (titolo negoziabile sul mercato, non prezzo di esercizio: la scheda GO copre le Garanzie di Origine; qui il beneficio e il ricavo allo strike, non un titolo), NIENTE Conto Termico (contributo per il calore, non per l'elettricita: la scheda del Conto Termico copre il calore; qui si misura elettricita immessa, non calore), NIENTE detrazione fiscale (sconto in dichiarazione dei redditi, non ricavo del GSE: la scheda Ecobonus copre lo sconto fiscale; qui il beneficio e il ricavo di vendita, non una detrazione). Nota: qui si misura quanto paga il CfD ventennale del GSE per l'energia incentivata, non un titolo e non uno sconto fiscale.")
+                st.markdown("**Ricavo, costi, margine e VAN**")
+                st.bar_chart(_bc911["df_ricavo_costi"].set_index("Voce"))
+                st.markdown("**Flussi cumulati**")
+                st.line_chart(_bc911["df_flussi"].set_index("Anno")["Cumulato (EUR)"])
+                if _ssc911:
+                    st.markdown("**Scenari**")
+                    st.dataframe(_bc911["df_scenari"])
+                if _scf911:
+                    st.markdown("**Confronto FER X contro PPA fisico contro merchant**")
+                    st.dataframe(_bc911["df_confronto"])
+                if _stb911:
+                    st.markdown("**Voci fisiche ed economiche**")
+                    st.dataframe(_bc911["df_tabella"])
+                with st.expander("Casi limite"):
+                    _lim911 = []
+                    _base911 = mh911_demo()
+                    for _nome911, _over911 in (
+                            ("Potenza 0", {"potenza_kwp": 0.0}),
+                            ("Strike 0",
+                             {"strike_eur_kwh": 0.0}),
+                            ("Prezzo mercato 0",
+                             {"prezzo_mercato_eur_kwh": 0.0}),
+                            ("CAPEX 0", {"capex_eur_kwp": 0.0}),
+                            ("Vita 0", {"vita_anni": 0}),
+                            ("Tasso 0", {"tasso_frazione": 0.0}),
+                            ("Produzione 0",
+                             {"produzione_specifica": 0.0}),
+                            ("O&M 96 (margine zero)",
+                             {"om_eur_kwp_anno": 96.0})):
+                        _kw911 = dict(_base911)
+                        _kw911.update(_over911)
+                        _lc911 = mh911_calcola(_scenari=False, **_kw911)
+                        _lim911.append({
+                            "Caso": _nome911,
+                            "E incentivata (kWh/anno)":
+                                _lc911["e_incentivata_kwh"],
+                            "Ricavo FER X (EUR/anno)":
+                                _lc911["ricavo_ferx_eur_anno"],
+                            "Margine (EUR/anno)":
+                                _lc911["margine_eur_anno"],
+                            "VAN (EUR)": _lc911["van_eur"],
+                            "TIR (%)": (None if _lc911["tir_frazione"] is None
+                                        else _lc911["tir_frazione"] * 100.0),
+                            "Payback (anni)":
+                                _lc911["payback_anni"],
+                            "Verdetto": _lc911["verdetto"]})
+                    st.dataframe(_lim911)
+                _in911 = {"potenza_kwp": float(_po911),
+                          "produzione_specifica": float(_pr911),
+                          "strike_eur_kwh": float(_st911),
+                          "prezzo_mercato_eur_kwh": float(_me911),
+                          "quota_incentivata_frazione": float(_qu911),
+                          "om_eur_kwp_anno": float(_om911),
+                          "capex_eur_kwp": float(_ck911),
+                          "vita_anni": int(_vi911),
+                          "tasso_frazione": float(_ta911),
+                          "tol_frazione": float(_tol911)}
+                _csv911 = mh911_csv(_bc911, _in911)
+                st.download_button(
+                    "Scarica CSV FER X",
+                    _csv911.encode("utf-8"),
+                    "ferx.csv",
+                    "text/csv", key="st911_csv")
+                _csvs911 = _bc911["df_scenari"].to_csv(index=False, sep=";")
+                st.download_button(
+                    "Scarica CSV scenari FER X",
+                    _csvs911.encode("utf-8"),
+                    "ferx_scenari.csv",
+                    "text/csv", key="st911_csv_scenari")
+            except ValueError as _e911:
+                st.error(f"Input non valido: {_e911}")
 
 
 # Footer
