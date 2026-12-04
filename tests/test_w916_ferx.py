@@ -2068,7 +2068,7 @@ class TestConteggioTitoliPreApply(unittest.TestCase):
         # post apply 911.
         if os.path.exists(_APP_WD):
             src = open(_APP_WD, encoding="utf-8", errors="ignore").read()
-            self.assertEqual(len(re.findall(r"with tab\d+:", src)), 911)
+            self.assertEqual(len(re.findall(r"with tab\d+:", src)), 912)
         else:
             self.skipTest("nessuna copia di lavoro del repo trovata")
 
@@ -2083,10 +2083,10 @@ class TestCatenaPostApply(unittest.TestCase):
         if not os.path.exists(_APP_WD):
             self.skipTest("nessuna copia di lavoro del repo trovata")
         src = open(_APP_WD, encoding="utf-8", errors="ignore").read()
-        nuova = (", " + ", ".join("tab%d" % n for n in range(908, 912))
+        nuova = (", " + ", ".join("tab%d" % n for n in range(909, 913))
                 + " = st.tabs([")
         self.assertIn(nuova, src)
-        vecchia = (", " + ", ".join("tab%d" % n for n in range(908, 911))
+        vecchia = (", " + ", ".join("tab%d" % n for n in range(909, 912))
                 + " = st.tabs([")
         self.assertNotIn(vecchia, src)
 
